@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=.74cm,y=.74cm,font=\small,>=stealth]
+\draw (0,1.25)rectangle(1.98,4.72);\node[align=center]at(.99,2.97){主\\[4pt]存};
+\draw(2.68,1.92)rectangle(5.65,4.1);
+\node[draw,minimum width=1.68cm,minimum height=.67cm](acc)at(4.165,3.01){ACC};
+\node[draw,minimum width=2.2cm,minimum height=.68cm](in)at(8.34,3.95){中断接口};
+\node[draw,minimum width=2.2cm,minimum height=.68cm](dma)at(8.34,2.21){DMA接口};
+\draw(10.76,1.75)rectangle(11.95,4.42);\node[align=center]at(11.355,3.085){I/O\\设\\备};
+\draw[<->,double,thick](1.98,3.01)--(acc.west);
+\draw[<->,double,thick](in.east)--(10.76,3.95);\draw[<->,double,thick](dma.east)--(10.76,2.21);
+\draw[->,double,thick](8.34,4.41)--(8.34,5.48)--(4.165,5.48)--(4.165,3.46);\node[above]at(6.15,5.48){输入指令};
+\draw[->,double,thick](4.165,2.56)--(4.165,1.24)--(6.48,1.24)--(6.48,2.99)--(8.34,2.99)--(8.34,3.49);
+\node[below]at(5.4,1.24){输出指令};
+\draw[<->,double=gray!35,line width=1pt](.99,1.25)--(.99,.05)--(8.34,.05)--(8.34,1.75);\node[below]at(4.6,.05){DMA方式数据传送通路};
+\node[above]at(2.4,6.18){中断方式数据传送通路};
+\draw(2.0,6.18)--(3.34,4.52)(2.3,6.18)--(4.165,4.42)(3.01,6.18)--(7.07,2.99);
+\end{tikzpicture}

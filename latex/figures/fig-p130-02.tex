@@ -1,0 +1,4 @@
+\begin{tikzpicture}[x=.86cm,y=.71cm,every node/.style={font=\small,inner sep=1pt}]
+\foreach \i/\t in{0/{主\\[1.5ex]机},1/{磁\\盘\\控\\制\\器},2/{磁\\盘\\驱\\动\\器},3/{盘\\[1.5ex]片}}{\node[draw,minimum width=1.02cm,minimum height=3.08cm,align=center](n\i)at(2.33*\i,0){\t};}
+\foreach \a/\b in{0/1,1/2,2/3}{\draw[<->,double,double distance=2pt](n\a.east)--(n\b.west);}
+\end{tikzpicture}

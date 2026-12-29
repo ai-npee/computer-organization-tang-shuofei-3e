@@ -1,0 +1,36 @@
+\TSPage{324}{7}{指令系统}
+且有基址寄存器和变址寄存器，故取2位寻址特征位，其指令格式如下：
+\begin{center}\input{figures/cn4-bitfields.tex}\begin{tikzpicture}[x=.31cm,y=.63cm,font=\small]\CNFieldRow{0}{1}{7/OP,2/M,7/AD}\end{tikzpicture}\end{center}
+其中，OP 为操作码，可完成105种操作；M 为寻址特征，可反映四种寻址方式；AD 为形式地址。
+
+这种指令格式可直接寻址 $2^7=128$，一次间接寻址的寻址范围是 $2^{16}=65\,536$。
+
+（2）容量为16 MB 的存储器，正好与存储字长为16位的8 M存储器容量相等，即16 MB=8 M$\times$16位。欲使指令直接访问16 MB 的主存，可采用双字长指令，其操作码和寻址特征位均不变，其格式如下：
+\begin{center}
+\begin{tikzpicture}[x=.31cm,y=.63cm,font=\small]\CNFieldRow{0}{1}{7/OP,2/M,7/$AD_1$}\CNFieldRow{-.8}{0}{16/$AD_2$}\end{tikzpicture}
+\end{center}
+其中，形式地址为 $AD_1//AD_2$，共 $7+16=23$ 位。$2^{23}=8\ \mathrm M$，即可直接访问主存的任一位置。
+\end{answer}
+\begin{question}{c07.ex.006}{example}\TSExample{c07.ex.006}{7.6} 某模型机共有64种操作，操作码位数固定，且具有以下特点。
+
+（1）采用一地址或二地址格式。
+
+（2）有寄存器寻址、直接寻址和相对寻址（位移量为 $-128\sim+127$）三种寻址方式。
+
+（3）有16个通用寄存器，算术运算和逻辑运算的操作数均在寄存器中，结果也在寄存器中。
+
+（4）取数/存数指令在通用寄存器和存储器之间传送数据。
+
+（5）存储器容量为1 MB，按字节编址。
+
+要求设计算逻指令、取数/存数指令和相对转移指令的格式，并简述理由。
+\end{question}
+\begin{answer}{c07.ex.006}{example}\TSAnswer{}（1）算逻指令格式为寄存器-寄存器型，取单字长16位。
+\begin{center}\begin{tikzpicture}[x=.4cm,y=.60cm,font=\small]\CNFieldRow{0}{1}{6/OP,2/M,4/$R_i$,4/$R_j$}\end{tikzpicture}\end{center}
+其中，OP 为操作码，6位，可实现64种操作；M 为寻址模式，2位，可反映寄存器寻址、直接寻址、相对寻址；$R_i$ 和 $R_j$ 各取4位，指出源操作数和目的操作数的寄存器（共16个）编号。
+
+（2）取数/存数指令格式为寄存器-存储器型，取双字长32位，格式如下：
+\begin{center}\begin{tikzpicture}[x=.4cm,y=.60cm,font=\small]\CNFieldRow{0}{1}{6/OP,2/M,4/$R_i$,4/$A_1$}\CNFieldRow{-.8}{0}{16/$A_2$}\end{tikzpicture}\end{center}
+其中，OP 为操作码，6位不变；M 为寻址模式，2位不变；$R_i$ 为4位，源操作数地址（存数指令）或目的操作数地址（取数指令）；$A_1$ 和 $A_2$ 共20位，为存储器地址，可直接访问按字节编址的1 MB 存储器。
+
+（3）相对转移指令为一地址格式，取单字长16位，格式如下：

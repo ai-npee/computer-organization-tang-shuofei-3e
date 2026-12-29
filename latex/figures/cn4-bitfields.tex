@@ -1,0 +1,2 @@
+% proportioned instruction fields; entry form label/width
+\global\long\def\CNFieldRow#1#2#3{\begin{scope}[shift={(0,#1)}]\def\xx{0}\foreach \w/\t in {#3}{\pgfmathsetmacro{\zz}{\xx+\w}\draw(\xx,0)rectangle(\zz,.8);\node at({(\xx+\zz)/2},.4){\t};\ifnum#2=1\node at({(\xx+\zz)/2},1.08){\w};\else\ifnum#2=2\node at({(\xx+\zz)/2},-.27){\w};\fi\fi\xdef\xx{\zz}}\end{scope}}

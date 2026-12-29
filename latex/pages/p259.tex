@@ -1,0 +1,53 @@
+\TSPage{259}{6}{计算机的运算方法}
+\noindent 真正的余数。
+
+\TSCircle{3} 笔算求商时是从高位向低位逐位求的，而要求机器把每位商直接写到寄存器的不同位置也是不可取的。计算机可将每一位商直接写到寄存器的最低位，并把原来的部分商左移一位，这样更有利于硬件实现。
+
+综上所述便可得原码除法运算规则。
+
+\noindent 2. 原码除法
+
+原码除法和原码乘法一样，符号位是单独处理的，下面以小数为例。
+
+设
+\[\begin{aligned}
+{}[x]_{\text{原}}&=x_0.x_1x_2\cdots x_n\\
+{}[y]_{\text{原}}&=y_0.y_1y_2\cdots y_n
+\end{aligned}\]
+\noindent 则
+\[\left[\dfrac xy\right]_{\text{原}}=(x_0\oplus y_0).\dfrac{0.x_1x_2\cdots x_n}{0.y_1y_2\cdots y_n}\]
+式中，$0.x_1x_2\cdots x_n$为$x$的绝对值，记作$x^*$；$0.y_1y_2\cdots y_n$为$y$的绝对值，记作$y^*$。
+
+即商符由两数符号位进行异或运算求得，商值由两数绝对值相除（$\dfrac{x^*}{y^*}$）求得。
+
+小数定点除法对被除数和除数有一定的约束，即必须满足下列条件：
+\[0<|\text{被除数}|\leq|\text{除数}|\]
+实现除法运算时，还应避免除数为0或被除数为0。前者结果为无限大，不能用机器的有限位数表示；后者结果总是0，这个除法操作没有意义，浪费了机器时间。商的位数一般与操作数的位数相同。
+
+原码除法中由于对余数的处理不同，又可分为恢复余数法和不恢复余数法（加减交替法）两种。
+
+（1）恢复余数法
+
+恢复余数法的特点是：当余数为负时，需加上除数，将其恢复成原来的余数。
+
+由上所述，商值的确定是通过比较被除数和除数的绝对值大小，即$x^*-y^*$实现的，而计算机内只设加法器，故需将$x^*-y^*$操作变为$[x^*]_{\text{补}}+[-y^*]_{\text{补}}$的操作。
+
+\begin{question}{c06.ex.024}{example}
+\TSExample{c06.ex.024}{6.24} 已知$x=-0.1011,y=-0.1101$，求$\left[\dfrac xy\right]_{\text{原}}$。
+\end{question}
+\begin{answer}{c06.ex.024}{example}
+\TSAnswer{} 由$x=-0.1011,y=-0.1101$
+
+\noindent 得\qquad $[x]_{\text{原}}=1.1011,x^*=0.1011$
+
+\hspace{3em}$[y]_{\text{原}}=1.1101,y^*=0.1101,[-y^*]_{\text{补}}=1.0011$
+
+表6.20列出了例6.24商值的求解过程。
+\TSTableCaption{6.20}{例6.24恢复余数法的求解过程}
+\begin{center}\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.3\linewidth}|>{\raggedleft\arraybackslash}p{.23\linewidth}|X}\hline
+\rowcolor{gray!20}被除数（余数）&\multicolumn{1}{c|}{商}&\centering\arraybackslash 说\qquad 明\\\hline
+$0.\ 1\ 0\ 1\ 1$&$0.\ 0\ 0\ 0\ 0$&\\
+$+1.\ 0\ 0\ 1\ 1$&&$+[-y^*]_{\text{补}}$（减去除数）\\\hline
+\end{tabularx}
+\end{center}

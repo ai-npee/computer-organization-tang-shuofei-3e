@@ -1,0 +1,43 @@
+\TSPage{58}{3}{系统总线}
+忙、BR总线请求、BG总线同意），其中总线同意信号 BG 是串行地从一个 I/O接口送到下一个 I/O接口。如果 BG 到达的接口有总线请求，BG信号就不再往下传，意味着该接口获得了总线使用权，并建立总线忙 BS 信号，表示它占用了总线。可见在链式查询中，离总线控制部件最近的设备具有最高的优先级。这种方式的特点是：只需很少几根线就能按一定优先次序实现总线控制，并且很容易扩充设备，但对电路故障很敏感，且优先级别低的设备可能很难获得请求。
+\begin{center}\begin{tikzpicture}[x=1mm,y=-.94mm,font=\fontsize{9bp}{10.5bp}\selectfont,>=Latex]
+\begin{scope}
+\draw(0,0)rectangle(10,37)node[midway,align=center]{总\\线\\控\\制\\部\\件};
+\draw(10,2)--(105,2) (10,6)--(105,6);\draw[<-](10,11)--(105,11);\draw[<-](10,15)--(105,15);
+\node[anchor=west]at(105,2){数据线};\node[anchor=west]at(105,6){地址线};\node[above]at(20,11){BS};\node[below]at(20,15){BR};
+\foreach \x/\n in {40/0,66/1,92/n}{
+ \draw({\x-10},20)rectangle({\x+10},28)node[midway]{I/O接口\n};
+ \foreach \dx/\y in {6/2,2/6}{\draw[->]({\x+\dx},\y)--({\x+\dx},20);\fill({\x+\dx},\y)circle(.65pt);}
+ \draw[->]({\x-2},20)--({\x-2},11);\draw[->]({\x-6},20)--({\x-6},15);
+ \draw[dashed]({\x-6},28)to[out=-45,in=225]({\x+6},28);
+}
+\draw[->](10,34)--(34,34)--(34,28);\draw[->](46,28)--(46,34)--(60,34)--(60,28);\draw[->](72,28)--(72,34)--(86,34)--(86,28);\draw[->](98,28)--(98,34)--(111,34);
+\node[above]at(20,34){BG};\node at(114,34){$\cdots$};\node at(79,24){$\cdots$};\node at(57,42){（a）链式查询方式};
+\end{scope}
+\begin{scope}[yshift=-46mm]
+\draw(0,0)rectangle(10,32)node[midway,align=center]{总\\线\\控\\制\\部\\件};
+\foreach \y/\name in {2/数据线,6/地址线,10/设备地址线}{\draw(10,\y)--(105,\y);\node[anchor=west]at(105,\y){\name};}
+\draw[<-](10,15)--(105,15);\draw[<-](10,19)--(105,19);\node[above]at(20,15){BS};\node[above]at(20,19){BR};
+\foreach \x/\n in {36/0,62/1,89/n}{
+\draw({\x-10},25)rectangle({\x+10},33)node[midway]{I/O接口\n};
+\foreach \dx/\y in {7/2,3/6,-1/10}{\draw[->]({\x+\dx},\y)--({\x+\dx},25);\fill({\x+\dx},\y)circle(.65pt);}
+\draw[->]({\x-5},25)--({\x-5},15);\draw[->]({\x-8},25)--({\x-8},19);}
+\node at(75.5,29){$\cdots$};\node at(57,39){（b）计数器定时查询方式};
+\end{scope}
+\begin{scope}[yshift=-88mm]
+\draw(0,0)rectangle(10,37)node[midway,align=center]{总\\线\\控\\制\\部\\件};
+\draw(10,2)--(105,2) (10,6)--(105,6);
+\node[anchor=west]at(105,2){地址线};\node[anchor=west]at(105,6){数据线};
+\foreach \x/\n/\yg/\yr in {29/0/31/35,57/1/21/25,87/n/11/15}{
+\draw({\x-10},40)rectangle({\x+10},48)node[midway]{I/O接口\n};
+\draw[->]({\x+6},2)--({\x+6},40);\fill({\x+6},2)circle(.65pt);
+\draw[->]({\x+2},6)--({\x+2},40);\fill({\x+2},6)circle(.65pt);
+\draw[->](10,\yg)--({\x-2},\yg)--({\x-2},40);
+\draw[<-](10,\yr)--({\x-6},\yr)--({\x-6},40);
+\node[above]at({\x-6},\yg){BG$_{\n}$};\node[above]at({\x-10},\yr){BR$_{\n}$};}
+\node at(72,44){$\cdots$};\node at(57,54){（c）独立请求方式};
+\end{scope}
+\end{tikzpicture}\end{center}
+\TSCaption{3.15}{集中控制的三种优先权仲裁方式}
+（2）计数器定时查询
+\par 计数器定时查询方式如图3.15（b）所示。与图3.15（a）相比，多了一组设备地址线，少了一根总线同意线 BG。总线控制部件接到由 BR 送来的总线请求信号后，在总线未被使用（BS$=0$）

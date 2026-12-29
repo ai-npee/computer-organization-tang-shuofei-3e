@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=.6cm,y=.66cm,font=\small,>=stealth,
+blk/.style={draw,align=center,minimum width=2.45cm,minimum height=.52cm,inner sep=1pt},
+dec/.style={diamond,draw,aspect=2.35,align=center,minimum width=2.03cm,minimum height=.86cm,inner sep=0pt}]
+\foreach \y/\id/\lab in {10.0/protect/保护寄存器内容,8.9/count/设置计数值,7.8/base/设置主存缓冲区首址,6.6/start/{启动 I/O设备},3.65/data/传送一个数据,2.55/addr/修改主存地址,1.45/chk/修改计数值,-1.1/end/{结束 I/O传送}}{\node[blk](\id)at(0,\y){\lab};}
+\node[dec](yes)at(0,5.04){准备好？};
+\node[dec](done)at(0,.08){传送完？};
+\foreach \u/\v in {protect/count,count/base,base/start,start/yes,yes/data,data/addr,addr/chk,chk/done,done/end}{\draw[->](\u)--(\v);}
+\node[right,inner sep=.2pt,font=\scriptsize]at($(yes.south)!.5!(data.north)+(0.20,0)$){Y};\node[right,inner sep=.2pt,font=\scriptsize]at($(done.south)!.5!(end.north)+(0.20,0)$){Y};
+\draw[->](yes.east)--(2.63,5.04)|-(0,5.98);\node[above right]at(yes.east){N};
+\draw[->](done.west)--(-3,.08)|-(0,7.29);\node[above left]at(done.west){N};
+\end{tikzpicture}

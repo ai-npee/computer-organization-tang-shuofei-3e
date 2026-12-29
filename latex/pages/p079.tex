@@ -1,0 +1,15 @@
+\TSPage{79}{4}{存储器}
+\begin{center}
+\input{figures/fig-p079-01.tex}
+\TSCaption{4.14}{2114 RAM 矩阵结构示意图}
+\end{center}
+\begin{center}
+\input{figures/fig-p079-02.tex}
+\TSCaption{4.15}{2114 RAM 的读周期时序}
+\end{center}
+
+需注意一点，从片选失效到输出高阻需一段时间 $t_{\mathrm{OTD}}$，故地址失效后，数据线上的有效数据有一段维持时间 $t_{\mathrm{OHA}}$，以保证所读的数据可靠。
+
+2）写周期时序
+
+\TSRef{fig.4.16}{图 4.16} 是 2114 RAM 写周期时序。

@@ -1,0 +1,15 @@
+\TSPage{208}{5}{输入输出系统}
+图5.49（b）是独立的 DMA 请求方式，每一个 DMA 接口各有一对独立的 DMA 请求线和 DMA 响应线，它由 CPU 的优先级判别机构裁决首先响应哪个请求，并在响应线上发出响应信号，被获得响应信号的 DMA 接口便可控制总线与主存传送数据。
+
+\begin{center}\input{assets/unit2/fig5-49.tex}\TSCaption{5.49}{DMA接口与系统的连接方式}\end{center}
+
+\noindent 3. DMA小结
+
+与程序中断方式相比，DMA 方式有如下特点。
+\begin{enumerate}[label=\protect\TSCircle{\arabic*}]
+\item 从数据传送看，程序中断方式靠程序传送，DMA 方式靠硬件传送。
+\item 从 CPU 响应时间看，程序中断方式是在一条指令执行结束时响应，而 DMA 方式可在指令周期内的任一存取周期结束时响应。
+\item 程序中断方式有处理异常事件的能力，DMA 方式没有这种能力，主要用于大批数据的传送，如硬盘存取、图像处理、高速数据采集系统等，可提高数据吞吐量。
+\item 程序中断方式需要中断现行程序，故需保护现场；DMA 方式不中断现行程序，无须保护现场。
+\item DMA 的优先级比程序中断的优先级高。
+\end{enumerate}

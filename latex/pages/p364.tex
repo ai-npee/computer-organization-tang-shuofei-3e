@@ -1,0 +1,42 @@
+\TSPage{364}{8}{CPU 的结构和功能}
+（3）关中断
+
+CPU 进入中断周期，意味着 CPU 响应了某个中断源的请求，为了确保 CPU 响应后所需做的
+\par\noindent\begin{minipage}[t]{.54\linewidth}
+一系列操作不至于又受到新的中断请求的干扰，在中断周期内必须自动关中断，以禁止 CPU 再次响应新的中断请求。图8.30是 CPU 自动关中断的示意图。图中允许中断触发器 EINT 和中断标记触发器 INT 可选用标准的 R-S 触发器。当进入中断周期时，INT 为“1”状态，触发器原端输出有一个正跳变，经反相后产生一个负跳变，使 EINT 置“0”，即关中断。
+
+上述保护断点、寻找入口地址和关中断这些操作都是在中断周期内由一条中断隐指令完成的。所谓中断隐指令，即在机器指令系统中没有的指令，它是 CPU 在中断周期内由硬件自动完成的一条指令。
+\end{minipage}\hfill\begin{minipage}[t]{.44\linewidth}\centering
+\vspace{4pt}
+\begin{tikzpicture}[font=\scriptsize,>=stealth,x=.8cm,y=.82cm]
+\node[draw,minimum width=1.5cm] (pc)at(0,3.55){PC};\node[draw,align=center] (va)at(0,2.1){向量地址\\形成部件};\draw[->,double](va)--(pc);
+\foreach \x/\t in {3/INT,5.4/EINT}{\draw(\x-.6,2.6)rectangle(\x+.65,3.85);\node at(\x,3.25){\t};\node at(\x-.4,3.65){Q};\node at(\x-.4,2.82){S};\node at(\x+.4,2.82){R};}
+\node[draw,minimum width=.75cm] (a)at(2.5,1.9){\&};\node[draw,minimum width=.75cm] (b)at(5.8,1.9){1};\node[draw,minimum width=1.2cm] (or)at(2.3,.75){$\geq1$};\node[draw,minimum width=1.5cm] (q)at(2.3,-.9){排队器};
+\draw([yshift=1.25pt]a.north)circle(1.25pt);\draw([yshift=2.5pt]a.north)--(2.5,2.6);\draw([yshift=1.25pt]b.north)circle(1.25pt);\draw([yshift=2.5pt]b.north)--(5.8,2.6);\draw(2.5,3.85)--(2.5,4.12)--(3.85,4.12)--(3.85,1.1)--(5.8,1.1)--(b.south);\draw(4.95,3.85)--(4.95,4.12)--(4.4,4.12)--(4.4,1.45)--(2.9,1.45)--(2.9,1.9);
+\draw(or.north)--(a.south);\foreach \i/\j in {1.9/-.45,2.15/-.25,2.8/.45}{\draw(\i,-.64)--(\i,.45);\fill(\i,-.02)circle(1pt);\draw[->](\i,-.02)--(\i,-.37-\i/10)--(\j,-.37-\i/10)--(\j,1.5);}
+\node at(2.48,-.35){$\cdots$};\node at(.08,.7){$\cdots$};
+\end{tikzpicture}
+\TSCaption{8.30}{硬件关中断示意图}
+\end{minipage}\par
+\TSSub{8.4.5}{保护现场和恢复现场}{364}
+保护现场应该包括保护程序断点和保护 CPU 内部各寄存器内容的现场两个方面。程序断点的现场由中断隐指令完成，各寄存器内的现场可在中断服务程序中由用户（或系统）用机器指令编程实现，参见5.5.5节及图5.43。
+
+恢复现场是指在中断返回前，必须将寄存器的内容恢复到中断处理前的状态，这部分工作也由中断服务程序完成，如图5.43所示。
+\TSSub{8.4.6}{中断屏蔽技术}{364}
+中断屏蔽技术主要用于多重中断。
+
+1. 多重中断的概念
+
+\noindent\begin{minipage}[t]{.27\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[font=\scriptsize,>=stealth,x=.91cm,y=.86cm]
+\foreach \x/\t/\r/\s in {0/$k$/$k+1$/第一次,1/$l$/$l+1$/第二次,2/$m$/$m+1$/第三次}{\draw(\x,2.5)--(\x,1.5)node[left]{\t};\draw[->](\x,1.5)--(\x+1,2.5);\draw[->](\x+1,0)--(\x,1)node[left]{\r};\draw(\x,1)--(\x,0); \node[align=center]at(\x+.2,-.48){\s\\中断};}
+\draw(3,2.5)--(3,0);
+\end{tikzpicture}
+\TSCaption{8.31}{多重中断示意图}
+\end{minipage}\hfill\begin{minipage}[t]{.70\linewidth}\vspace{0pt}
+当 CPU 正在执行某个中断服务程序时，另一个中断源又提出了新的中断请求，而 CPU 又响应了这个新的请求，暂时停止正在运行的服务程序，转去执行新的中断服务程序，这称为多重中断，又称中断嵌套，如图8.31所示。如果 CPU 对新的请求不予响应，待执行完当前的服务程序后再响应，即为单重中断。中断系统若要具有处理多重中断的功能，必须具备各项条件。
+
+2. 实现多重中断的条件
+
+\TSCircle{1} 提前设置“开中断”指令。
+\end{minipage}

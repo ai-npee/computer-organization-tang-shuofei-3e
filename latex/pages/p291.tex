@@ -1,0 +1,49 @@
+\TSPage{291}{6}{计算机的运算方法}
+（4）补码表示的定点整数。
+\par（5）原码表示的定点整数。
+\par（6）浮点数的格式为：阶码6位（含1位阶符），尾数10位（含1位数符）。分别写出正数和负数的表示范围。
+\par（7）浮点数格式同（6），机器数采用补码规格化形式，分别写出其对应的正数和负数的真值范围。
+\end{question}
+\begin{question}{c06.hw.017}{exercise}
+\TSQuestion{c06.hw.017}{6.17} 设机器数字长为8位（含1位符号位），对下列各机器数进行算术左移一位、两位，算术右移一位、两位，讨论结果是否正确。
+\par $[x]_{\text{原}}=0.0011010;[x]_{\text{补}}=0.1010100;[x]_{\text{反}}=1.0101111;$
+\par $[x]_{\text{原}}=1.1101000;[x]_{\text{补}}=1.1101000;[x]_{\text{反}}=1.1101000;$
+\par $[x]_{\text{原}}=1.0011001;[x]_{\text{补}}=1.0011001;[x]_{\text{反}}=1.0011001$。
+\end{question}
+\begin{question}{c06.hw.018}{exercise}
+\TSQuestion{c06.hw.018}{6.18} 试比较逻辑移位和算术移位。
+\end{question}
+\begin{question}{c06.hw.019}{exercise}
+\TSQuestion{c06.hw.019}{6.19} 设机器数字长为8位（含1位符号位），用补码运算规则计算下列各题。
+\par（1）$A=\dfrac9{64},B=-\dfrac{13}{32}$，求$A+B$。
+\par（2）$A=\dfrac{19}{32},B=-\dfrac{17}{128}$，求$A-B$。
+\par（3）$A=-\dfrac3{16},B=\dfrac9{32}$，求$A+B$。
+\par（4）$A=-87,B=53$，求$A-B$。
+\par（5）$A=115,B=-24$，求$A+B$。
+\end{question}
+\begin{question}{c06.hw.020}{exercise}
+\TSQuestion{c06.hw.020}{6.20} 用原码一位乘、两位乘和补码一位乘（Booth算法）、两位乘计算$x\cdot y$。
+\par（1）$x=0.110111,y=-0.101110$。
+\par（2）$x=-0.010111,y=-0.010101$。
+\par（3）$x=19,y=35$。
+\par（4）$x=0.11011,y=-0.11101$。
+\end{question}
+\begin{question}{c06.hw.021}{exercise}
+\TSQuestion{c06.hw.021}{6.21} 用原码加减交替法和补码加减交替法计算$x\div y$。
+\par（1）$x=0.100111,y=0.101011$。
+\par（2）$x=-0.10101,y=0.11011$。
+\par（3）$x=0.10100,y=-0.10001$。
+\par（4）$x=\dfrac{13}{32},y=-\dfrac{27}{32}$。
+\end{question}
+\begin{question}{c06.hw.022}{exercise}
+\TSQuestion{c06.hw.022}{6.22} 设机器数字长为16位（含1位符号位），若一次移位需$1\,\mu\mathrm s$，一次加法需$1\,\mu\mathrm s$，试问原码一位乘、补码一位乘、原码加减交替除和补码加减交替法最多各需多少时间？
+\end{question}
+\begin{question}{c06.hw.023}{exercise}
+\TSQuestion{c06.hw.023}{6.23} 画出实现Booth算法的运算器框图。要求如下：
+\par（1）寄存器和全加器均用方框表示，指出寄存器和全加器的位数。
+\par（2）说明加和移位的次数。
+\par（3）详细画出最低位全加器的输入电路。
+\par（4）描述Booth算法重复加和移位的过程。
+\end{question}
+\begin{question}{c06.hw.024}{exercise}
+\TSQuestion{c06.hw.024}{6.24} 画出实现补码加减交替法的运算器框图。要求如下：

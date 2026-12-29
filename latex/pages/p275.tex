@@ -1,0 +1,50 @@
+\TSPage{275}{6}{计算机的运算方法}
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,scale=.84,transform shape,>=stealth,process/.style={draw,align=center,minimum width=25mm,minimum height=6.5mm},term/.style={draw,rounded corners=3mm,minimum width=13mm,minimum height=5mm},decision/.style={draw,diamond,aspect=2.2,inner sep=1.5pt,minimum width=24mm,minimum height=10mm,align=center}]
+\node[term](s)at(0,0){开始};
+\node[process](delta)at(0,-11){求阶差$\Delta j$};
+\node[process](keep)at(0,-22){保留大阶};
+\node[process](align)at(0,-33){对阶：小阶的尾数右移$j$位};
+\node[process](add)at(0,-44){尾数加（减）};
+\node[decision,minimum width=36mm](test)at(0,-59){判断尾数\\加（减）结果};
+\node[process,minimum width=33mm](right)at(-29,-77){右规：尾数右移一位，\\大阶加1};
+\node[process,minimum width=33mm](left)at(29,-79){左规：尾数左移$k$位，\\直到满足要求为止，\\大阶减$k$};
+\node[process](round)at(-29,-92){舍入（0舍1入）};
+\node[decision](ovm)at(-29,-108){尾数是\\否溢出};
+\node[process,minimum width=33mm](r2)at(6,-118){右规：尾数右移一位，\\大阶加1};
+\node[decision](ove)at(-29,-141){阶码是\\否溢出};
+\node[process](zero)at(-53,-151){置机器0};
+\node[process](flag)at(-3,-151){置溢出标志};
+\node[term](end)at(-53,-164){结束};
+\node[below]at(-3,-161){溢出中断处理};
+\foreach \a/\b in {s/delta,delta/keep,keep/align,align/add,add/test,right/round,round/ovm,zero/end}{\draw[->](\a)--(\b);}
+\draw[->]($(test.south west)$)--node[above left]{溢出}(right.north);
+\draw[->]($(test.south east)$)--node[above right]{未溢出}(left.north);
+\draw[->](test.west)--node[above]{全“0”}(-53,-59)--(zero.north);
+\draw(test.east)--node[above]{规格化数}(53,-59)--(53,-130);
+\draw[->](left.south)--(29,-94)--(53,-94);
+\draw[->](ovm.east)--node[above]{Y}(6,-108)--(r2.north);
+\draw[->](ovm.south)--node[right]{N}(ove.north);
+\draw[->](r2.south)--(6,-130)--(-29,-130);
+\draw[->](53,-130)--(-29,-130);
+\draw[->](ove.west)--node[above]{下溢}(-53,-141);
+\draw[->](ove.south)--node[right]{正常}(-29,-157)--(-53,-157);
+\draw[->](ove.east)--node[above]{上溢}(-3,-141)--(flag.north);
+\draw[->](flag.south)--(-3,-161);
+\end{tikzpicture}
+\TSCaption{6.15}{浮点补码加减运算流程}
+\end{center}
+在运算中也要考虑规格化和舍入问题。
+
+\noindent 1. 阶码运算
+
+若阶码用补码运算，乘积的阶码为$[j_x]_{\text{补}}+[j_y]_{\text{补}}$，商的阶码为$[j_x]_{\text{补}}-[j_y]_{\text{补}}$。两个同号的阶码相加或异号的阶码相减可能产生溢出，此时应做溢出判断。
+
+若阶码用移码运算，则
+
+\noindent 因为
+\[\begin{aligned}
+{}[j_x]_{\text{移}}&=2^n+j_x\quad -2^n\leq j_x<2^n\quad(n\text{为整数的位数})\\
+{}[j_y]_{\text{移}}&=2^n+j_y\quad -2^n\leq j_y<2^n\quad(n\text{为整数的位数})
+\end{aligned}\]
+\noindent 所以\qquad$[j_x]_{\text{移}}+[j_y]_{\text{移}}=2^n+j_x+2^n+j_y$

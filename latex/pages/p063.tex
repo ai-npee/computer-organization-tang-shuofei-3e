@@ -1,0 +1,38 @@
+\TSPage{63}{3}{系统总线}
+% 图3.19在原书浮至本页页首，属于前方正文，不作为本例题面。
+\begin{center}\begin{tikzpicture}[x=1mm,y=-1mm,font=\fontsize{9bp}{10.5bp}\selectfont,>=Latex]
+\newcommand\bitsline[1]{\foreach \i in {0,...,7}{\draw({#1+7.4*\i},0)rectangle({#1+7.4*(\i+1)},6)node[midway]{0/1};}}
+\begin{scope}
+\draw(-7,0)--(0,0)--(0,6)--(7.4,6)--(7.4,0);\node at(3.7,3){0};
+\bitsline{7.4}
+\draw(66.6,0)rectangle(74,6)node[midway]{0/1};\draw(74,0)--(96,0)--(96,6)--(103.4,6)--(103.4,0);\draw(103.4,0)rectangle(110.8,6)node[midway]{0/1};
+\draw[<->](0,-18)--(81.4,-18)node[midway,above]{一帧，第$n$个字符};\draw[<->](96,-18)--(124,-18)node[midway,above]{第$(n+1)$个字符};
+\foreach \x/\lab in {3.7/{起\\始\\位},70.3/{奇偶\\校验位},77.7/{终\\止\\位},99.7/{起\\始\\位}}{\node[align=center,anchor=south]at(\x,-1){\lab};}
+\draw[decorate,decoration={brace,mirror}](7.4,-1)--(66.6,-1);\node[above]at(37,-3){8位数据};\node[above]at(88.7,-1){空闲位};\node[align=center,anchor=east]at(-4,-11){MARK\\终止位或\\空闲位};
+\draw[->](11,13)--(11,6);\node[below,align=center]at(11,13){低位\\（先）};\draw[->](63,13)--(63,6);\node[below,align=center]at(63,13){高位\\（后）};\draw[->](100,14)--(100,6);\node[below,align=center]at(100,14){下降沿指出下\\一字符的开始};
+\draw[<->](0,11)--(7.4,11);\node[below,align=center]at(0,12){一位时间取\\决于波特率};
+\node at(56,31){（a）小于最高数据传送率};
+\end{scope}
+\begin{scope}[yshift=-47mm]
+\draw(-22.2,0)rectangle(-14.8,6)node[midway]{0/1};\draw(-14.8,0)rectangle(-7.4,6)node[midway]{0/1};\draw(-7.4,0)rectangle(0,6)node[midway]{1};
+\draw(0,0)rectangle(7.4,6)node[midway]{0};\bitsline{7.4}\draw(66.6,0)rectangle(74,6)node[midway]{0/1};\draw(74,0)--(81.4,0)--(81.4,6)--(88.8,6)--(88.8,0);\foreach \i in {0,1,2}{\draw({88.8+7.4*\i},0)rectangle({96.2+7.4*\i},6)node[midway]{0/1};}\node at(115,3){$\cdots$};
+\draw[<->](-25,-18)--(0,-18)node[midway,above]{第$(n-1)$个字符};\draw[<->](0,-18)--(81.4,-18)node[midway,above]{第$n$个字符};\draw[<->](81.4,-18)--(124,-18)node[midway,above]{第$(n+1)$个字符};
+\foreach \x/\lab in {-11.1/{奇偶\\校验位},-3.7/{终\\止\\位},3.7/{起\\始\\位},70.3/{奇偶\\校验位},77.7/{终\\止\\位},85/{起\\始\\位}}{\node[align=center,anchor=south]at(\x,-1){\lab};}
+\draw[decorate,decoration={brace,mirror}](7.4,-1)--(66.6,-1);\node[above]at(37,-3){8位数据};\node[above]at(103,-3){8位数据};
+\draw[->](11,13)--(11,6)node[below]{};\node[below]at(11,13){低位};\draw[->](63,13)--(63,6);\node[below]at(63,13){高位};\draw[->](85,13)--(85,6);\node[below,align=center]at(85,13){下降沿指出下\\一字符的开始};
+\node at(51,27){（b）最高数据传送率};
+\end{scope}
+\end{tikzpicture}\end{center}
+\TSCaption{3.19}{两种传输率的异步串行传送字符格式}
+故波特率为 $(1+7+1+1)\times120=1200$ bps$=1200$ 波特
+\end{answer}
+\begin{question}{c03.ex.003}{example}\TSExample{c03.ex.003}{3.3}画图说明用异步串行传输方式发送十六进制数据95H。要求字符格式为：1位起始位、8位数据位、1位偶校验位、1位终止位。\end{question}
+\begin{answer}{c03.ex.003}{example}\TSAnswer{}异步串行传送在起始位之后传输的是数据位的最低位（95H的最低位 D$_0=1$），而且数据位的最高位（95H的最高位 D$_7=1$）传输之后传输校验位，最后是终止位。数据95H的偶校验位为0，其波形图如图3.20所示。
+\begin{center}\begin{tikzpicture}[x=1mm,y=-1mm,font=\fontsize{9bp}{11bp}\selectfont]
+\draw(-7,0)--(0,0)--(0,8)--(7,8)--(7,0)--(14,0)--(14,8)--(21,8)--(21,0)--(28,0)--(28,8)--(35,8)--(35,0)--(42,0)--(42,8)--(56,8)--(56,0)--(63,0)--(63,8)--(70,8)--(70,0)--(78,0);
+\foreach \x/\n in {3.5/{起\\始\\位},10.5/{D$_0$},17.5/{D$_1$},24.5/{D$_2$},31.5/{D$_3$},38.5/{D$_4$},45.5/{D$_5$},52.5/{D$_6$},59.5/{D$_7$},66.5/{校\\验\\位},73.5/{停\\止\\位}}{\node[align=center]at(\x,-7){\n};}
+\foreach \x in {0,7,...,77}{\draw(\x,-4)--(\x,-10);}
+\end{tikzpicture}\end{center}
+\TSCaption{3.20}{数据95H的传送波形}
+\end{answer}
+由于异步串行通信字符格式中包含若干附加位，如起始位、终止位、校验位，而且终止位又有1位、1.5位、2位之分，若只考虑有效数据位，可用比特率来衡量异步串行通信的数据传输速率，即单位时间内传送二进制有效数据的位数，单位用 bps 表示。

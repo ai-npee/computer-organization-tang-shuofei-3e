@@ -1,0 +1,88 @@
+\TSPage{211}{5}{输入输出系统}\fontsize{10.3bp}{14.7bp}\selectfont
+\begin{question}{c05.hw.006}{exercise}\TSQuestion{c05.hw.006}{5.6}
+字符显示器的接口电路中配有缓冲存储器和只读存储器，各有何作用？
+\end{question}
+\begin{question}{c05.hw.007}{exercise}\TSQuestion{c05.hw.007}{5.7}
+试比较针式打印机、激光打印机和喷墨打印机的特点。
+\end{question}
+\begin{question}{c05.hw.008}{exercise}\TSQuestion{c05.hw.008}{5.8}
+某计算机的 I/O 设备采用异步串行传送方式传送字符信息。字符信息的格式为1位起始位、7位数据位、1位检验位和1位停止位。若要求每秒钟传送480个字符，那么该设备的数据传送速率为多少？
+\end{question}
+\begin{question}{c05.hw.009}{exercise}\TSQuestion{c05.hw.009}{5.9}
+什么是多媒体技术？简要说明研制多媒体计算机的关键技术。
+\end{question}
+\begin{question}{c05.hw.010}{exercise}\TSQuestion{c05.hw.010}{5.10}
+什么是 I/O 接口，它与端口有何区别？为什么要设置 I/O 接口？I/O 接口如何分类？
+\end{question}
+\begin{question}{c05.hw.011}{exercise}\TSQuestion{c05.hw.011}{5.11}
+简述 I/O 接口的功能和基本组成。
+\end{question}
+\begin{question}{c05.hw.012}{exercise}\TSQuestion{c05.hw.012}{5.12}
+结合程序查询方式的接口电路，说明其工作过程。
+\end{question}
+\begin{question}{c05.hw.013}{exercise}\TSQuestion{c05.hw.013}{5.13}
+说明中断向量地址和入口地址的区别和联系。
+\end{question}
+\begin{question}{c05.hw.014}{exercise}\TSQuestion{c05.hw.014}{5.14}
+在什么条件下，I/O设备可以向 CPU 提出中断请求？
+\end{question}
+\begin{question}{c05.hw.015}{exercise}\TSQuestion{c05.hw.015}{5.15}
+什么是中断允许触发器？它有何作用？
+\end{question}
+\begin{question}{c05.hw.016}{exercise}\TSQuestion{c05.hw.016}{5.16}
+在什么条件和什么时间，CPU 可以响应 I/O 的中断请求？
+\end{question}
+\begin{question}{c05.hw.017}{exercise}\TSQuestion{c05.hw.017}{5.17}
+某系统对输入数据进行取样处理，每抽取一个输入数据，CPU 就要中断处理一次，将取样的数据存至存储器的缓冲区中，该中断处理需 $P$ 秒。此外，缓冲区内每存储 $N$ 个数据，主程序就要将其取出进行处理，这个处理需 $Q$ 秒。试问该系统可以跟踪到每秒多少次中断请求？
+\end{question}
+\begin{question}{c05.hw.018}{exercise}\TSQuestion{c05.hw.018}{5.18}
+试以键盘设备为例，结合中断接口电路，说明其工作过程。
+\end{question}
+\begin{question}{c05.hw.019}{exercise}\TSQuestion{c05.hw.019}{5.19}
+在程序中断方式中，磁盘申请中断的优先级高于打印机。当打印机正在进行打印时，磁盘申请中断请求。试问是否要将打印机输出停下来，等磁盘操作结束后，打印机输出才能继续进行？为什么？
+\end{question}
+\begin{question}{c05.hw.020}{exercise}\TSQuestion{c05.hw.020}{5.20}
+试比较单重中断和多重中断服务程序的处理流程，说明它们不同的原因。
+\end{question}
+\begin{question}{c05.hw.021}{exercise}\TSQuestion{c05.hw.021}{5.21}
+中断向量通过什么总线送至什么地方？为什么？
+\end{question}
+\begin{question}{c05.hw.022}{exercise}\TSQuestion{c05.hw.022}{5.22}
+程序查询方式和程序中断方式都是通过“程序”传送数据，两者的区别是什么？
+\end{question}
+\begin{question}{c05.hw.023}{exercise}\TSQuestion{c05.hw.023}{5.23}
+调用中断服务程序和调用子程序有何区别？
+\end{question}
+\begin{question}{c05.hw.024}{exercise}\TSQuestion{c05.hw.024}{5.24}
+试分析图5.33所示对多个设备的查询流程，说明这种处理方式存在的问题以及如何改进。
+\end{question}
+\begin{question}{c05.hw.025}{exercise}\TSQuestion{c05.hw.025}{5.25}
+根据以下要求设计一个产生3个设备向量地址的电路。
+\begin{enumerate}[label=（\arabic*）,leftmargin=2em]
+\item 3个设备的优先级按 $\mathrm{A}\to\mathrm{B}\to\mathrm{C}$ 降序排列。
+\item A、B、C的向量地址分别为110100、010100、000110。
+\item 排队器采用链式排队电路。
+\item 当 CPU 发来中断响应信号 INTA 时，可将向量地址取至 CPU。
+\end{enumerate}
+\end{question}
+\begin{question}{c05.hw.026}{exercise}\TSQuestion{c05.hw.026}{5.26}
+什么是多重中断？实现多重中断的必要条件是什么？
+\end{question}
+\begin{question}{c05.hw.027}{exercise}\TSQuestion{c05.hw.027}{5.27}
+DMA 方式有何特点？什么样的 I/O 设备与主机交换信息时采用 DMA 方式，举例说明。
+\end{question}
+\begin{question}{c05.hw.028}{exercise}\TSQuestion{c05.hw.028}{5.28}
+CPU 对 DMA 请求和中断请求的响应时间是否相同？为什么？
+\end{question}
+\begin{question}{c05.hw.029}{exercise}\TSQuestion{c05.hw.029}{5.29}
+结合 DMA 接口电路说明其工作过程。
+\end{question}
+\begin{question}{c05.hw.030}{exercise}\TSQuestion{c05.hw.030}{5.30}
+在 DMA 的工作方式中，CPU 暂停方式和周期挪用方式的数据传送流程有何不同，画图说明。
+\end{question}
+\begin{question}{c05.hw.031}{exercise}\TSQuestion{c05.hw.031}{5.31}
+假设某设备向 CPU 传送信息的最高频率是40\,000次/秒，而相应的中断处理程序执行时间为40 $\mu$s，试问该外设是否可用程序中断方式与主机交换信息，为什么？
+\end{question}
+\begin{question}{c05.hw.032}{exercise}\TSQuestion{c05.hw.032}{5.32}
+设磁盘存储器转速为3\,000 r/min，分8个扇区，每扇区存储1 KB，主存与磁盘存储器数据传送的宽度为16位（即每次传送16位）。假设一条指令最长执行时间是25 $\mu$s，是否可采用一条指令执行结束时响应 DMA 请求的方案，为什么？若不行，应采取什么方案？
+\end{question}

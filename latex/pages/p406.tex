@@ -1,0 +1,51 @@
+% Source printed 406; native visual transcription only.
+\TSPage{406}{10}{控制单元的设计}
+\noindent 接收程序首地址并进行读操作。
+
+\ding{175} 形成下一条微指令的地址。
+
+此微指令的顺序控制字段指出了下一条微指令的地址为 M+1，将 M+1 送至 CMAR，即 $\mathrm{Ad(CMDR)}\to\mathrm{CMAR}$。
+
+\ding{176} 取下一条微指令。
+
+将对应控存 M+1 地址单元中的第二条微指令读到 CMDR 中，即 $\mathrm{CM(CMAR)}\to\mathrm{CMDR}$。
+
+\ding{177} 产生微操作命令。
+
+由第二条微指令的操作控制字段中对应“1”的各位发出控制信号，如 $\mathrm{M(MAR)}\to\mathrm{MDR}$ 使对应主存 2000H 地址单元中的第一条机器指令从主存中读出送至 MDR 中。
+
+\ding{178} 形成下一条微指令的地址。
+
+将第二条微指令下地址字段指出的地址 M+2 送至 CMAR，即
+
+\hspace{2em}$\mathrm{Ad(CMDR)}\to\mathrm{CMAR}$
+
+\hspace{3em}$\vdots$
+
+\noindent 以此类推，直到取出取指周期最后一条微指令，并发出微操作命令为止。此时第一条机器指令“LDA X”已存至指令寄存器 IR 中。
+
+（2）执行阶段
+
+\ding{172} 取数指令微程序首地址的形成。
+
+当取数指令存入 IR 后，其操作码 OP(IR) 直接送到微地址形成部件，该部件的输出即为取数指令微程序的首地址 P，且将 P 送至 CMAR，记作 OP(IR)$\to$微地址形成部件$\to$CMAR。
+
+\ding{173} 取微指令。
+
+将对应控存 P 地址单元中的微指令读到 CMDR 中，即 $\mathrm{CM(CMAR)}\to\mathrm{CMDR}$。
+
+\ding{174} 产生微操作命令。
+
+由微指令操作控制字段中对应“1”的各位发出控制信号，如 $\mathrm{Ad(IR)}\to\mathrm{MAR},1\to\mathrm R$，命令主存读操作数。
+
+\ding{175} 形成下一条微指令的地址。
+
+将此条微指令下地址字段指出的 P+1 送至 CMAR，即 $\mathrm{Ad(CMDR)}\to\mathrm{CMAR}$。
+
+\ding{176} 取微指令，即 $\mathrm{CM(CMAR)}\to\mathrm{CMDR}$。
+
+\ding{177} 产生微操作命令。
+
+\hspace{2em}$\vdots$
+
+\noindent 以此类推，直到取出取数指令微程序的最后一条微指令 P+2，并发出微操作命令。至此即完成了将主存 X 地址单元中的操作数取至累加器 AC 的操作。这条微指令的顺序控制字段为 M，即表明 CPU 又开始进入下一条机器指令的取指周期，控存又要依次读出取指周期微程序的逐条微指令，发出微操作命令，完成将第二条机器指令“ADD Y”从主存取至指令寄存器 IR 中……微程序控制单元就是这样，通过逐条取出微指令，发出各种微操作命令，从而实现从主存逐条取出、分析并执行机器指令，以达到运行程序的目的。

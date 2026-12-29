@@ -1,0 +1,51 @@
+% Source printed 418; native visual transcription only.
+\TSPage{418}{10}{控制单元的设计}
+\noindent\begin{minipage}[t]{.55\textwidth}\centering\vspace{0pt}
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,font=\small,rg/.style={draw,minimum width=16mm,minimum height=8mm,align=center}]
+\draw(48,62)rectangle(71,67);\draw(57,62)--(57,67);\node[left]at(48,64.5){IR};\node at(52.5,64.5){OP};
+\node[rg](addr)at(56,52.3){微地址\\形成部件};
+\node[rg](mux)at(56,36.5){多路选择};
+\draw[->,double](52.5,62)--(52.5,56.3);\draw[->,double](addr)--(mux);
+\draw(6,25.5)rectangle(40.5,31);\draw(27,25.5)--(27,31);
+\node[left]at(6,28.25){CMDR};\node at(33.75,28.25){下地址};
+\foreach \x in {8,12,25}{\draw[->](\x,31)--(\x,37);}
+\node at(18.5,34){$\cdots$};\node[above]at(18.5,37){控制信号};
+\draw[->,double](35.5,31)--(35.5,36.5)--(mux.west);
+\node[draw,minimum width=34.5mm,minimum height=8mm](mem)at(23.25,13.9){控制存储器};
+\draw[->,double](mem.north)--(23.25,25.5);
+\draw[->,double](mux.south)--(56,3.6)--(23.25,3.6)--(mem.south);
+\node[above]at(48.5,3.6){地址线};
+\end{tikzpicture}
+\TSCaption{10.16}{省去了 CMAR 的控制存储器}
+\end{minipage}\hfill
+\begin{minipage}[t]{.43\textwidth}\vspace{52mm}\centering
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,font=\small]
+\draw(0,0)rectangle(52,5.7);\draw(36.7,0)--(36.7,5.7);
+\node[anchor=west]at(1,2.85){0 1 2};\node at(19,2.85){$\cdots$};\node[anchor=east]at(36,2.85){23};\node at(44.5,2.85){24 $\cdots$ 29};
+\foreach \x in {0,36.7,52}{\draw(\x,-1)--(\x,-6);}
+\draw[<->](0,-5)--node[above,inner sep=1pt]{操作控制}(36.7,-5);
+\draw[<->](36.7,-5)--node[above,inner sep=1pt]{下地址}(52,-5);
+\end{tikzpicture}
+\TSCaption{10.17}{对应 10 条机器指令的微指令格式}
+\end{minipage}
+
+\noindent\hspace*{3em}\begin{tabular}{@{}ll@{}}
+第 4 位表示控制 &$\mathrm{MDR}\to\mathrm{IR}$\\
+第 5 位表示控制 &$0\to\mathrm{AC}$\\
+第 6 位表示控制 &$\overline{\mathrm{AC}}\to\mathrm{AC}$\\
+第 7 位表示控制 &$\mathrm{L(AC)}\to\mathrm{R(AC)},\mathrm{AC}_0\to\mathrm{AC}_0$\\
+第 8 位表示控制 &$\mathrm{R(AC)}\to\mathrm{L(AC)},\mathrm{AC}_0\to\mathrm{AC}_n$\\
+第 9 位表示控制 &$0\to\mathrm G$\\
+第 10 位表示控制 &$\mathrm{Ad(IR)}\to\mathrm{MAR}$\\
+第 11 位表示控制 &$\mathrm{(MDR)+(AC)}\to\mathrm{AC}$\\
+第 12 位表示控制 &$1\to\mathrm W$\\
+第 13 位表示控制 &$\mathrm{AC}\to\mathrm{MDR}$\\
+第 14 位表示控制 &$\mathrm{MDR}\to\mathrm{M(MAR)}$\\
+第 15 位表示控制 &$\mathrm{MDR}\to\mathrm{AC}$\\
+第 16 位表示控制 &$\mathrm{Ad(IR)}\to\mathrm{PC}$\\
+第 17 位表示控制 &$A_0\cdot\mathrm{Ad(IR)}+\overline A_0\cdot\mathrm{(PC)}\to\mathrm{PC}$
+\end{tabular}
+
+3. 编写微指令码点
+
+\TSRef{tab.10.3}{表 10.3}列出了对应 10 条机器指令的微指令码点。表中空格中“0”省略。

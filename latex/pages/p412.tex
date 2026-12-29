@@ -1,0 +1,38 @@
+% Source printed 412; native visual transcription only.
+\TSPage{412}{10}{控制单元的设计}
+\noindent 位。当微程序出现分支时，后续微指令地址的形成取决于状态条件，6 个互斥的可判定外部条件，可以编码成 3 位状态位。非分支时的后续微指令地址由微指令的下地址字段直接给出。微指令的格式如\TSRef{fig.10.12}{图 10.12}所示。
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\draw(0,0)rectangle(87,6.5);\draw(49,0)--(49,6.5)(60,0)--(60,6.5);
+\foreach \x/\l/\z in {24.5/操作控制/28,54.5/判断/3,73.5/下地址/9}{\node at(\x,3.25){\l};\node[below]at(\x,0){\z 位};}
+\end{tikzpicture}
+\end{center}
+\TSCaption{10.12}{例 10.5 微指令格式}
+\end{answer}
+\begin{question}{c10.ex.006}{example}
+\TSExample{c10.ex.006}{10.6} 某机共有 52 个微操作控制信号，构成 5 个相斥类的微命令组，各组分别包含 5、8、2、15、22 个微命令。已知可判定的外部条件有两个，微指令字长 28 位。
+
+（1）按水平型微指令格式设计微指令，要求微指令的下地址字段直接给出后续微指令地址。
+
+（2）指出控制存储器的容量。
+\end{question}
+\begin{answer}{c10.ex.006}{example}
+\TSAnswer{}（1）根据 5 个相斥类的微命令组，各组分别包含 5、8、2、15、22 个微命令，考虑到每组必须增加一种不发命令的情况，条件测试字段应包含一种不转移的情况，则 5 个控制字段分别需给出 6、9、3、16、23 种状态，对应 3、4、2、4、5 位（共 18 位），条件测试字段取 2 位。根据微指令字长为 28 位，则下地址字段取 $28-18-2=8$ 位，其微指令格式如\TSRef{fig.10.13}{图 10.13}所示。
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\draw(0,0)rectangle(112,8.2);
+\foreach \x in {12,28,36,52,72,80}{\draw(\x,0)--(\x,8.2);}
+\foreach \x/\l/\z in {6/5/3,20/8/4,32/2/2,44/15/4,62/22/5}{\node[above,align=center,inner sep=.5pt]at(\x,8.2){\l 个\\微命令};\node[below]at(\x,0){\z 位};}
+\node[above,align=center,inner sep=.5pt]at(76,8.2){2 个\\判定条件};\node[align=center,font=\scriptsize]at(76,4.1){条件\\测试};\node[below]at(76,0){2 位};
+\node at(96,4.1){下地址};\node[below]at(96,0){8 位};
+\end{tikzpicture}
+\end{center}
+\TSCaption{10.13}{例 10.6 微指令格式}
+
+（2）根据下地址字段为 8 位，微指令字长为 28 位，得控制存储器的容量为 $256\times28$ 位。
+\end{answer}
+
+\TSSub{10.2.6}{静态微程序设计和动态微程序设计}{412}
+通常指令系统是固定的，对应每一条机器指令的微程序是计算机设计者事先编好的，因此一般微程序无须改变，这种微程序设计技术即称为静态微程序设计，其控制存储器采用 ROM。前面讲述的内容基本上属于这一类。
+
+如果采用 EPROM 作为控制存储器，人们可以通过改变微指令和微程序来改变机器的指令系统，这种微程序设计技术称为动态微程序设计。动态微程序设计由于可以根据需要改变微指令和微程序，因此可以在一台机器上实现不同类型的指令系统，有利于仿真。但是这种设计对用户的要求很高，目前难以推广。

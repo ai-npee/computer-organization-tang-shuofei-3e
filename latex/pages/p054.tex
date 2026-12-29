@@ -1,0 +1,22 @@
+\TSPage{54}{3}{系统总线}
+\input{figures/cn5-bus-tools.tex}
+\begin{center}\begin{tikzpicture}[x=1mm,y=-1mm,font=\fontsize{9bp}{10.5bp}\selectfont]
+\draw(16,0)rectangle(35,8)node[midway]{CPU};\draw(67,0)rectangle(86,8)node[midway]{Cache};\TSBusH{35}{67}{4}\node[above]at(51,2){局部总线};
+\draw(16,11)rectangle(35,19)node[midway]{主存};\draw(38,11)rectangle(65,19)node[midway]{局部I/O控制器};\draw(51.5,5)--(51.5,11);
+\TSBusH{1}{108}{25}\node[above]at(52,24.2){系统总线};\draw(25.5,19)--(25.5,24) (76.5,8)--(76.5,24);
+\foreach \x/\w/\name in {8/17/局域网,29/18/SCSI,52/25/扩展总线接口,77/18/Modem,98/18/串行接口}{\draw({\x-\w/2},34)rectangle({\x+\w/2},42)node[midway]{\name};\draw(\x,42)--(\x,50);}
+\draw(52,26)--(52,34);\TSBusH{-2}{109}{51}\node[above]at(64,49){扩展总线};
+\end{tikzpicture}\end{center}
+\TSCaption{3.9}{三总线结构的又一形式}
+接口等都连接起来，并且通过这些接口又可与各类 I/O设备相连，因此它可支持相当多的 I/O设备。与此同时，扩展总线又通过扩展总线接口与系统总线相连，由此便可实现这两种总线之间的信息传递，可见其系统的工作效率明显提高。
+\par 为了进一步提高 I/O设备的性能，使其更快地响应命令，又出现了四总线结构，如\TSRef{fig.3.10}{图3.10}所示。
+\begin{center}\begin{tikzpicture}[x=1mm,y=-1mm,font=\fontsize{9bp}{10.5bp}\selectfont]
+\draw(8,13)rectangle(28,21)node[midway]{CPU};\draw(47,13)rectangle(67,21)node[midway]{Cache/桥};\draw(91,0)rectangle(111,8)node[midway]{主存};
+\TSBusH{28}{47}{17}\TSBusH{67}{121}{17}\node[below]at(37.5,19){局部总线};\node[below]at(94,19){系统总线};\draw(101,8)--(101,16);
+\foreach \x/\name in {18/SCSI,45/图形,73/多媒体,101/局域网}{\draw({\x-10},29)rectangle({\x+10},37)node[midway]{\name};\draw(\x,37)--(\x,43);}
+\draw(57,21)--(57,43);\TSBusH{-1}{121}{44}\node[below]at(60,46){高速总线};
+\foreach \x/\w/\name in {18/20/FAX,45/26/扩展总线接口,73/24/Modem,101/20/串行接口}{\draw({\x-\w/2},54)rectangle({\x+\w/2},62)node[midway]{\name};\draw(\x,62)--(\x,68);}
+\draw(45,45)--(45,54);\TSBusH{-1}{121}{69}\node[below]at(60,71){扩展总线};
+\end{tikzpicture}\end{center}
+\TSCaption{3.10}{四总线结构}
+在这里又增加了一条与计算机系统紧密相连的高速总线。在高速总线上挂接了一些高速 I/O设备，如高速局域网、图形工作站、多媒体、SCSI等。它们通过 Cache 控制机构中的高速总线桥或高速缓冲器与系统总线和局部总线相连，使得这些高速设备与 CPU 更密切。而一些较低速的设备如图文传真 FAX、调制解调器及串行接口仍然挂在扩展总线上，并由扩展总线接口与高速总线相连。

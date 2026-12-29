@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=.8cm,y=1.08cm,every node/.style={font=\footnotesize,inner sep=1pt},b/.style={draw,align=center}]
+\node[b,minimum width=6.9cm,minimum height=.92cm](tim)at(5.5,6.28){时序与控制};
+\foreach \y/\t/\r in {6.7/RAS/行时钟,6.28/CAS/列时钟,5.86/WE/写时钟}{\draw[->](.53,\y)--(1.19,\y)node[left,pos=0]{$\overline{\mathrm{\t}}$};\draw[->](9.81,\y)--(10.6,\y)node[right]{\r};}
+\node[b,minimum width=1.04cm,minimum height=1.34cm](row)at(1.0,4.35){行地\\址缓\\存器};
+\node[b,minimum width=1.04cm,minimum height=1.34cm](col)at(1.0,1.62){列地\\址缓\\存器};
+\draw[double,->](-.82,4.35)--(row.west); \draw[double,->](-.82,4.35)--(-.42,4.35)--(-.42,1.62)--(col.west);
+\node at(-.86,4.68){$A'_6$};\node at(-.86,4.08){$A'_0$};
+\draw(2.7,.8)rectangle(6.9,5.1);\draw(3.84,.8)--(3.84,5.1);\draw(2.7,3.98)--(3.84,3.98);\draw(2.7,2.1)--(3.84,2.1);
+\node[align=center]at(3.27,4.52){行译\\码器};\node[align=center]at(3.27,3.03){读出\\放大\\器控\\制};\node[align=center]at(3.27,1.42){行译\\码器};
+\foreach \y in{4.22,3.78,3.32,2.73,2.27,1.83}{\draw(3.84,\y)--(6.9,\y);}
+\node[align=center]at(5.37,4.63){$64\times128$\\存储单元阵列};\node at(5.37,4){基准单元};\node at(5.37,3.55){列译码器};\node[align=center]at(5.37,3.02){128个读出--\\再生放大器};\node at(5.37,2.5){列译码器};\node at(5.37,2.05){基准单元};\node[align=center]at(5.37,1.30){$64\times128$\\存储单元阵列};
+\draw[double,->] (row.east)--(2.7,4.35);\draw[double,->](row.east)--++(.35,0)--(2,1.62)--(2.7,1.62);
+\draw[double,->](col.south)--++(0,-.7)--(7.95,.20)|-(6.9,2.5);
+\draw[double,->](col.south)--++(.25,-.86)--(8.18,.04)|-(6.9,3.55);
+\node[b,minimum width=1.55cm,minimum height=.9cm](in)at(9.6,4.55){数据输入\\寄存器};\node[b,minimum width=1.55cm,minimum height=1.12cm](io)at(9.6,3.03){I/O\\缓存器};
+\node[b,minimum width=1.55cm,minimum height=.9cm](out)at(9.6,1.38){数据输出\\驱动};
+\draw[<-](in.east)--++(.72,0)node[above,midway]{$\mathrm D_{\rm IN}$};\draw[->](in.south)--(io.north);\draw[->](io.south)--(out.north);\draw[->](out.east)--++(.72,0)node[above,midway]{$\mathrm D_{\rm OUT}$};
+\draw[<->,double](6.9,3.03)--(io.west);
+\end{tikzpicture}

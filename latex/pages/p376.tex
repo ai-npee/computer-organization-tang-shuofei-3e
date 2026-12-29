@@ -1,0 +1,47 @@
+% Source printed 376; native visual transcription only.
+\TSPage{376}{9}{控制单元的功能}
+\TSSub{9.1.2}{间址周期}{376}
+间址周期完成取操作数有效地址的任务，具体操作如下。
+
+\ding{172} 将指令的地址码部分（形式地址）送至存储器地址寄存器，记作 $\mathrm{Ad(IR)}\to\mathrm{MAR}$。
+
+\ding{173} 向主存发送读命令，启动主存做读操作，记作 $1\to\mathrm R$。
+
+\ding{174} 将 MAR（通过地址总线）所指的主存单元中的内容（有效地址）经数据总线读至 MDR 内，记作 $\mathrm{M(MAR)}\to\mathrm{MDR}$。
+
+\ding{175} 将有效地址送至指令寄存器的地址字段，记作 $\mathrm{MDR}\to\mathrm{Ad(IR)}$。此操作在有些机器中可省略。
+
+\TSSub{9.1.3}{执行周期}{376}
+不同指令执行周期的微操作是不同的，下面分别讨论非访存指令、访存指令和转移类指令的微操作。
+
+1. 非访存指令
+
+这类指令在执行周期不访问存储器。
+
+（1）清除累加器指令 CLA
+
+该指令在执行阶段只完成清除累加器操作，记作 $0\to\mathrm{ACC}$。
+
+（2）累加器取反指令 COM
+
+该指令在执行阶段只完成累加器内容取反，结果送累加器的操作，记作 $\overline{\mathrm{ACC}}\to\mathrm{ACC}$。
+
+（3）算术右移一位指令 SHR
+
+该指令在执行阶段只完成累加器内容算术右移一位的操作，记作 $\mathrm{L(ACC)}\to\mathrm{R(ACC)}$，\hfill\break$\mathrm{ACC}_0\to\mathrm{ACC}_0$（ACC 的符号位不变）。
+
+（4）循环左移一位指令 CSL
+
+该指令在执行阶段只完成累加器内容循环左移一位的操作，记作 $\mathrm{R(ACC)}\to\mathrm{L(ACC)}$，\hfill\break$\mathrm{ACC}_0\to\mathrm{ACC}_n$（或 $\rho^{-1}(\mathrm{ACC})$）。
+
+（5）停机指令 STP
+
+计算机中有一个运行标志触发器 G，当 $\mathrm G=1$ 时，表示机器运行；当 $\mathrm G=0$ 时，表示停机。STP 指令在执行阶段只需将运行标志触发器置“0”，记作 $0\to\mathrm G$。
+
+2. 访存指令
+
+这类指令在执行阶段都需要访问存储器。为简单起见，这里只考虑直接寻址的情况，不考虑其他寻址方式。
+
+（1）加法指令 ADD X
+
+该指令在执行阶段需要完成累加器内容与对应于主存 X 地址单元的内容相加，结果送累加

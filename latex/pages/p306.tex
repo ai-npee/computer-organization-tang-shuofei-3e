@@ -1,0 +1,46 @@
+\TSPage{306}{7}{指令系统}
+\begin{center}
+\begin{tikzpicture}[font=\small,x=2.2cm,y=.55cm]
+\node at(2,.5){存储器};\node at(4.65,.5){地址（十进制）};
+\draw(0,0)rectangle(4,-10);
+\foreach \i in {1,...,9}{\draw(0,-\i)--(4,-\i);}
+\foreach \i in {1,...,3}{\draw(\i,-2)--(\i,-4);}
+\draw(2,-4)--(2,-6);
+\foreach \i/\v in {0/{字（地址 0）},1/{字（地址 4）},6/{双字（地址 24）},7/{双字},8/{双字（地址 32）},9/{双字}}{\node at(2,-\i-.5){\v};}
+\foreach \x/\a/\b in {.5/11/15,1.5/10/14,2.5/9/13,3.5/8/12}{\node[font=\footnotesize]at(\x,-2.5){字节（地址 \a）};\node[font=\footnotesize]at(\x,-3.5){字节（地址 \b）};}
+\foreach \y/\l/\r in {-4.5/18/16,-5.5/22/20}{\node at(1,\y){半字（地址 \l）};\node at(3,\y){半字（地址 \r）};}
+\foreach \y in {0,...,9}{\pgfmathtruncatemacro{\a}{4*\y}\node[anchor=west]at(4.12,-\y-.5){\a};}
+\node at(2,-10.65){(a) 对准边界};
+\node at(2,-11.8){存储器};\node at(4.65,-11.8){地址（十进制）};
+\fill[gray!20](0,-12.3)rectangle(2,-13.3);\fill[gray!20](2,-13.3)rectangle(4,-14.3);
+\draw(0,-12.3)rectangle(4,-15.3);\draw(0,-13.3)--(4,-13.3);\draw(0,-14.3)--(4,-14.3);\draw(2,-12.3)--(2,-15.3);\draw(1,-13.3)--(1,-14.3);
+\node at(1,-12.8){字（地址 2）};\node at(3,-12.8){半字（地址 0）};
+\node[font=\footnotesize]at(.5,-13.8){字节（地址 7）};\node[font=\footnotesize]at(1.5,-13.8){字节（地址 6）};\node at(3,-13.8){字（地址 4）};
+\node at(1,-14.8){半字（地址 10）};\node at(3,-14.8){半字（地址 8）};
+\foreach \y/\a in {-12.8/0,-13.8/4,-14.8/8}{\node[anchor=west]at(4.12,\y){\a};}
+\node at(2,-16){(b) 不对准边界};
+\end{tikzpicture}
+\TSCaption{7.3}{存储器中数据的存放}
+\end{center}
+\begin{center}
+\begin{tikzpicture}[x=.65cm,y=.45cm,font=\small]
+\foreach \x/\t in {0/{(a) 低字节为低地址},5.4/{(b) 高字节为低地址}}{
+\begin{scope}[shift={(\x,0)}]
+\node[anchor=east]at(.2,1.4){字地址};\node[anchor=east]at(-.12,.5){0};\node[anchor=east]at(-.12,-.5){4};\draw(0,-1)rectangle(4,1);\draw(0,0)--(4,0);\foreach \k in {1,2,3}{\draw(\k,-1)--(\k,1);}\node at(2,-1.8){\t};
+\end{scope}}
+\foreach \i in {0,1,2,3}{
+\pgfmathtruncatemacro{\a}{3-\i}\pgfmathtruncatemacro{\b}{7-\i}\pgfmathtruncatemacro{\c}{4+\i}
+\node at(\i+.5,.5){\a};\node at(\i+.5,-.5){\b};\node at(\i+5.9,.5){\i};\node at(\i+5.9,-.5){\c};}
+\end{tikzpicture}
+\TSCaption{7.4}{两种字节次序}
+\end{center}
+\TSSub{7.2.3}{操作类型}{306}
+不同的机器，操作类型也是不同的，但几乎所有的机器都有以下几类通用的操作。
+
+1. 数据传送
+
+数据传送包括寄存器与寄存器、寄存器与存储单元、存储单元与存储单元之间的传送。如从源到目的之间的传送、对存储器读（LOAD）和写（STORE）、交换源和目的的内容、置1、清零、进栈、出栈等。
+
+2. 算术逻辑操作
+
+这类操作可实现算术运算（加、减、乘、除、增1、减1、取负数即求补）和逻辑运算（与、或、非、

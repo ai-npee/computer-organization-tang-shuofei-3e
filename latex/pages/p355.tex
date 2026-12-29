@@ -1,0 +1,40 @@
+\TSPage{355}{8}{CPU 的结构和功能}
+时钟周期才有一个输出结果。
+
+（3）流水线时空图如图8.19(c)所示。由图中可见，第一条指令出结果需要4个时钟周期。当流水线满载时，以后每一个时钟周期可以出一个结果，即执行完一条指令。
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1.5cm,y=.65cm,>=stealth]
+\node[anchor=east]at(-.6,.45){入};\draw[->](-.6,.45)--(0,.45);
+\foreach \i/\t in {0/IF,1/ID,2/EX,3/WR}{\draw(\i*1.6,0)rectangle(\i*1.6+.85,.9);\node at(\i*1.6+.425,.45){\t};\ifnum\i<3\draw[->](\i*1.6+.85,.45)--(\i*1.6+1.6,.45);\fi}
+\node at(2.8,-.6){(a) 指令周期流程};
+\end{tikzpicture}
+
+\begin{tikzpicture}[font=\small,x=.70cm,y=.55cm,>=stealth]
+\draw[->](0,0)--(10,0)node[right]{时间$T$};\draw[->](0,0)--(0,5.7)node[left]{空间$S$};
+\foreach \y/\t in {.5/IF,1.5/ID,2.5/EX,3.5/WR}{\node[anchor=east]at(-.05,\y){\t};}
+\foreach \start in {0,4}{\foreach \j in {0,...,3}{\fill[gray!22](\start+\j,\j)rectangle(\start+\j+1,\j+1);}}
+\draw(0,0)rectangle(8,4);\foreach \x in {1,...,7}{\draw(\x,0)--(\x,4);}\foreach \y in {1,2,3}{\draw(0,\y)--(8,\y);}
+\foreach \x in {1,...,8}{\node at(\x-.5,-.45){\x};}
+\draw[->](4,4)--(4,5); \node at(3.8,5.2){$I_1$};\draw[->](8,4)--(8,5);\node at(7.8,5.2){$I_2$};
+\node at(4,-1.2){(b) 非流水线时空图};
+\end{tikzpicture}
+
+\begin{tikzpicture}[font=\small,x=.70cm,y=.55cm,>=stealth]
+\draw[->](0,0)--(15,0)node[right]{时间$T$};\draw[->](0,0)--(0,5.7)node[left]{空间$S$};
+\foreach \y/\t in {.5/IF,1.5/ID,2.5/EX,3.5/WR}{\node[anchor=east]at(-.05,\y){\t};}
+\foreach \j in {0,...,3}{\foreach \i in {0,1}{\fill[gray!22](\i+\j,\j)rectangle(\i+\j+1,\j+1);}}
+\draw(0,0)rectangle(13,4);\foreach \x in {1,...,12}{\draw(\x,0)--(\x,4);}\foreach \y in {1,2,3}{\draw(0,\y)--(13,\y);}
+\foreach \x in {1,...,13}{\node at(\x-.5,-.45){\x};}
+\foreach \i in {1,...,10}{\draw[->](\i+3,4)--(\i+3,5);\node at(\i+2.7,5.2){$I_{\i}$};}
+\node at(6.5,-1.2){(c) 标准流水线时空图};
+\end{tikzpicture}
+\TSCaption{8.19}{例8.1 答图}
+\end{center}
+（4）由图8.19(c)所示的10条指令进入流水线的时空图可见，在13个时钟周期结束时，CPU 执行完10条指令，故实际吞吐率为
+\[
+\dfrac{10}{100\ \mathrm{ns}\times13}\approx0.77\times10^7\ \text{条指令/秒}
+\]
+（5）在流水处理器中，当任务饱满时，指令不断输入流水线，不论是几级流水线，每隔一个时钟周期都输出一个结果。对于本题四级流水线而言，处理10条指令所需的时钟周期数为 $T_4=4+(10-1)=13$，而非流水线处理10条指令需 $4\times10=40$ 个时钟周期，故该流水处理器的加速比为 $40\div13\approx3.08$。
+\end{answer}
+\TSSub{8.3.4}{流水线中的多发技术}{355}
+流水线技术使计算机系统结构产生重大革新，为了进一步发展，除了采用好的指令调度算法、重新组织指令执行顺序、降低相关带来的干扰以及优化编译外，还可开发流水线中的多发技

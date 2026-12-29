@@ -1,0 +1,49 @@
+\TSPage{283}{6}{计算机的运算方法}
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,box/.style={draw,minimum width=17mm,minimum height=7mm,align=center}]
+\node[box,minimum width=30mm](sh)at(0,0){移位器};
+\node[box,minimum width=30mm,minimum height=17mm](ram)at(0,-17){16字 RAM\\（寄存器堆）};
+\node[box](la)at(-12,-34){锁存器};
+\node[box](lb)at(12,-34){锁存器};
+\node[box](sa)at(-12,-50){选通};\node[box](sb)at(12,-50){选通};
+\draw(-20,-58)--(-4,-58)--(0,-62)--(4,-58)--(20,-58)--(11,-73)--(-11,-73)--cycle;
+\node at(0,-66){ALU};\node at(0,-70.5){$F_{15}\sim F_0$};
+\node[font=\small]at(-11,-60){$A_{15}\sim A_0$};\node[font=\small]at(11,-60){$B_{15}\sim B_0$};
+\node[box,minimum width=14mm](zero)at(-15,-81){ZERO};
+\node[box](qs)at(22,-89){Q移位};\node[box](qr)at(22,-101){Q寄存器};
+\node[box](sel)at(0,-116){选通};
+\draw(-3,-124)--(3,-124)--(0,-131)--cycle;\draw (0,-131)--(0,-135);
+\draw[<-](-3,-127)circle(.7mm) --(-26,-127)node[left]{$\overline{\mathrm{OE}}$};
+\draw (0,-135)--(0,-137)node[below]{$Y_{15}\sim Y_0$};
+\foreach \x/\t in {-12/A,12/B}{\node[font=\small] at(\x,-11){$\t_i$};\node[font=\small] at(\x,-23){$\t_o$};}
+\draw[->](sh.south)--(ram.north);
+\draw[->](-12,-25.5)--(la.north);\draw[->](12,-25.5)--(lb.north);
+\draw[->](la.south)--(sa.north);\draw[->](lb.south)--(sb.north);
+\draw[->](sa.south)--(-12,-58);\draw[->](sb.south)--(12,-58);
+\draw[->](-26,-34)node[left]{cp}--(la.west);
+\draw[->](26,-34)node[right]{cp}--(lb.east);
+\draw[->](8,-101)node[left]{cp}--(qr.west);
+\draw (-46,0)node[left]{RAM$_{15}$}--(sh.west);\draw(sh.east)--(46,0)node[right]{RAM$_0$};
+\draw (-46,-12)node[left,align=center]{地址\\$A_3\sim A_0$}--(-15,-12);
+\draw (15,-12)--(46,-12)node[right,align=center]{地址\\$B_3\sim B_0$};
+\draw[->](-46,-42)node[left]{$D_{15}\sim D_0$}--(-17,-42)--(-17,-46.5);
+\fill(-12,-39)circle(1.1pt);\draw[->](-12,-39)--(5.5,-39)--(5.5,-46.5);
+\draw[->](-12,-39)--(-30,-39)--(-30,-108)--(-6,-108)--(-6,-112.5);
+\foreach \y/\t/\xt in {-58.7/{C_{n+16}}/-19.5,-62/{\bar P}/-17.6,-65.5/{\bar G}/-15.5,-69/{F_{15}}/-13.4,-72.3/{\mathrm{OVR}}/-11.4}{\draw (\xt,\y)--(-39,\y)node[left]{$\t$};}
+\draw (13.3,-69)--(52,-69)node[right]{$C_{\mathrm{in}}$};
+\draw[->](0,-73)--(0,-112.5);\fill(0,-81)circle(1.1pt);\draw[->](0,-81)--(zero.east);\draw(zero.west)--(-46,-81)node[left]{$F=0$};
+\draw[->](0,-81)--(19,-81)--(19,-85.5);
+\draw[->](qs.south)--(qr.north);
+\draw(-46,-89)node[left]{$Q_{15}$}--(qs.west);\draw(qs.east)--(52,-89)node[right]{$Q_0$};
+\draw[->](qr.south)--(22,-106)--(40,-106)--(40,-39)--(19,-39)--(19,-46.5);
+\fill(40,-81)circle(1.1pt);\draw[->](40,-81)--(25,-81)--(25,-85.5);
+\fill(0,-108)circle(1.1pt);\draw[->](0,-108)--(64,-108)--(64,9)--(0,9)--(sh.north);
+\draw[->](sel.south)--(0,-124);
+\end{tikzpicture}
+\TSCaption{6.18}{29C101框图}
+\end{center}
+
+ALU的$C_{\mathrm{in}}$为低位来的外来进位，$C_{n+16}$为向高位的进位，可供29C101级联时用。ALU结果为0时，$F=0$可直接输出，OVR为溢出标记。而$\bar P$、$\bar G$与74181的P、G含义相同，它们可供先行进位方式时使用。ALU的输出可直接通过移位器存入RAM，也可通过选通门在$\overline{\mathrm{OE}}$有效时从$Y_{15}\sim Y_0$输出。Q寄存器主要为乘法和除法服务，$D_{15}\sim D_0$为16位立即数的输入口。
+
+\TSSub{6.5.2}{快速进位链}{283}
+随着操作数位数的增加，电路中进位的速度对运算时间的影响也越来越大，为了提高运算速度，本节将通过对进位过程的分析设计快速进位链。

@@ -1,0 +1,46 @@
+\TSPage{254}{6}{计算机的运算方法}
+\TSTableCaption{6.15}{$y_iy_{i+1}$的状态对操作的影响}
+\begin{center}\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.2\linewidth}|>{\centering\arraybackslash}p{.2\linewidth}|X}\hline
+\rowcolor{gray!20}$y_iy_{i+1}$&$y_{i+1}-y_i$&\centering\arraybackslash 操\qquad 作\\\hline
+0 0&0&部分积右移一位\\\hline
+0 1&1&部分积加$[x]_{\text{补}}$，再右移一位\\\hline
+1 0&$-1$&部分积加$[-x]_{\text{补}}$，再右移一位\\\hline
+1 1&0&部分积右移一位\\\hline
+\end{tabularx}
+\end{center}
+应该注意的是，按比较法进行补码乘法时，像补码加、减法一样，符号位也一起参加运算。
+
+\begin{question}{c06.ex.021}{example}
+\TSExample{c06.ex.021}{6.21} 已知$[x]_{\text{补}}=0.1101,[y]_{\text{补}}=0.1011$，求$[x\cdot y]_{\text{补}}$。
+\end{question}
+\begin{answer}{c06.ex.021}{example}
+\TSAnswer{} 表6.16列出了例6.21的求解过程。
+\TSTableCaption{6.16}{例6.21求$[x\cdot y]_{\text{补}}$的过程}
+\begin{center}\renewcommand{\arraystretch}{1.23}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.24\linewidth}|>{\raggedright\arraybackslash\hspace{4mm}}p{.16\linewidth}|>{\centering\arraybackslash}p{.15\linewidth}|X}\hline
+\rowcolor{gray!20}部 分 积&\multicolumn{1}{c|}{乘数$y_n$}&附加位$y_{n+1}$&\centering\arraybackslash 说\qquad 明\\\hline
+$00.\ 0\ 0\ 0\ 0$&$0\ 1\ 0\ 1\ \underline1$&$\underline0$&初值$[z_0]_{\text{补}}=0$\\
+$+11.\ 0\ 0\ 1\ 1$&&&$y_ny_{n+1}=10$，部分积加$[-x]_{\text{补}}$\\\hline
+$11.\ 0\ 0\ 1\ 1$&&&\\
+$11.\ 1\ 0\ 0\ 1$&$1\ 0\ 1\ 0\ \underline1$&$\underline1$&$\to1$位，得$[z_1]_{\text{补}}$\\
+$11.\ 1\ 1\ 0\ 0$&$1\ 1\ 0\ 1\ \underline0$&$\underline1$&$y_ny_{n+1}=11$，部分积$\to1$位，得$[z_2]_{\text{补}}$\\
+$+00.\ 1\ 1\ 0\ 1$&&&$y_ny_{n+1}=01$，部分积加$[x]_{\text{补}}$\\\hline
+$00.\ 1\ 0\ 0\ 1$&$1\ 1$&&\\
+$00.\ 0\ 1\ 0\ 0$&$1\ 1\ 1\ 0\ \underline1$&$\underline0$&$\to1$位，得$[z_3]_{\text{补}}$\\
+$+11.\ 0\ 0\ 1\ 1$&&&$y_ny_{n+1}=10$，部分积加$[-x]_{\text{补}}$\\\hline
+$11.\ 0\ 1\ 1\ 1$&$1\ 1\ 1$&&\\
+$11.\ 1\ 0\ 1\ 1$&$1\ 1\ 1\ 1\ \underline0$&$\underline1$&$\to1$位，得$[z_4]_{\text{补}}$\\
+$+00.\ 1\ 1\ 0\ 1$&&&$y_ny_{n+1}=01$，部分积加$[x]_{\text{补}}$\\\hline
+$00.\ 1\ 0\ 0\ 0$&$1\ 1\ 1\ 1$&&最后一步不移位，得$[x\cdot y]_{\text{补}}$\\\hline
+\end{tabularx}
+\end{center}
+\noindent 故\qquad $[x\cdot y]_{\text{补}}=0.10001111$
+\end{answer}
+由表6.16可见，与校正法（参见表6.13和表6.14）相比，Booth算法的部分积仍取双符号位，乘数因符号位参加运算，故多取1位。
+
+\begin{question}{c06.ex.022}{example}
+\TSExample{c06.ex.022}{6.22} 已知$[x]_{\text{补}}=1.0101,[y]_{\text{补}}=1.0011$，求$[x\cdot y]_{\text{补}}$。
+\end{question}
+\begin{answer}{c06.ex.022}{example}
+\TSAnswer{} 表6.17列出了例6.22的求解过程。

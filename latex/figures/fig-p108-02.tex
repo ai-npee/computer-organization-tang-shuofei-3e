@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=.82cm,y=.73cm,every node/.style={font=\small,inner sep=1pt},b/.style={draw,align=center,minimum width=2.22cm,minimum height=.82cm}]
+\foreach \y/\t in{7.2/列地址锁存器,5.61/11位比较器,4.03/{最后读出行\\地址锁存器},2.44/行地址锁存器,.85/{行地址和\\刷新控制}}{\node[b]at(0,\y){\t};}
+\draw[<-](-1.35,7.45)--(-2.2,7.45)node[left,pos=1,align=right]{列选通\\CAS};
+\draw(-1.78,7.04)--(-1.78,2.44);\foreach \y in{7.04,5.61,4.03,2.44}{\draw[->](-1.78,\y)--(-1.36,\y);}
+\draw[->](-2.4,4.76)--(-1.78,4.76)node[left,pos=0,align=center]{地址\\$A_{10}\sim A_0$};
+\draw[dashed,->](0,6.17)--(0,6.65);\draw[->](0,4.60)--(0,5.04);
+
+\draw(3.66,5.52)rectangle(7.23,7.68);\draw(3.66,7.0)--(7.23,7.0);
+\node at(5.45,7.34){列译码器};\node[align=center]at(5.45,6.26){512$\times$4 位 SRAM\\Cache（最后读出行）};
+\draw[->](1.35,7.32)--(3.66,7.32)node[midway,above]{列地址};\node at(2.5,6.95){$\mathrm{CA}_8\sim\mathrm{CA}_0$};
+\node[draw,minimum width=2.92cm,minimum height=.53cm](amp)at(5.45,4.32){读出放大和列写选择};
+\draw[double,<->](5.45,5.52)--(amp.north);
+\draw(3.66,.36)rectangle(7.23,2.96);\draw(4.5,.36)--(4.5,2.96);\node[align=center]at(4.08,1.66){行\\译\\码\\器};\node[align=center]at(5.87,1.66){DRAM 阵列\\2 048$\times$512$\times$4 位};
+\draw[double,<->](5.45,2.96)--(amp.south);
+\draw[->](1.35,2.68)--(3.66,2.68)node[midway,above]{行地址};\node at(2.48,2.37){$\mathrm{RA}_{10}\sim\mathrm{RA}_0$};
+\draw(1.35,1.05)--(1.83,1.05)--(1.83,6.96)--(1.35,6.96);
+\foreach \y in{5.61,4.03,2.2}{\draw[->](1.83,\y)--(1.35,\y);}
+\draw[->](1.35,.65)--(3.66,.65);
+\draw[->](-2.45,1.28)--(-1.35,1.28)node[left,pos=0,align=right,font=\scriptsize]{行选通\\RAS};\draw[->](-2.45,.42)--(-1.35,.42)node[left,pos=0,align=right,font=\scriptsize]{刷新\\REF};
+\node[draw,minimum width=1.55cm,minimum height=3.98cm,align=center](io)at(9.5,5.52){I/O 控制\\和\\数据\\锁存器};
+\draw[double,->](7.23,6.59)--(8.55,6.59);\draw[double,<-](7.23,4.32)--(8.55,4.32);
+\draw[double,<->](10.445,5.52)--++(1.85,0)node[above=3pt,midway]{$D_3\sim D_0$}node[below=3pt,midway]{数据};
+\foreach \x/\t in{8.88/{片\\选\\中},9.5/{读\\命\\令},10.12/{写\\命\\令}}{\draw[<-](\x,2.77)--(\x,1.99)node[below,align=center]{\t};}
+\end{tikzpicture}

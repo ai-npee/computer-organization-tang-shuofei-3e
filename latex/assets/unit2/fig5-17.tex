@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=.72cm,y=.72cm,font=\small]
+\draw[thick] (0,-.7)--(0,.7)--(3.1,.7)--(5.5,1.72)..controls(5.75,.1)and(5.75,-.1)..(5.5,-1.72)--(3.1,-.7)--cycle;
+\draw (5.39,-1.52)..controls(5.58,-.62)and(5.58,.62)..(5.39,1.52);
+\draw (0,-.28)--(-.34,-.28) (0,.28)--(-.34,.28) (0,-.28)..controls(.57,-.28)and(.57,.28)..(0,.28);
+\node[left]at(-.4,0){灯丝};\draw (.58,-.38)--(.72,-.25)--(.72,.25)--(.58,.38);
+\foreach \x in {1.1,1.4,1.7,2}{\draw[dashed,thick](\x,-.46)--(\x,.46);}
+\foreach \x/\t in {.72/{阴\\极},1.4/{第\\一\\阳\\极},2/{第\\三\\阳\\极}}{\draw(\x,-.46)--(\x,-1.35)node[below,align=center]{\t};}
+\draw(.31,-.57)--(-.2,-1.35)node[below,align=center]{电\\子\\枪};
+\draw(1.1,.46)--(1.1,1.08)--(.76,1.45)node[above,align=center]{控\\制\\（栅）\\极};
+\draw(1.7,.46)--(1.7,1.10)--(1.79,1.45)node[above,align=center]{第\\二\\阳\\极};
+\foreach \y in {1,-1}{
+\draw (2.42,{\y-.21})rectangle(3.05,{\y+.21});
+\draw(2.42,{\y-.21})--(3.05,{\y+.21})(2.42,{\y+.21})--(3.05,{\y-.21});}
+\node[above,align=center]at(2.73,1.45){偏\\转\\装\\置};
+\draw(5.57,1.22)--(6.12,1.4)node[right,align=center]{显\\示\\屏};
+\draw(5.53,-.28)--(6.06,-.48)node[right,align=center]{荧\\光\\屏};
+\end{tikzpicture}

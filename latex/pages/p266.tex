@@ -1,0 +1,51 @@
+\TSPage{266}{6}{计算机的运算方法}
+\TSTableCaption{6.25}{新余数的算法}
+\begin{center}\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.32\linewidth}|>{\centering\arraybackslash}p{.16\linewidth}|>{\centering\arraybackslash}X}\hline
+\rowcolor{gray!20}$[R_i]_{\text{补}}$与$[y]_{\text{补}}$&商&新余数$[R_{i+1}]_{\text{补}}$\\\hline
+同号&1&$[R_{i+1}]_{\text{补}}=2[R_i]_{\text{补}}+[-y]_{\text{补}}$\\\hline
+异号&0&$[R_{i+1}]_{\text{补}}=2[R_i]_{\text{补}}+[y]_{\text{补}}$\\\hline
+\end{tabularx}
+\end{center}
+如果对商的精度没有特殊要求，一般可采用“末位恒置1”法，这种方法操作简单，易于实现，而且最大误差仅为$2^{-n}$。
+
+\begin{question}{c06.ex.026}{example}
+\TSExample{c06.ex.026}{6.26} 已知$x=0.1001,y=0.1101$，求$\left[\dfrac xy\right]_{\text{补}}$。
+\end{question}
+\begin{answer}{c06.ex.026}{example}
+\TSAnswer{} 由$x=0.1001,y=0.1101$
+
+\noindent 得\quad $[x]_{\text{补}}=0.1001,[y]_{\text{补}}=0.1101,[-y]_{\text{补}}=1.0011$
+
+其运算过程如表6.26所示。
+\TSTableCaption{6.26}{例6.26的运算过程}
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.3\linewidth}|>{\raggedleft\arraybackslash}p{.23\linewidth}|X}\hline
+\rowcolor{gray!20}被除数（余数）&\multicolumn{1}{c|}{商}&\centering\arraybackslash 说\qquad 明\\\hline
+$0.\ 1\ 0\ 0\ 1$&$0.\ 0\ 0\ 0\ 0$&\\
+$+1.\ 0\ 0\ 1\ 1$&&$[x]_{\text{补}}$与$[y]_{\text{补}}$同号，$+[-y]_{\text{补}}$\\\hline
+$1.\ 1\ 1\ 0\ 0$&$0$&$[R]_{\text{补}}$与$[y]_{\text{补}}$异号，上商“0”\\
+$1.\ 1\ 0\ 0\ 0$&$0\phantom{\,0}$&$\gets1$位\\
+$+0.\ 1\ 1\ 0\ 1$&&$+[y]_{\text{补}}$\\\hline
+$0.\ 0\ 1\ 0\ 1$&$0\ 1$&$[R]_{\text{补}}$与$[y]_{\text{补}}$同号，上商“1”\\
+$0.\ 1\ 0\ 1\ 0$&$0\ 1\phantom{\,0}$&$\gets1$位\\
+$+1.\ 0\ 0\ 1\ 1$&&$+[-y]_{\text{补}}$\\\hline
+$1.\ 1\ 1\ 0\ 1$&$0\ 1\ 0$&$[R]_{\text{补}}$与$[y]_{\text{补}}$异号，上商“0”\\
+$1.\ 1\ 0\ 1\ 0$&$0\ 1\ 0\phantom{\,0}$&$\gets1$位\\
+$+0.\ 1\ 1\ 0\ 1$&&$+[y]_{\text{补}}$\\\hline
+$0.\ 0\ 1\ 1\ 1$&$0\ 1\ 0\ 1$&$[R]_{\text{补}}$与$[y]_{\text{补}}$同号，上商“1”\\
+$0.\ 1\ 1\ 1\ 0$&$0\ 1\ 0\ 1\ \underline1$&$\gets1$位，末位商恒置“1”\\\hline
+\end{tabularx}
+\end{center}
+\noindent 所以\qquad$\left[\dfrac xy\right]_{\text{补}}=0.1011$
+\end{answer}
+
+\begin{question}{c06.ex.027}{example}
+\TSExample{c06.ex.027}{6.27} 已知$x=-0.1001,y=+0.1101$，求$\left[\dfrac xy\right]_{\text{补}}$。
+\end{question}
+\begin{answer}{c06.ex.027}{example}
+\TSAnswer{} 由$x=-0.1001,y=+0.1101$
+
+\noindent 得\quad $[x]_{\text{补}}=1.0111,[y]_{\text{补}}=0.1101,[-y]_{\text{补}}=1.0011$
+
+其运算过程如表6.27所示。

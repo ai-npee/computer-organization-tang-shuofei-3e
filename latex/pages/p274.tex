@@ -1,0 +1,49 @@
+\TSPage{274}{6}{计算机的运算方法}
+\begin{question}{c06.ex.031}{example}
+\TSExample{c06.ex.031}{6.31} 设机器数字长16位，阶码5位（含1位阶符），基值为2，尾数11位（含1位数符）。对于两个阶码相等的数按补码浮点加法完成后，由于规格化操作可能出现的最大误差的绝对值是多少？
+\end{question}
+\begin{answer}{c06.ex.031}{example}
+\TSAnswer{} 两个阶码相等的数按补码浮点加法完成后，仅当尾数溢出需右规时会引起误差。右规时尾数右移一位，阶码加1，可能出现的最大误差是末尾丢1，例如：
+\[\begin{array}{ll}
+\text{结果为}&00,1110;\ 01.\times\times\times\times\times\times\times\times\times1\\
+\text{右规后得}&00,1111;\ 00.1\times\times\times\times\times\times\times\times\times1
+\end{array}\]
+考虑到最大阶码是15，最后得最大误差的绝对值为$(10000)_{\text{二}}=2^4$。
+\end{answer}
+当计算机中阶码用移码表示时，移码运算规则参见浮点乘除运算。
+
+最后可得浮点加减运算的流程。
+\begin{question}{c06.ex.032}{example}
+\TSExample{c06.ex.032}{6.32} 要求用最少的位数设计一个浮点数格式，必须满足下列要求。
+
+（1）十进制数的范围：负数$-10^{38}\sim-10^{-38}$；正数$+10^{-38}\sim10^{38}$。
+
+（2）精度：7位十进制数据。
+\end{question}
+\begin{answer}{c06.ex.032}{example}
+\TSAnswer{} （1）由\qquad$2^{10}>10^3$
+
+\noindent 可得\qquad$(2^{10})^{12}>(10^3)^{12}$，即$2^{120}>10^{36}$
+
+\noindent 又因为\qquad$2^7>10^2$
+
+\noindent 所以\qquad$2^7\times2^{120}>10^2\times10^{36}$，即$2^{127}>10^{38}$
+
+\noindent 同理\qquad$2^{-127}<10^{-38}$
+
+\noindent 故阶码取8位（含1位阶符），当其用补码表示时，对应的数值范围为$-128\sim+127$。
+
+（2）因为$10^7\approx2^{23}$，故尾数的数值部分可取23位。加上数符，最终浮点数取32位，其中阶码8位（含1位阶符），尾数24位（含1位数符）。
+\end{answer}
+\noindent 6. 浮点加减运算流程
+
+图6.15为浮点补码加减运算的流程图。
+
+\TSSub{6.4.2}{浮点乘除法运算}{274}
+两个浮点数相乘，乘积的阶码应为相乘两数的阶码之和，乘积的尾数应为相乘两数的尾数之积。两个浮点数相除，商的阶码为被除数的阶码减去除数的阶码，尾数为被除数的尾数以除数的尾数所得的商，可用下式描述。
+
+设两浮点数
+\[\begin{aligned}x&=S_x\cdot r^{j_x}\\y&=S_y\cdot r^{j_y}\end{aligned}\]
+\noindent 则
+\[\begin{aligned}x\cdot y&=(S_x\cdot S_y)\times r^{j_x+j_y}\\
+\dfrac xy&=\dfrac{S_x}{S_y}\cdot r^{j_x-j_y}\end{aligned}\]

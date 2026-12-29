@@ -1,0 +1,38 @@
+\TSPage{340}{8}{CPU 的结构和功能}
+存储器做读操作，存储器就可将指定地址单元内的指令读至 MDR，再由 MDR 送至 IR。
+
+在 CPU 内部必须给 ALU 提供数据，因此 ALU 必须可直接访问 MDR 和用户可见寄存器，ALU 的外围还可以有另一些寄存器，这些寄存器用于 ALU 的输入输出以及用于 MDR 及用户可见寄存器交换数据（如图9.4中的 Y 和 Z 寄存器）。
+
+在 CPU 的控制和状态寄存器中，还有用来存放程序状态字 PSW 的寄存器，该寄存器用来存放条件码和其他状态信息。在具有中断系统的机器中还有中断标记寄存器。
+
+3. 举例
+
+不同计算机的 CPU 中，寄存器组织是不一样的，图8.3画出了 Z8000、8086 和 MC68000 三种计算机的寄存器组织。
+\begin{center}
+\begin{tikzpicture}[font=\small,x=.72cm,y=.47cm]
+\draw(0,0)rectangle(2.65,-16);\node at(1.325,.6){通用寄存器};
+\foreach \i in {1,...,15}{\draw(0,-\i)--(2.65,-\i);}
+\foreach \i in {0,...,15}{\node[anchor=east]at(-.05,-\i-.5){\i};}
+\node at(1.325,-14.5){SP};\node at(1.325,-15.5){SP};
+\draw(0,-18)rectangle(2.65,-23);\node at(1.325,-17.5){程序状态};\foreach \i/\t in {18/{标志控制字},19/{PC 段},20/{PC 偏移},21/{P.S.A 段},22/{P.S.A 偏移}}{\node at(1.325,-\i-.5){\t};\draw(0,-\i)--(2.65,-\i);}
+\node at(1.325,-24.0){(a) Z8000};
+\begin{scope}[shift={(4.5,0)}]
+\draw(0,0)rectangle(2.65,-4);\node at(1.325,.6){通用寄存器};
+\foreach \i/\t in {0/AX,1/BX,2/CX,3/DX}{\draw(0,-\i)--(2.65,-\i);\node[anchor=east]at(-.05,-\i-.5){\t};}
+\draw(0,-7)rectangle(2.65,-11);\node at(1.325,-6.45){指针和变址};\foreach \i/\t in {7/SP,8/BP,9/SI,10/DI}{\draw(0,-\i)--(2.65,-\i);\node[anchor=east]at(-.05,-\i-.5){\t};}
+\draw(0,-14.2)rectangle(2.65,-18.2);\node at(1.325,-13.65){段};
+\foreach \i/\t/\v in {14.2/CS/代码,15.2/DS/数据,16.2/SS/堆栈,17.2/ES/附加}{\draw(0,-\i)--(2.65,-\i);\node[anchor=east]at(-.05,-\i-.5){\t};\node at(1.325,-\i-.5){\v};}
+\draw(0,-21)rectangle(2.65,-23);\node at(1.325,-20.45){程序状态};\draw(0,-22)--(2.65,-22);\node at(1.325,-21.5){指令指针};\node at(1.325,-22.5){标志};\node[anchor=east]at(-.05,-21.5){IP};\node[anchor=east]at(-.05,-22.5){F};\node at(1.325,-24){(b) 8086};
+\end{scope}
+\begin{scope}[shift={(9.4,0)}]
+\draw(0,0)rectangle(3.85,-8);\node at(1.925,.6){数据寄存器};
+\foreach \i in {0,...,7}{\draw(0,-\i)--(3.85,-\i);\node[anchor=east]at(-.05,-\i-.5){$D_{\i}$};}
+\draw(0,-10)rectangle(3.85,-19);\node at(1.925,-9.45){地址寄存器};
+\foreach \i in {0,...,7}{\draw(0,-\i-10)--(3.85,-\i-10);\node[anchor=east]at(-.05,-\i-10.5){$A_{\i}$};}
+\draw(0,-18)--(3.85,-18);\node[anchor=east]at(-.05,-18.5){$A'_7$};\node at(1.925,-17.5){用户栈指针};\node at(1.925,-18.5){管理栈指针};
+\node at(1.925,-20.45){程序状态};\draw(0,-21)rectangle(3.85,-22);\node at(1.925,-21.5){PC};\draw(1.925,-22)rectangle(3.85,-23);\node at(2.88,-22.5){状态};\node at(1.925,-24){(c) MC 68000};
+\end{scope}
+\end{tikzpicture}
+\TSCaption{8.3}{三种微处理器的寄存器组织}
+\end{center}
+Zilog Z8000 有16个16位的通用寄存器，这些寄存器可存放地址、数据，也可作为变址寄存器，其中有两个寄存器被用作栈指针，寄存器可被用作8位和32位的运算。Z8000 中有5个与程序状态有关的寄存器，一个用于存放状态标记，两个用于程序计数器，两个用于存放偏移量。确定一个地址需要两个寄存器。

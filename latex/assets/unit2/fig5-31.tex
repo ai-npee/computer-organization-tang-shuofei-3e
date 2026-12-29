@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=.76cm,y=.76cm,font=\small,>=stealth,blk/.style={draw,align=center,minimum width=2.25cm,minimum height=1.35cm}]
+\draw(0,0)rectangle(1,5.7);\node at(.5,2.85){CPU};
+\draw(11.5,0)rectangle(12.5,5.7);\node[align=center]at(12,2.85){I/O\\设\\备};
+\draw[dash dot](2.4,.13)rectangle(10.1,5.58);\node[below,inner sep=1pt]at(6.25,5.58){I/O接口};
+\node[blk](dbr)at(4.12,4.04){数据缓冲\\寄存器 DBR};
+\node[blk](stat)at(4.12,1.59){设备状态\\标记};
+\node[blk](devsel)at(8.3,4.04){设备选择\\电路};
+\node[blk](reg)at(8.3,1.59){命令寄存器\\和命令译码器};
+\draw(5.98,.74)rectangle(6.55,4.87);
+\node[align=center]at(6.265,2.805){控\\制\\逻\\辑\\电\\路};
+\foreach \y/\lab/\dir in {4.04/数据线/0,3.0/地址线/1,2.05/命令线/1,1.1/状态线/2}{
+\ifcase\dir\draw[<->,double,thick](1,\y)--(2.4,\y);\or\draw[->,double,thick](1,\y)--(2.4,\y);\or\draw[<-,double,thick](1,\y)--(2.4,\y);\fi
+\node[above,inner sep=1pt]at(1.7,\y){\lab};}
+\draw[<->,double,thick](10.1,4.04)--(11.5,4.04)node[midway,above]{数据线};
+\draw[->](10.1,2.85)--(11.5,2.85)node[midway,above]{命令};
+\draw[<-](10.1,1.54)--(11.5,1.54)node[midway,above]{状态};
+\end{tikzpicture}

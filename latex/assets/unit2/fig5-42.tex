@@ -1,0 +1,32 @@
+\begin{tikzpicture}[x=.57cm,y=.61cm,font=\small,>=stealth]
+\foreach \k in {0,...,5}{\draw(-.6,{10.5-.45*\k})--(17.2,{10.5-.45*\k});}
+\node[align=center,right]at(17.25,9.38){数\\据\\总\\线};
+\draw[dash dot](-.6,3.64)rectangle(17.9,7.35);\node[align=center,right]at(17.24,5.46){设\\备\\编\\码\\器};
+\foreach \x/\n/\data in {0/A/001010,5.78/B/001011,11.56/C/001100}{
+\begin{scope}[shift={(\x,0)}]
+\node[above]at(2.34,10.5){\data};
+\foreach \k in {0,...,5}{
+\pgfmathsetmacro{\xx}{.90*\k}
+\fill(\xx,{10.5-.45*\k})circle(.05);
+\draw(\xx,{10.5-.45*\k})--(\xx,6.5);
+\draw (\xx,6.4)circle(.09);
+\draw (\xx,6.31)--({\xx-.27},5.83)--({\xx+.27},5.83)--cycle;
+\draw(\xx,5.83)--(\xx,5.33);
+\draw[fill=white]({\xx-.5},5.53)rectangle({\xx-.2},5.99);
+\draw({\xx-.2},5.85)--({\xx-.105},5.85);
+\fill(\xx,5.33)circle(.055);}
+\draw(0,5.33)--(4.5,5.33); \node[below right]at(2.85,5.33){INTP$_{\n}$};
+\draw (1.79,2.18)rectangle(3.11,3.03);\node at(2.45,2.605){\&};
+\draw(2.45,3.03)--(2.45,5.33);\fill(2.45,5.33)circle(.05);
+\draw(1.99,2.18)--(1.99,1.19);\fill(1.99,1.19)circle(.05);
+\draw(2.9,2.18)--(2.9,.76)--(4.2,.76);\node[right]at(4.2,.76){INTR$_{\n}$};
+\draw(.89,-1.15)rectangle(1.44,-.03);\node at(1.165,-.59){1};\draw(1.525,-.59)circle(.085);
+\draw (4.1,-1.15)rectangle(4.68,-.03);\node at(4.39,-.59){\&};\draw(4.765,-.59)circle(.085);
+\draw(1.61,-.59)--(4.1,-.59); \draw(2.45,2.18)--(2.45,-.59);\fill(2.45,-.59)circle(.05);
+\draw(4.85,-.59)--(6.67,-.59);
+\draw(3.75,-2.0)--(3.75,-.89)--(4.1,-.89);\node[below]at(3.75,-2.0){$\overline{\mathrm{INTR}_{\n}}$};
+\end{scope}}
+\draw(-.6,1.19)--(13.55,1.19);\node[above right]at(-.6,1.19){INTA};
+\draw(-.6,-.59)--(.89,-.59);\node[above left,align=center]at(.88,-.59){来自高一级\\的排队器};
+\node[below right,align=center,inner sep=1pt]at(16.46,-.59){至低一级\\的排队器};
+\end{tikzpicture}

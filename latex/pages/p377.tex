@@ -1,0 +1,53 @@
+% Source printed 377; native visual transcription only.
+\TSPage{377}{9}{控制单元的功能}
+\noindent 器的操作，具体如下：
+
+\ding{172} 将指令的地址码部分送至存储器地址寄存器，记作 $\mathrm{Ad(IR)}\to\mathrm{MAR}$。
+
+\ding{173} 向主存发送读命令，启动主存做读操作，记作 $1\to\mathrm R$。
+
+\ding{174} 将 MAR（通过地址总线）所指的主存单元中的内容（操作数）经数据总线读至 MDR 内，记作 $\mathrm{M(MAR)}\to\mathrm{MDR}$。
+
+\ding{175} 给 ALU 发送加命令，将 ACC 的内容和 MDR 的内容相加，结果存于 ACC，记作 $\mathrm{(ACC)}+\mathrm{(MDR)}\to\mathrm{ACC}$。
+
+当然，也有的加法指令指定两个寄存器的内容相加，如“ADD AX, BX”，该指令在执行阶段无须访存，只需完成 $\mathrm{(AX)}+\mathrm{(BX)}\to\mathrm{AX}$ 的操作。
+
+（2）存数指令 STA X
+
+该指令在执行阶段需将累加器 ACC 的内容存于主存的 X 地址单元中，具体操作如下。
+
+\ding{172} 将指令的地址码部分送至存储器地址寄存器，记作 $\mathrm{Ad(IR)}\to\mathrm{MAR}$。
+
+\ding{173} 向主存发写命令，启动主存做写操作，记作 $1\to\mathrm W$。
+
+\ding{174} 将累加器内容送至 MDR，记作 $\mathrm{ACC}\to\mathrm{MDR}$。
+
+\ding{175} 将 MDR 的内容（通过数据总线）写入 MAR（通过地址总线）所指的主存单元中，记作 $\mathrm{MDR}\to\mathrm{M(MAR)}$。
+
+（3）取数指令 LDA X
+
+该指令在执行阶段需将主存 X 地址单元的内容取至累加器 ACC 中，具体操作如下。
+
+\ding{172} 将指令的地址码部分送至存储器地址寄存器，记作 $\mathrm{Ad(IR)}\to\mathrm{MAR}$。
+
+\ding{173} 向主存发读命令，启动主存作读操作，记作 $1\to\mathrm R$。
+
+\ding{174} 将 MAR（通过地址总线）所指的主存单元中的内容（操作数）经数据总线读至 MDR 内，记作 $\mathrm{M(MAR)}\to\mathrm{MDR}$。
+
+\ding{175} 将 MDR 的内容送至 ACC，记作 $\mathrm{MDR}\to\mathrm{ACC}$。
+
+3. 转移类指令
+
+这类指令在执行阶段也不访问存储器。
+
+（1）无条件转移指令 JMP X
+
+该指令在执行阶段完成将指令的地址码部分 X 送至 PC 的操作，记作 $\mathrm{Ad(IR)}\to\mathrm{PC}$。
+
+（2）条件转移（负则转）指令 BAN X
+
+该指令根据上一条指令运行的结果决定下一条指令的地址，若结果为负（累加器最高位为 1，即 $A_0=1$），则指令的地址码送至 PC，否则程序按原顺序执行。由于在取指阶段已完成了 $\mathrm{(PC)}+1\to\mathrm{PC}$，所以当累加器结果不为负（即 $A_0=0$）时，就按取指阶段形成的 PC 执行，记作
+\[
+ A_0\cdot\mathrm{Ad(IR)}+\overline{A}_0\cdot\mathrm{(PC)}\to\mathrm{PC}\text{。}
+\]
+由此可见，不同指令在执行阶段所完成的操作是不同的。如果将访存指令分为直接访存和间接访存两种，则上述三类指令的指令周期如\TSRef{fig.9.1}{图 9.1}所示。

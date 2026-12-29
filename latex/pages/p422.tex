@@ -1,0 +1,49 @@
+% Source printed 422; native visual transcription only.
+\TSPage{422}{10}{控制单元的设计}
+\begin{question}{c10.hw.017}{exercise}
+\TSQuestion{c10.hw.017}{10.17} 解释机器指令、微指令、微程序、毫微指令和毫微程序以及它们之间的对应关系。
+\end{question}
+\begin{question}{c10.hw.018}{exercise}
+\TSQuestion{c10.hw.018}{10.18} 毫微程序设计的特点是什么？与微程序设计相比，其硬件组成有何不同？
+\end{question}
+\begin{question}{c10.hw.019}{exercise}
+\TSQuestion{c10.hw.019}{10.19} 假设机器的主要部件有程序计数器 PC，指令寄存器 IR，通用寄存器 $R_0,R_1,R_2,R_3$，暂存器 C、D，ALU，移位器，存储器地址寄存器 MAR，存储器数据寄存器 MDR 及存储矩阵 M。
+
+（1）要求采用单总线结构画出包含上述部件的硬件框图，并注明数据流动方向。
+
+（2）画出“ADD ($R_1$), ($R_2$)”指令在取指阶段和执行阶段的信息流程图。$R_1$ 寄存器存放源操作数地址，$R_2$ 寄存器存放目的操作数的地址。
+
+（3）写出对应该流程图所需的全部微操作命令。
+\end{question}
+\begin{question}{c10.hw.020}{exercise}
+\TSQuestion{c10.hw.020}{10.20} 假设机器的主要部件同上题，外加一个控制门 G。
+
+（1）要求采用双总线结构（每组总线的数据流动方向是单向的）画出包含上述部件的硬件框图，并注明数据流动方向。
+
+（2）画出“SUB $R_1,R_3$”指令完成 $(R_1)-(R_3)\to R_1$ 操作的指令周期信息流程图（假设指令地址已放在 PC 中），并列出相应的微操作控制信号序列。
+\end{question}
+\begin{question}{c10.hw.021}{exercise}
+\TSQuestion{c10.hw.021}{10.21} 下表给出 8 条微指令 $\mathrm I_1\sim\mathrm I_8$ 及所包含的微命令控制信号，设计微指令操作控制字段格式，要求所使用的控制位最少，而且保持微指令本身内在的并行性。
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\fill[black!12](0,0)rectangle(153,-8);
+\draw[thick](0,0)--(153,0) (0,-59.2)--(153,-59.2);\draw(64.5,0)--(64.5,-59.2);
+\node at(32.25,-4){微指令};\node at(108.75,-4){所含的微命令};
+\draw(0,-8)--(153,-8);
+\foreach \r/\l in {1/{a\quad b\quad c\quad d\quad e},2/{a\quad d\quad f\quad g},3/{b\quad h},4/c,5/{c\quad e\quad g\quad i},6/{a\quad h\quad j},7/{c\quad d\quad h},8/{a\quad b\quad h}}{
+\node at(32.25,{-8-6.4*(\r-.5)}){$\mathrm I_{\r}$};
+\node[anchor=west]at(94,{-8-6.4*(\r-.5)}){\l};
+\draw(0,{-8-6.4*\r})--(153,{-8-6.4*\r});}
+\end{tikzpicture}
+\end{center}
+\end{question}
+\begin{question}{c10.hw.022}{exercise}
+\TSQuestion{c10.hw.022}{10.22} 设有一运算器通路如下图所示，假设操作数 $a$ 和 $b$（均为补码）分别放在通用寄存器 $R_2$ 和 $R_3$ 中，ALU 有 $+,-,\mathrm M$（传送）三种操作功能，移位器可实现左移、右移和直送功能。
+
+（1）指出相容性微操作和相斥性微操作。
+
+（2）采用字段直接编码方式设计适合于此运算器的微指令格式。
+
+（3）画出计算 $2(a+b)\to R_3$ 的微程序流程图，试问执行周期需用几条微指令？
+
+（4）按设计的微指令格式，写出满足（3）要求的微代码。

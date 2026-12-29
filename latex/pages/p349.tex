@@ -1,0 +1,39 @@
+\TSPage{349}{8}{CPU 的结构和功能}
+\begin{flushright}续表\end{flushright}
+\begin{center}\begingroup\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{c|*{2}{>{\centering\arraybackslash}X|}>{\centering\arraybackslash}X}\hline
+流水段&\multicolumn{3}{c}{指\quad 令}\\\cline{2-4}
+&ALU&取/存&转移\\\hline
+MEM&—&访存（读/写）&若条件成立，将转移目标地址送 PC\\\hline
+WB&结果写回寄存器堆&将读出的数据写入寄存器堆&—\\\hline
+\end{tabularx}
+\endgroup\end{center}
+下面分析上述三种相关对流水线工作的影响。
+
+1. 结构相关
+
+结构相关是当指令在重叠执行过程中，不同指令争用同一功能部件产生资源冲突时产生的，故又有资源相关之称。
+
+通常，大多数机器都是将指令和数据保存在同一存储器中，且只有一个访问口，如果在某个时钟周期内，流水线既要完成某条指令对操作数的存储器访问操作，又要完成另一条指令的取指操作，这就会发生访存冲突。如表8.2中，在第4个时钟周期，第 $i$ 条指令（LOAD）的 MEM 段和第 $i+3$ 条指令的 IF 段发生了访存冲突。解决冲突的方法可以让流水线在完成前一条指令对数据的存储器访问时，暂停（一个时钟周期）取后一条指令的操作，如表8.3所示。当然，如果第 $i$ 条指令不是 LOAD 指令，在 MEM 段不访存，也就不会发生访存冲突。
+\TSTableCaption{8.2}{两条指令同时访存造成结构相关冲突}
+\begin{center}\begingroup\renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{c|*{8}{>{\centering\arraybackslash}X}}\hline
+指令&\multicolumn{8}{c}{时钟周期}\\\cline{2-9}
+&1&2&3&4&5&6&7&8\\\hline
+LOAD 指令&IF&ID&EX&{\fboxsep=1pt\fbox{MEM}}&WB&&&\\\hline
+指令 $i+1$&&IF&ID&EX&MEM&WB&&\\\hline
+指令 $i+2$&&&IF&ID&EX&MEM&WB&\\\hline
+指令 $i+3$&&&&{\fboxsep=1pt\fbox{IF}}&ID&EX&MEM&WB\\\hline
+指令 $i+4$&&&&&IF&ID&EX&MEM\\\hline
+\end{tabularx}\endgroup\end{center}
+\TSTableCaption{8.3}{解决访存冲突的一种方案}
+\begin{center}\begingroup\renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\linewidth}{c|*{9}{>{\centering\arraybackslash}X}}\hline
+指令&\multicolumn{9}{c}{时钟周期}\\\cline{2-10}
+&1&2&3&4&5&6&7&8&9\\\hline
+LOAD 指令&IF&ID&EX&MEM&WB&&&&\\\hline
+指令 $i+1$&&IF&ID&EX&MEM&WB&&&\\\hline
+指令 $i+2$&&&IF&ID&EX&MEM&WB&&\\\hline
+指令 $i+3$&&&&停顿&IF&ID&EX&MEM&WB\\\hline
+指令 $i+4$&&&&&&IF&ID&EX&MEM\\\hline
+\end{tabularx}\endgroup\end{center}

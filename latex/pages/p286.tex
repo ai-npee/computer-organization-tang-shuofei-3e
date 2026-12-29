@@ -1,0 +1,59 @@
+\TSPage{286}{6}{计算机的运算方法}
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,scale=.9,transform shape]
+\foreach \o/\g/\a/\b in {0/1/15/12,34/2/11/8,68/3/7/4,102/4/3/0}{
+\begin{scope}[xshift=\o mm]
+\draw (0,0)rectangle(28,16);
+\node[align=center]at(14,8){第\g{}组\\第\a～\b{}并行};
+\foreach \i in {0,...,3}{\pgfmathtruncatemacro{\z}{\a-\i}
+\draw[->](5+6*\i,16)--++(0,8)node[above]{$C_{\z}$};
+\draw(1.5+7*\i,0)--++(0,-11)node[below]{$d_{\z}$};
+\draw(5+7*\i,0)--++(0,-5)node[below]{$t_{\z}$};
+}
+\ifnum\g>1
+\fill(5,19.5)circle(1pt);\draw[->](5,19.5)--(-2,19.5)--(-2,8)--(-6,8);
+\fi
+\end{scope}}
+\draw[->](136,20)node[above]{$C_{-1}$}--(136,8)--(130,8);
+\end{tikzpicture}
+\TSCaption{6.22}{单重分组跳跃进位链框图}
+\end{center}
+\noindent 能使组间进位也同时产生，必然会更大地提高进位速度，这就是组内、组间均为并行进位的方案。
+
+（2）双重分组跳跃进位
+
+双重分组跳跃进位就是将$n$位全加器分成若干大组，每个大组中又包含若干小组，而每个大组内所包含的各个小组的最高位进位是同时产生的，大组与大组间采用串行进位。因各小组最高位进位是同时形成的，小组内的其他进位也是同时形成的（注意：小组内的其他进位与小组的最高位进位并不是同时产生的），故又有组（小组）内并行、组（小组）间并行之称。图6.23是一个32位并行加法器双重分组跳跃进位链的框图。
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,scale=.88,transform shape,font=\small]
+\draw(-1,31)rectangle(73,41);\node at(36,36){第\quad 一\quad 大\quad 组};
+\draw(79,31)rectangle(153,41);\node at(116,36){第\quad 二\quad 大\quad 组};
+\foreach \g in {1,...,8}{
+\pgfmathsetmacro{\x}{20*(\g-1)}
+\pgfmathtruncatemacro{\maxi}{35-4*\g}
+\pgfmathtruncatemacro{\hi}{\maxi-1}
+\pgfmathtruncatemacro{\lo}{\maxi-3}
+\draw(\x,2)rectangle(\x+13,9);\node at(\x+6.5,5.5){\g};
+\draw[->](\x+3,41)--++(0,10)node[above]{$C_{\maxi}$};
+\draw[->](\x+1.5,9)--(\x+1.5,31)node[pos=.8,left]{$D_{\g}$};
+\draw[->](\x+4,9)--(\x+4,31)node[pos=.8,right]{$T_{\g}$};
+\draw[->](\x+6,9)--++(0,6);\draw[->](\x+8.5,9)--++(0,6);\draw[->](\x+11,9)--++(0,6);
+\node[above]at(\x+8.5,15){$C_{\hi}$～$C_{\lo}$};
+\draw[->](\x+2,-7)node[below]{$d_i$}--(\x+2,2);
+\draw[->](\x+11,-7)node[below]{$t_i$}--(\x+11,2);
+\node at(\x+6.5,-3){$\cdots$};
+\ifnum\g>1
+\fill(\x+3,45)circle(1pt);
+\draw[->](\x+3,45)--(\x-2,45)--(\x-2,5.5)--(\x-7,5.5);
+\fi}
+\fill(75,36)circle(1pt);\draw[->](82,45)--(75,45)--(75,36)--(73,36);
+\draw[->](158,-2)node[below]{$C_{-1}$}--(158,36)--(153,36);
+\fill(158,5.5)circle(1pt);\draw[->](158,5.5)--(153,5.5);
+\end{tikzpicture}
+\TSCaption{6.23}{32位并行加法器双重分组跳跃进位链框图}
+\end{center}
+
+图中共分两大组，每个大组内包含4个小组，第一大组内的4个小组的最高位进位$C_{31}$、$C_{27}$、$C_{23}$、$C_{19}$是同时产生的；第二大组内4个小组的最高位进位$C_{15}$、$C_{11}$、$C_7$、$C_3$也是同时产生的，而第二大组向第一大组的进位$C_{15}$采用串行进位方式。
+
+以第二大组为例，分析各进位的逻辑关系。
+
+按式（6.23），可写出第八小组的最高位进位表达式

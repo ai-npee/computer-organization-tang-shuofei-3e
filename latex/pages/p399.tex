@@ -1,0 +1,69 @@
+% Source printed 399; native visual transcription only.
+\TSPage{399}{10}{控制单元的设计}
+\noindent\hspace*{3em}\begin{tabular}{@{}ll@{}}
+&$\mathrm{(PC)}\to\mathrm{Bus}\to\mathrm{ALU}_{+1}\to R_2$\quad ；PC 通过总线送 ALU 完成 $\mathrm{(PC)}+1\to R_2$\\
+$T_2$&$\mathrm{MDR}\to\mathrm{Bus}\to\mathrm{IR}$，\quad ；MDR 通过总线送 IR\\
+&$\mathrm{OP(IR)}\to$微操作命令形成部件\\
+$T_3$&$R_2\to\mathrm{Bus}\to\mathrm{PC}$\quad ；$R_2$ 通过总线送 PC
+\end{tabular}
+
+（2）立即寻址的加法指令执行周期的微操作命令及节拍安排如下：
+
+\noindent\hspace*{3em}\begin{tabular}{@{}ll@{}}
+$T_0$&$\mathrm{Ad(IR)}\to\mathrm{Bus}\to R_1$\quad ；立即数$\to R_1$\\
+$T_1$&$\mathrm{(ACC)}+(R_1)\to\mathrm{ALU}\to R_2$\quad ；ACC 通过总线送 ALU\\
+$T_2$&$R_2\to\mathrm{Bus}\to\mathrm{ACC}$\quad ；结果通过总线送 ACC
+\end{tabular}
+\end{answer}
+\begin{question}{c10.ex.002}{example}
+\TSExample{c10.ex.002}{10.2} 设 CPU 内部结构如\TSRef{fig.10.2}{图 10.2}所示，且 PC 有自动加 1 功能。此外还有 B、C、D、E、H、L 6 个寄存器（图中未画），它们各自的输入端和输出端都与内部总线 Bus 相连，并分别受控制信号控制。要求写出完成下列指令组合逻辑控制单元所发出的微操作命令及节拍安排。
+
+（1）ADD B, C \quad ；$\mathrm{(B)+(C)}\to\mathrm B$
+
+（2）SUB E, @ H \quad ；$\mathrm{(E)-((H))}\to\mathrm E$\quad 寄存器间接寻址
+
+（3）STA @ mem \quad ；$\mathrm{ACC}\to\mathrm{((mem))}$\quad 存储器间接寻址
+\end{question}
+
+\begin{answer}{c10.ex.002}{example}
+\TSAnswer{}（1）完成“ADD B, C”指令所需的微操作命令及节拍安排如下：
+
+取指周期
+
+\noindent\hspace*{3em}\begin{tabular}{@{}ll@{}}
+$T_0$&$\mathrm{PC}\to\mathrm{Bus}\to\mathrm{MAR},1\to\mathrm R$\\
+$T_1$&$\mathrm{M(MAR)}\to\mathrm{MDR},\mathrm{(PC)}+1\to\mathrm{PC}$\\
+$T_2$&$\mathrm{MDR}\to\mathrm{Bus}\to\mathrm{IR},\mathrm{OP(IR)}\to$微操作命令形成部件
+\end{tabular}
+
+执行周期
+
+\noindent\hspace*{3em}\begin{tabular}{@{}ll@{}}
+$T_0$&$\mathrm C\to\mathrm{Bus}\to R_1$\\
+$T_1$&$\mathrm{(B)}+(R_1)\to\mathrm{ALU}\to R_2$\quad ；B 通过总线送 ALU\\
+$T_2$&$R_2\to\mathrm{Bus}\to\mathrm B$
+\end{tabular}
+
+（2）完成“SUB E, @ H”指令所需的微操作命令及节拍安排如下：
+
+取指周期
+
+\noindent\hspace*{3em}\begin{tabular}{@{}ll@{}}
+$T_0$&$\mathrm{PC}\to\mathrm{Bus}\to\mathrm{MAR},1\to\mathrm R$\\
+$T_1$&$\mathrm{M(MAR)}\to\mathrm{MDR},\mathrm{(PC)}+1\to\mathrm{PC}$\\
+$T_2$&$\mathrm{MDR}\to\mathrm{Bus}\to\mathrm{IR},\mathrm{OP(IR)}\to$微操作命令形成部件
+\end{tabular}
+
+间址周期
+
+\noindent\hspace*{3em}\begin{tabular}{@{}ll@{}}
+$T_0$&$\mathrm H\to\mathrm{Bus}\to\mathrm{MAR},1\to\mathrm R$\\
+$T_1$&$\mathrm{M(MAR)}\to\mathrm{MDR}$
+\end{tabular}
+
+执行周期
+
+\noindent\hspace*{3em}\begin{tabular}{@{}ll@{}}
+$T_0$&$\mathrm{MDR}\to\mathrm{Bus}\to R_1$\\
+$T_1$&$\mathrm{(E)}-(R_1)\to\mathrm{ALU}\to R_2$\quad ；E 通过总线送 ALU
+\end{tabular}

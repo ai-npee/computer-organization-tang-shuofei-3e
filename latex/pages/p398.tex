@@ -1,0 +1,68 @@
+% Source printed 398; native visual transcription only.
+\TSPage{398}{10}{控制单元的设计}
+2）有条件转移（负则转）指令 BAN X
+
+\noindent\hspace*{3em}\begin{tabular}{@{}ll@{}}
+$T_0$&\\
+$T_1$&\\
+$T_2$&$A_0\cdot\mathrm{Ad(IR)}+\overline A_0\cdot\mathrm{(PC)}\to\mathrm{PC}$
+\end{tabular}
+
+4. 中断周期微操作的节拍安排
+
+在执行周期的最后时刻，CPU 要向所有中断源发中断查询信号，若检测到某个中断源有请求，并且未被屏蔽又被排队选中，则在允许中断的条件下，CPU 进入中断周期，此时 CPU 由中断隐指令完成下列操作（假设程序断点存入主存 0 号地址单元内）：
+
+\noindent\hspace*{3em}\begin{tabular}{@{}ll@{}}
+$T_0$&$0\to\mathrm{MAR},1\to\mathrm W$\\
+$T_1$&$\mathrm{PC}\to\mathrm{MDR}$\\
+$T_2$&$\mathrm{MDR}\to\mathrm{M(MAR)}$，向量地址$\to\mathrm{PC}$
+\end{tabular}
+
+此外，由\TSRef{fig.8.30}{图 8.30}可知，CPU 进入中断周期，由硬件置“0”允许中断触发器 EINT，即关中断。
+
+\begin{question}{c10.ex.001}{example}
+\TSExample{c10.ex.001}{10.1} 设 CPU 中各部件及其相互连接关系如\TSRef{fig.10.2}{图 10.2}所示。图中 W 是写控制标志，R 是读控制标志，$R_1$ 和 $R_2$ 是暂存器。
+\begin{center}
+\begin{tikzpicture}[x=8.5mm,y=7.6mm,>=stealth,font=\small,rg/.style={draw,minimum width=12mm,minimum height=5mm}]
+\draw[dash dot](-.75,-1.4)rectangle(9.3,4.7);\node[anchor=west]at(7.3,3.7){CPU};
+\node[draw,minimum width=14.5mm,minimum height=46mm](m)at(-1.78,1.65){存储器};
+\node[draw,minimum width=7mm](W)at(.1,3.9){W};\node[draw,minimum width=7mm](R)at(.1,3.0){R};\node[rg](mar)at(.4,1.84){MAR};
+\node[rg](mdr)at(.5,-.15){MDR};\node[rg](acc)at(2.4,-.15){ACC};\node[rg](reg1)at(4.35,-.15){$R_1$};\node[rg](reg2)at(8.0,-.15){$R_2$};
+\node[rg](ir)at(2.62,1.84){IR};\node[rg](pc)at(5.4,1.84){PC};
+\node[draw,minimum width=50mm,minimum height=9mm](cu)at(4.1,3.7){微操作命令形成部件};
+\draw[thick](-.4,.87)--(9.1,.87);\node[anchor=south east]at(9.1,.87){内部总线 Bus};
+\foreach \n/\y in {W/3.9,R/3.0,mar/1.84}{\draw[->](\n.west)--(-.93,\y);}
+\draw[<->](mdr.west)--(-.93,-.15);
+\draw[<->](mar.south)--(.4,.87);
+\draw[->](.5,.87)--(mdr.north);\draw[->](mdr.south)--(.5,-.92)--(1.45,-.92)--(1.45,.87);
+\draw[->](2.4,.87)--(acc.north);\draw[->](acc.south)--(2.4,-.92)--(3.39,-.92)--(3.39,.87);
+\draw[->](2.62,.87)--(ir.south);
+\draw[->](ir.north)--(2.62,2.7)--(3.4,2.7)--(3.4,.87);
+\draw[->](2.22,2.09)--(2.22,3.1);
+\draw[->](5.4,1.58)--(5.4,.87);
+\draw[->](4.16,.87)--(4.16,2.7)--(5.4,2.7)--(pc.north);
+\draw[->](4.35,.87)--(reg1.north);
+\draw (5.6,.15)--(6.05,.15)--(6.22,-.04)--(6.39,.15)--(6.84,.15)--(6.52,-.52)--(5.92,-.52)--cycle;
+\node at(6.22,-.2){ALU};
+\draw[->](reg1.south)--(4.35,-.92)--(5.29,-.92)--(5.29,.53)--(5.91,.53)--(5.91,.15);
+\draw[->](6.55,.87)--(6.55,.15);
+\draw[->](6.22,-.52)--(6.22,-.92)--(8.0,-.92)--(reg2.south);
+\draw[->](reg2.north)--(8.0,.87);
+\foreach \x in {.4,.5,2.4,2.62,4.16,4.35,6.55}{\fill(\x,.87)circle(1.25pt);}
+\end{tikzpicture}
+\end{center}
+\TSCaption{10.2}{例 10.1 CPU 内部结构框图}
+
+（1）假设要求在取指周期由 ALU 完成 $\mathrm{(PC)}+1\to\mathrm{PC}$ 的操作（即 ALU 可以对它的一个源操作数完成加 1 的运算）。要求以最少的节拍写出取指周期全部微操作命令及节拍安排。
+
+（2）写出指令“ADD \# $\alpha$”（\# 为立即寻址特征，隐含的操作数在 ACC 中）在执行阶段所需的微操作命令及节拍安排。
+\end{question}
+\begin{answer}{c10.ex.001}{example}
+\TSAnswer{}（1）由于 $\mathrm{(PC)}+1\to\mathrm{PC}$ 需由 ALU 完成，因此 PC 的值可作为 ALU 的一个源操作数，靠控制 ALU 做 $+1$ 运算得到 $\mathrm{(PC)}+1$，结果送至与 ALU 输出端相连的 $R_2$，然后再送至 PC。
+
+此题的关键是要考虑总线冲突的问题，故取指周期的微操作命令及节拍安排如下：
+
+\noindent\hspace*{3em}\begin{tabular}{@{}ll@{}}
+$T_0$ &$\mathrm{PC}\to\mathrm{Bus}\to\mathrm{MAR},1\to\mathrm R$\quad ；PC 通过总线送 MAR\\
+$T_1$ &$\mathrm{M(MAR)}\to\mathrm{MDR}$，
+\end{tabular}

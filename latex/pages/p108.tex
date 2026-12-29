@@ -1,0 +1,16 @@
+\TSPage{108}{4}{存储器}
+\noindent 作类型和字节数），总线最多可寻址 320 块 RDRAM 芯片，传输率可达 1.6 GBps。它不像传统的 DRAM 采用 $\overline{\mathrm{RAS}}$、$\overline{\mathrm{CAS}}$ 和 $\overline{\mathrm{WE}}$ 信号来控制，而是采用异步的面向块的传输协议传送地址信息和数据信息。一个 RDRAM 芯片就像一个存储系统，通过一种新的互连电路 RamLink，将各个 RDRAM 芯片连接成一个环，数据通信在主存控制器的控制下进行，数据交换以包为单位。\TSRef{fig.4.47}{图 4.47} 示意了 RamLink 体系结构。
+\begin{center}
+\input{figures/fig-p108-01.tex}
+\TSCaption{4.47}{RamLink 体系结构}
+\end{center}
+
+（3）带 Cache 的 DRAM（CDRAM）
+
+带 Cache 的 DRAM 是在通常的 DRAM 芯片内又集成了一个小的 SRAM，又称增强型的 DRAM（EDRAM）。\TSRef{fig.4.48}{图 4.48} 是 1 M$\times$4 位的 CDRAM，其中 SRAM 为 512$\times$4 位，DRAM 排列成 $2048\times512\times4$ 位的阵列。
+\begin{center}
+\input{figures/fig-p108-02.tex}
+\TSCaption{4.48}{1 M$\times$4 位 CDRAM 芯片结构框图}
+\end{center}
+
+由图中可见，地址引脚线只有 11 根（$A_{10}\sim A_0$），而 1 M$\times$4 位的存储芯片对应 20 位地址，此 20 位地址需分时送入芯片内部。首先在行选通信号作用下，高 11 位地址经地址引脚线输入，分别保存在行地址锁存器中和最后读出行地址锁存器中。在 DRAM 的 2048 行中，此指定行地址

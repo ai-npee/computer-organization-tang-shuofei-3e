@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=.8cm,y=.8cm,font=\small,>=stealth,
+blk/.style={draw,align=center,minimum width=2.6cm,minimum height=.88cm},
+dec/.style={diamond,draw,aspect=2.2,align=center,inner sep=0pt,minimum width=3cm,minimum height=1.2cm}]
+\node[blk](cmd)at(0,9.95){CPU向 I/O设备\\发读指令};
+\node[blk,dashed](busy)at(0,8.3){CPU做其他事情};
+\node[blk](st)at(0,6.35){CPU读 I/O\\设备的状态};
+\node[dec](ask)at(0,4.8){检查状态，\\没有错误？};
+\node[blk](rd)at(0,3.25){从 I/O接口中\\读一个字到 CPU};
+\node[blk](wr)at(0,1.9){从 CPU向主存\\写入一个字};
+\node[dec](end)at(0,.45){完成否？};
+\draw[->](0,11.15)--(cmd);\draw[->](cmd)--(busy);
+\draw[->](st)--(ask);\draw[->](ask)--(rd)node[midway,right]{Y};
+\draw[->](ask.east)--++(.7,0)node[right]{出错};\node[above right]at(ask.east){N};
+\draw[->](rd)--(wr);\draw[->](wr)--(end);\draw[->](end.south)--++(0,-.85)node[midway,right]{Y};
+\draw[->](end.west)--(-3,.45)|-(0,10.9);\node[above left]at(end.west){N};
+\node[draw,align=center,minimum width=2.05cm](io)at(4.95,8.55){I/O设备工作};
+\node[draw,minimum width=2.05cm](ok)at(4.95,7.25){准备就绪};
+\draw[->](io)--(ok);\draw[->,dashed](ok.south)|-(st.east)node[pos=.7,above]{中断请求}node[pos=.7,below]{I/O设备$\to$CPU};
+\draw[->,dashed](cmd.east)--++(1.05,0)node[right]{CPU$\to$I/O设备};
+\node[right]at(2.6,3.25){I/O设备$\to$CPU};\node[right]at(2.6,1.9){CPU$\to$主存};
+\end{tikzpicture}

@@ -1,0 +1,9 @@
+\begin{tikzpicture}[x=.55cm,y=.55cm,font=\scriptsize,>=stealth]
+\node[draw,align=center,minimum width=.65cm,minimum height=1.32cm](m)at(0,0){主\\[2pt]机};
+\node[draw,align=center,minimum width=.65cm,minimum height=1.32cm](i)at(2,0){I/O\\接\\口};
+\node[draw,align=center,minimum width=1cm,minimum height=1cm](c)at(4.25,0){设备\\控制器};
+\node[draw,align=center,minimum width=1.05cm,minimum height=1cm](d)at(6.7,0){机、电、\\磁、光\\部件};
+\draw[<->,double,thick](m)--(i);\draw[<->,double,thick](i)--(c);\draw[->](c)--(d);
+\draw[dash dot](2.95,-1.85)rectangle(8.0,1.52);
+\node at(5.5,-1.43){I/O设备};
+\end{tikzpicture}

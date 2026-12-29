@@ -1,0 +1,38 @@
+% Source printed 378; native visual transcription only.
+\TSPage{378}{9}{控制单元的功能}
+\begin{center}
+\begin{tikzpicture}[x=18mm,y=7.1mm,>=stealth,font=\small]
+\foreach \row/\lbl/\mid in {0/非访存指令周期/0,1/直接访存指令周期/0,2/间接访存指令周期/1,3/转移指令周期/0,4/间接转移指令周期/1}{
+ \node[anchor=east] at (0,-\row+0.20){\lbl};
+ \foreach \i in {0,1,2}{\draw (\i,-\row-0.15)--(\i,-\row+0.47);}
+ \draw[<->] (0,-\row)--node[above,inner sep=1pt]{取指周期}(1,-\row);
+ \ifnum\mid=1
+ \draw[<->](1,-\row)--node[above,inner sep=1pt]{间址周期}(2,-\row);
+ \draw (3,-\row-0.15)--(3,-\row+0.47);
+ \draw[<->](2,-\row)--node[above,inner sep=1pt]{执行周期}(3,-\row);
+ \else
+ \draw[<->](1,-\row)--node[above,inner sep=1pt]{执行周期}(2,-\row);
+ \fi
+}
+\end{tikzpicture}
+\end{center}
+\TSCaption{9.1}{三类指令的指令周期}
+
+\TSSub{9.1.4}{中断周期}{378}
+在执行周期结束时刻，CPU 要查询是否有请求中断的事件发生，如果有则进入中断周期。由\TSRef{s.8.4.4}{8.4.4 节}可知，在中断周期，由中断隐指令自动完成保护断点、寻找中断服务程序入口地址以及硬件关中断的操作。假设程序断点存至主存的 0 地址单元，且采用硬件向量法寻找入口地址，则在中断周期需完成如下操作。
+
+\ding{172} 将特定地址“0”送至存储器地址寄存器，记作 $0\to\mathrm{MAR}$。
+
+\ding{173} 向主存发写命令，启动存储器作写操作，记作 $1\to\mathrm W$。
+
+\ding{174} 将 PC 的内容（程序断点）送至 MDR，记作 $\mathrm{PC}\to\mathrm{MDR}$。
+
+\ding{175} 将 MDR 的内容（程序断点）通过数据总线写入 MAR（通过地址总线）所指示的主存单元（0 地址单元）中，记作 $\mathrm{MDR}\to\mathrm{M(MAR)}$。
+
+\ding{176} 将向量地址形成部件的输出送至 PC，记作向量地址$\to\mathrm{PC}$，为下一条指令的取指周期做准备。
+
+\ding{177} 关中断，将允许中断触发器清零，记作 $0\to\mathrm{EINT}$（该操作可直接由硬件线路完成，参见\TSRef{fig.8.30}{图 8.30}）。
+
+如果程序断点存入堆栈，而且进栈操作是先修改栈指针，后存入数据（参见\TSRef{fig.7.18}{图 7.18}），只需将上述\ding{172} 改为 $\mathrm{(SP)}-1\to\mathrm{SP}$，且 $\mathrm{SP}\to\mathrm{MAR}$。
+
+上述所有操作都是在控制单元发出的控制信号（即微操作命令）控制下完成的。

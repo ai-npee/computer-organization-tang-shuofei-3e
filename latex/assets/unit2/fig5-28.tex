@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=.81cm,y=.81cm,font=\small,>=stealth]
+\draw[line width=1pt,double](0,8.1)--(9.1,8.1);\node[above left]at(9.05,8.1){I/O总线};
+\draw[<->,double,thick](.75,8.05)--(.75,.12);
+\node[align=center,left]at(.65,7.1){数\\据\\线};
+\draw[<-,double,thick](5.45,8.05)--(5.45,.2);\node[align=center,right]at(5.5,7.2){状\\态\\线};
+\draw[->,double,thick](6.7,8.05)--(6.7,.2);\node[right,align=center]at(6.76,7.05){命\\令\\线};
+\draw[->,double,thick](8.1,8.05)--(8.1,.2);\node[right,align=center]at(8.16,6.8){设\\备\\选\\择\\线};
+\foreach \y in {6.2,2.75}{
+\draw(2.1,{\y-.5})rectangle(4.35,{\y+.5});
+\node at(3.225,\y){I/O接口};
+\draw[<->,double,thick](.75,\y)--(2.1,\y);
+\draw[->,double,thick](3.15,{\y+.5})--(3.15,{\y+1.06})--(5.45,{\y+1.06});
+\draw[->,double,thick](6.7,{\y+.25})--(4.35,{\y+.25});
+\draw[->,double,thick](8.1,{\y-.28})--(4.35,{\y-.28});
+\draw[<->](3.225,{\y-.5})--(3.225,{\y-1.2});
+\draw(2.1,{\y-2.15})rectangle(4.35,{\y-1.2});\node at(3.225,{\y-1.675}){I/O设备};
+}
+\end{tikzpicture}

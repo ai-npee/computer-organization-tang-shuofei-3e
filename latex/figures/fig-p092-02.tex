@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=.95cm,y=.72cm,every node/.style={font=\small,inner sep=1pt}]
+\foreach \y/\t in{7.7/{A_{13}},7.33/{A_{12}},6.25/{A_1},5.88/{A_0},3.27/{D_7},2.95/{D_6},2.63/{},2.31/{},1.99/{},1.67/{},1.35/{},1.03/{D_0},.68/{\overline{\rm CS}},.34/{\overline{\rm WE}}}{\draw(0,\y)--(12,\y);\node[left]at(0,\y){$\t$};}
+\node[left]at(0,6.8){$\vdots$};\node[left]at(0,2.15){$\vdots$};
+\foreach \x/\n in{1.55/0,4.45/1,9.9/7}{
+ \node[draw,minimum width=1.85cm,minimum height=.95cm]at(\x,4.65){16 K$\times$1 位};
+ \foreach \dx/\y in{-.66/7.7,-.35/7.33,.43/6.25,.7/5.88}{\draw(\x+\dx,5.33)--(\x+\dx,\y);\fill(\x+\dx,\y)circle(1.55pt);}
+ \node at(\x+.12,5.52){$\cdots$};\draw(\x+.25,3.97)--(\x+.25,3.27-.32*\n);\fill(\x+.25,3.27-.32*\n)circle(1.6pt);
+ \draw(\x+.98,4.45)--(\x+1.40,4.45)--(\x+1.40,.68);\fill(\x+1.40,.68)circle(1.6pt);
+ \draw(\x+.98,4.93)--(\x+1.83,4.93)--(\x+1.83,.34);\fill(\x+1.83,.34)circle(1.6pt);
+}\node at(7.46,4.65){$\cdots$};
+\end{tikzpicture}

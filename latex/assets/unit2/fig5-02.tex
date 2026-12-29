@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=.82cm,y=.82cm,font=\small,>=stealth]
+\draw(0,1.3)rectangle(1,3.3);\node[align=center]at(.5,2.3){主\\机};
+\draw[<->,double,thick](1,2.5)--(7.5,2.5)node[above,pos=.88]{总线};
+\foreach \x/\n/\idx in {2.15/1/1,4.15/2/2,6.75/$n$/3}{
+\node[draw,minimum width=1.05cm,minimum height=.51cm](ifnode\idx)at(\x,1.56){接口};
+\node[draw,minimum width=1.55cm,minimum height=.51cm](ionode\idx)at(\x,.37){I/O设备 \n};
+\draw[<->,double,thick](\x,2.5)--(ifnode\idx.north);
+\draw[<->,double,thick](ifnode\idx.south)--(ionode\idx.north);
+}
+\node at(5.45,.93){$\cdots$};
+\end{tikzpicture}

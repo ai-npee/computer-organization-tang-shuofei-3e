@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=.52cm,y=.52cm,font=\scriptsize,>=stealth,
+blk/.style={draw,minimum width=2.08cm,minimum height=.49cm},dec/.style={diamond,draw,aspect=2.45,minimum width=2.0cm,minimum height=.75cm,inner sep=0pt}]
+\node[blk](chk)at(0,4.3){检查状态标记};
+\node[dec](yes)at(0,2.4){准备就绪？};
+\node[blk](ex)at(0,.5){交换数据};
+\draw[->](0,5.53)--(chk);\draw[->](chk)--(yes);\draw[->](yes)--(ex)node[midway,right]{Y};\draw[->](ex.south)--++(0,-.96);
+\draw[->](yes.east)--(2.94,2.4)|-(0,5.28);\node[above right]at(yes.east){N};
+\end{tikzpicture}

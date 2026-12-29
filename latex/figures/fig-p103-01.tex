@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=.85cm,y=.72cm,every node/.style={font=\small,inner sep=1pt}]
+\draw(0,1.03)rectangle(.75,4.6);\node[align=center]at(.375,2.8){主\\存\\控\\制\\器};
+\draw(2,3.48)rectangle(8.1,4.23);\foreach \x in{3.525,5.05,6.575}{\draw(\x,3.48)--(\x,4.23);}
+\foreach \i in{0,...,3}{\node at(2.76+1.525*\i,3.855){$W$ 位};\draw[decorate,decoration={brace,amplitude=3pt}](2+1.525*\i,4.32)--(3.525+1.525*\i,4.32);\draw[->](2.76+1.525*\i,4.50)--(5.05,5.05);}
+\node[draw,minimum height=.52cm,minimum width=1.35cm](w)at(5.05,5.42){$W$ 位};\node[right]at(6.77,5.42){单字长寄存器};
+\node[right]at(8.25,3.86){数据寄存器};
+\draw(2,1.70)rectangle(8.1,2.43);\foreach \x in{3.525,5.05,6.575}{\draw[dashed](\x,1.70)--(\x,2.43);}
+\node[right]at(8.25,2.06){存储体};\draw[->](2.38,2.43)--(2.38,3.48);\draw[->](7.71,2.43)--(7.71,3.48);\node at(5.05,2.87){$\cdots$};
+\draw(3.525,.13)rectangle(6.575,.9);\node at(5.05,.51){地址寄存器};\draw[->](3.89,.90)--(3.89,1.7);\draw[->](6.21,.9)--(6.21,1.7);\node at(5.05,1.22){$\cdots$};
+\draw[->](.75,3.87)--(2,3.87);\draw[->](.37,1.03)--(.37,.51)--(3.525,.51);
+\end{tikzpicture}

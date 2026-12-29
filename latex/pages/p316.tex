@@ -1,0 +1,40 @@
+\TSPage{316}{7}{指令系统}
+显然，当 $N=100$ 时，该程序用了102条指令，除数据外，共占用102个存储单元存放指令。而且随 $N$ 的增加，程序所用的指令数也增加（共 $N+2$ 条）。
+
+若用变址寻址，则只要改变变址寄存器的内容，而保持指令“ADD X,D”（X 为变址寄存器，D 为形式地址）不变，便可依次完成 $N$ 个数相加。用变址寻址编制的程序如表7.2所示。
+\TSTableCaption{7.2}{变址寻址求 $N$ 个数的平均值程序}
+\begin{center}
+\begingroup\renewcommand{\arraystretch}{1.48}
+\begin{tabularx}{\linewidth}{p{.27\linewidth}|X}\hline
+\multicolumn{1}{c|}{程\quad 序}&\multicolumn{1}{c}{说\quad 明}\\\hline
+\hspace{1.5em}LDA \#0&$0\to\mathrm{ACC}$\\
+\hspace{1.5em}LDX \#0&$0\to\mathrm X$（X 为变址寄存器）\\
+\begin{tikzpicture}[remember picture,baseline=(loop.base)]\node[inner sep=0pt](loop){M ADD X,D};\end{tikzpicture}&$\mathrm{[ACC]+[D+(X)]}\to\mathrm{ACC}$（D 为形式地址，X 为变址寄存器）\\
+\hspace{1.5em}INX&$\mathrm{[X]}+1\to\mathrm X$\\
+\hspace{1.5em}CPX \#$N$&$\mathrm{[X]}-N$，并建立 Z 的状态，结果为“0”，Z=1；结果非“0”，Z=0\\
+\hspace{1.5em}\begin{tikzpicture}[remember picture,baseline=(bne.base)]\node[inner sep=0pt](bne){BNE M};\end{tikzpicture}&当 Z=1 时，按顺序执行；当 Z=0 时，转至 M\\
+\hspace{1.5em}DIV \#$N$&$\mathrm{[ACC]}\div N\to\mathrm{ACC}$\\
+\hspace{1.5em}STA ANS&$\mathrm{[ACC]}\to\mathrm{ANS}$（ANS 为主存某单元地址）\\\hline
+\end{tabularx}
+\begin{tikzpicture}[overlay,remember picture,>=stealth]\draw[->](bne.west)--([xshift=-13pt]loop.west |- bne.west)--([xshift=-13pt]loop.west)--(loop.west);\end{tikzpicture}
+\endgroup
+\end{center}
+该程序仅用了8条指令，而且随 $N$ 的增加，指令数不变，指令所占的存储单元大大减少。
+
+有的机器（如 Intel 8086、VAX-11）的变址寻址具有自动变址的功能，即每存取一个数据，根据数据长度（即所占字节数），变址寄存器能自动增量或减量，以便形成下一个数据的地址。
+
+变址寻址还可以与其他寻址方式结合使用。例如，变址寻址可与基址寻址合用，此时有效地址 EA 等于指令字中的形式地址 A 和变址寄存器 IX 的内容（IX）及基址寄存器 BR 中的内容（BR）相加之和，即
+\[
+\mathrm{EA}=\mathrm A+(\mathrm{IX})+(\mathrm{BR})
+\]
+变址寻址还可与间接寻址合用，形成先变址后间址或先间址再变址等寻址方式，读者在使用各类机器时可注意分析。
+
+9. 相对寻址
+
+相对寻址的有效地址是将程序计数器 PC 的内容（即当前指令的地址）与指令字中的形式地址 A 相加而成，即
+\[
+\mathrm{EA}=(\mathrm{PC})+\mathrm A
+\]
+图7.17示意了相对寻址的过程，由图中可见，操作数的位置与当前指令的位置有一段距离 A。
+
+相对寻址常被用于转移类指令，转移后的目标地址与当前指令有一段距离，称为相对位移量，它由指令字的形式地址 A 给出，故 A 又称位移量。位移量 A 可正可负，通常用补码表示。倘若位移量为8位，则指令的寻址范围在 $(\mathrm{PC})+127\sim(\mathrm{PC})-128$ 之间。

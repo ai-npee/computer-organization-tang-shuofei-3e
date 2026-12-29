@@ -1,0 +1,19 @@
+\TSPage{190}{5}{输入输出系统}
+\begin{enumerate}[label=\protect\TSCircle{\arabic*}]
+\item 测试指令，用来查询 I/O 设备是否准备就绪。
+\item 传送指令，当 I/O 设备已准备就绪时，执行传送指令。
+\item 转移指令，若 I/O 设备未准备就绪，执行转移指令，转至测试指令，继续测试 I/O 设备的状态。
+\end{enumerate}
+\TSRef{fig.5.34}{图5.34}所示为单个 I/O 设备程序查询方式的程序流程。当需要启动某一 I/O 设备时，必须将该程序插入现行程序中。该程序包括如下几项，其中\TSCircle{1}～\TSCircle{3}为准备工作。
+
+\begin{center}\begin{minipage}[b]{.51\textwidth}\centering
+\input{assets/unit2/fig5-33.tex}\TSCaption{5.33}{多个 I/O 设备的查询流程}
+\end{minipage}\hfill\begin{minipage}[b]{.47\textwidth}\centering
+\input{assets/unit2/fig5-34.tex}\TSCaption{5.34}{程序查询方式的程序流程}
+\end{minipage}\end{center}
+
+\begin{enumerate}[label=\protect\TSCircle{\arabic*}]
+\item 由于这种方式传送数据时要占用 CPU 中的寄存器，故首先需将寄存器原内容保护起来（若该寄存器中存有有用信息）。
+\item 由于传送往往是一批数据，因此需先设置 I/O 设备与主机交换数据的计数值。
+\item 设置欲传送数据在主存缓冲区的首地址。
+\end{enumerate}

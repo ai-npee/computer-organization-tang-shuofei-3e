@@ -1,0 +1,37 @@
+\TSPage{372}{8}{CPU 的结构和功能}
+\begin{center}
+{\renewcommand\arraystretch{1.2}
+\begin{tabular}{p{.18\linewidth}|p{.18\linewidth}}\hline
+\centering 设备&\centering\arraybackslash 屏蔽字\\\hline
+\centering A&\centering\arraybackslash 1 1 1\\\hline
+\centering B&\centering\arraybackslash 0 1 0\\\hline
+\centering C&\centering\arraybackslash 0 1 1\\\hline
+\end{tabular}}
+\end{center}
+按下图所示时间轴给出的设备请求中断的时刻，画出 CPU 执行程序的轨迹。设 A、B、C 中断服务程序的执行时间均为20 $\mu$s。
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,>=stealth,x=.82cm,y=.55cm]
+\draw[->](0,0)--(0,4.15);\draw[->](0,0)--(10.6,0)node[right]{$t/\mu$s};\foreach \i/\t in {3/A,2/B,1/C}{\draw(-.42,\i)--(0,\i);\node[anchor=east]at(-.45,\i){\t{} 服务};}
+\foreach \i in {0,...,9}{\draw(\i,0)--(\i,.15);\node[below]at(\i,0){\the\numexpr10*\i\relax};}
+\foreach \x/\t in {0/A,3/B,4/C}{\draw[->](\x,-1.25)--(\x,-.65);\node[anchor=north,inner sep=.5pt]at(\x,{-1.25-.6*equal(\x,4)}){\t{} 请求};}
+\end{tikzpicture}
+\end{center}
+\end{question}
+\begin{question}{c08.hw.027}{exercise}\TSQuestion{c08.hw.027}{8.27} 设某机有3个中断源，其优先级按 $1\to2\to3$ 降序排列。假设中断处理时间均为 $\tau$，在下图所示的时间内共发生5次中断请求，图中\TSCircle{1} 表示1级中断源发出中断请求信号，其余类推，画出 CPU 执行程序的轨迹。
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,>=stealth,x=1.2cm,y=.55cm]
+\draw[->](0,0)--(0,4.3)node[above]{程序};\draw[->](0,0)--(7,0)node[right]{$t$};
+\foreach \i/\t in {3/1,2/2,1/3}{\draw(-.78,\i)--(0,\i);\node[anchor=south east,inner sep=.5pt]at(0,\i){\t{} 服务};}
+\node[below]at(0,0){0};\foreach \i in {1,...,6}{\draw(\i,0)--(\i,.15);\node[below]at(\i,0){\ifnum\i=1 $\tau$\else $\i\tau$\fi};}
+\foreach \x/\t in {.5/1,1/2,2/3,3/2,3.5/1}{\draw[->](\x,-1.25)--(\x,-.65);\node[anchor=north]at(\x,-1.25){\TSCircle{\t}};}
+\end{tikzpicture}
+\end{center}\end{question}
+\begin{question}{c08.hw.028}{exercise}\TSQuestion{c08.hw.028}{8.28} 设某机有4个中断源1、2、3、4，其响应优先级按 $1\to2\to3\to4$ 降序排列，现要求将中断处理次序改为 $4\to1\to3\to2$。根据下图给出的4个中断源的请求时刻，画出 CPU 执行程序的轨迹。设每个中断源的中断服务程序时间均为20 $\mu$s。
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,>=stealth,x=.87cm,y=.55cm]
+\draw[->](0,0)--(0,2)node[above]{程序};\draw[->](0,0)--(10.35,0)node[right]{$t/\mu$s};
+\foreach \i in {1,...,19}{\draw(\i/2,0)--(\i/2,.15);}
+\foreach \x/\t in {.5/5,1/10,1.5/15,2/20,3/30,4/40,5/50,6/60,7/70,8/80,9/90}{\node[below,inner sep=1pt]at(\x,0){\t};}
+\foreach \x/\t in {.5/2,1/4,3.5/1,6/3}{\draw[->](\x,-1.25)--(\x,-.65);\node[anchor=north,inner sep=.25pt]at(\x,-1.25){\TSCircle{\t}};}
+\end{tikzpicture}
+\end{center}\end{question}

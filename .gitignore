@@ -1,0 +1,11 @@
+dist/
+work/
+*.aux
+*.log
+*.xdv
+*.synctex*
+*.toc
+*.out
+*.fls
+__pycache__/
+*.pyc

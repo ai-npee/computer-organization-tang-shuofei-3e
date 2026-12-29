@@ -1,0 +1,20 @@
+% #1: dedicated register, #2: explicit register, #3: (a) label, #4: (b) label, #5: register index
+\providecommand\CNFourAddress[5]{%
+\begin{tikzpicture}[font=\small,>=stealth,x=.73cm,y=.66cm]
+\begin{scope}
+\draw(1.1,2.8)rectangle(4.4,3.5);\draw(2.2,2.8)--(2.2,3.5);\draw[fill=gray!15](2.2,2.8)rectangle(3.05,3.5);\node at(1.65,3.15){OP};\node at(3.72,3.15){A};\node at(2.625,3.95){寻址特征};
+\draw(0,1.3)rectangle(1.85,1.95);\node at(.925,1.625){#1};\draw(2.43,.95)--(4.05,.95)--(3.66,.2)--(2.82,.2)--cycle;\node at(3.24,.58){ALU};\draw[->](.925,1.3)--(.925,.02)--(2.06,.02)--(2.06,2.28)--(2.82,2.28)--(2.82,.95);\draw[->](3.72,2.8)--(3.72,.95);
+\draw(4.38,1.95)rectangle(6.64,-1.18);\node at(5.51,2.38){主存};\draw(4.38,.15)--(6.64,.15);\draw(4.38,-.57)--(6.64,-.57);\node at(5.51,-.21){操作数};\draw[->](3.24,.2)--(3.24,-.21)--(4.38,-.21);
+\node at(3.3,-1.85){#3};
+\end{scope}
+\begin{scope}[shift={(8.3,0)}]
+\draw(1.1,2.8)rectangle(4.4,3.5);\draw(2.2,2.8)--(2.2,3.5);\draw[fill=gray!15](2.2,2.8)rectangle(3.05,3.5);\draw(3.57,2.8)--(3.57,3.5);\node at(1.65,3.15){OP};\node at(3.31,3.15){#2};\node at(3.98,3.15){A};\node at(2.625,3.95){寻址特征};
+\ifdim#5pt<1pt \draw(0,2.0)rectangle(2.13,-1.5);\foreach \y in {1.39,.78,-.83}{\draw(0,\y)--(2.13,\y);}\else\draw(0,2.0)rectangle(2.13,-.84);\foreach \y in {1.39,.78,-.23}{\draw(0,\y)--(2.13,\y);}\fi
+\node[anchor=east,inner sep=1pt](rzero)at(-.03,1.7){$R_0$};\node[anchor=east]at(-.03,1.08){$R_1$};\ifdim#5pt<1pt \draw(0,.17)--(2.13,.17);\node[anchor=east,inner sep=1pt](rtwo)at(-.03,.48){$R_2$};\node[anchor=east]at(-.03,-.02){$\vdots$};\else\node[anchor=east]at(-.03,.35){$\vdots$};\fi\ifdim#5pt<1pt \node[anchor=east]at(-.03,-1.18){$R_{n-1}$};\else\node[anchor=east]at(-.03,-.52){$R_{n-1}$};\fi\ifdim#5pt<1pt \node[font=\small]at(1.065,-.33){通用寄存器};\else\node at(1.065,.28){通用寄存器};\fi
+\ifdim#5pt<1pt\draw[->,shorten >=2pt](3.31,2.8)--(3.31,2.32)--(-1.15,2.32)--(-1.15,#5)--(rtwo.west);\else\draw[->,shorten >=2pt](3.31,2.8)--(3.31,2.32)--(-1.15,2.32)--(-1.15,#5)--(rzero.west);\fi
+\fill(1.22,#5)circle(.055);\ifdim#5pt<1pt\draw[->](1.22,#5)--(2.31,#5)--(2.31,2.11)--(2.75,2.11)--(2.75,.95);\else\draw[->](1.22,#5)--(2.75,#5)--(2.75,.95);\fi
+\draw(2.43,.95)--(4.05,.95)--(3.66,.2)--(2.82,.2)--cycle;\node at(3.24,.58){ALU};\draw[->](3.98,2.8)--(3.98,.95);
+\draw(4.4,1.95)rectangle(6.65,-1.18);\node at(5.52,2.38){主存};\draw(4.4,.15)--(6.65,.15);\draw(4.4,-.57)--(6.65,-.57);\node at(5.52,-.21){操作数};\draw[->](3.24,.2)--(3.24,-.21)--(4.4,-.21);
+\node at(3.3,-1.85){#4};
+\end{scope}
+\end{tikzpicture}}

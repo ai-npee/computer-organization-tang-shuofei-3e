@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=.79cm,y=.73cm,every node/.style={font=\small,inner sep=1pt}]
+\foreach \y/\cut/\a/\b/\num/\lbl in{9.7/3.2/7/10/a/{直接映射方式主存地址格式},2.97/3.36/8/9/c/{二路组相联映射方式主存地址格式},-.4/3.78/10/8/d/{四路组相联映射方式双字宽主存地址格式}}{
+ \draw(0,\y)rectangle(8.56,\y+1.02);\draw(\cut,\y)--(\cut,\y+1.02);\draw(6.58,\y)--(6.58,\y+1.02);
+ \node at(\cut/2,\y+.51){主存字块标记};
+ \node at({(\cut+6.58)/2},\y+.51){\ifdim\y pt=9.7pt Cache 字块地址\else 组地址\fi};
+ \node at(7.57,\y+.51){字块内地址};
+ \foreach \x in{0,\cut,6.58,8.56}{\draw(\x,\y)--(\x,\y-.8);}
+ \foreach \xxa/\xxb/\t in{0/\cut/\a,\cut/6.58/\b,6.58/8.56/2}{\draw[<->](\xxa,\y-.58)--(\xxb,\y-.58)node[midway,above]{\t};}
+ \node at(4.28,\y-1.2){（\num）\lbl};
+}
+\draw(0,6.34)rectangle(8.56,7.36);\draw(6.58,6.34)--(6.58,7.36);
+\node at(3.29,6.85){主存字块标记};\node at(7.57,6.85){字块内地址};
+\foreach \x in{0,6.58,8.56}{\draw(\x,6.34)--(\x,5.54);}
+\draw[<->](0,5.76)--(6.58,5.76)node[above,midway]{17};\draw[<->](6.58,5.76)--(8.56,5.76)node[above,midway]{2};
+\node at(4.28,5.14){（b）全相联映射方式主存地址格式};
+\end{tikzpicture}

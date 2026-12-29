@@ -1,0 +1,21 @@
+\TSPage{51}{3}{系统总线}
+此使用 RS-232C 时，必须实现两种电平的转换。
+\par 随着计算机网络的发展，现代计算机之间的远距离通信可直接由网卡经网线（8根，双绞线）传输。
+\par 7. USB总线
+\par USB（Universal Serial Bus）通用串行总线是 Compaq、DEC、IBM、Intel、Microsoft、NEC（日本）和 Northern Telecom（加拿大）等七大公司于1994年11月联合开发的计算机串行接口总线标准，1996年1月颁布了 USB 1.0版本。它基于通用连接技术，实现外设的简单快速连接，达到方便用户、降低成本、扩展 PC 接连外设范围的目的。用户可以将几乎所有的外设装置，包括显示器、键盘、鼠标、打印机、扫描仪、数码相机、U盘、调制解调器等直接插入标准 USB 插口。还可以将一些 USB 外设进行串接，使一大串设备共用 PC 上的端口。它的主要特点是：
+\par \TSCircle{1} 具有真正的即插即用特征。用户可以在不关机的情况下很方便地对外设备实行安装和拆卸，主机可按外设的增删情况自动配置系统资源，外设装置驱动程序的安装、删除均自动实现。
+\par \TSCircle{2} 具有很强的连接能力。使用 USB HUB（USB集线器）实现系统扩展，最多可链式连接127个外设到同一系统。\TSRef{fig.3.6}{图3.6}是典型的 USB 系统拓扑结构。标准 USB 电缆长度为3 m，低速传输方式时可为5 m，通过 HUB 或中继器可使传输距离达30 m。
+\begin{center}\begin{tikzpicture}[x=1mm,y=-1mm,font=\fontsize{9bp}{11bp}\selectfont,
+every node/.style={minimum width=22mm,minimum height=6.5mm,inner sep=1pt}]
+\node[draw,align=center] (root) at(46,0){USB主机\\根集线器};\draw(34.9,0)--(57.1,0);
+\node[draw](d1)at(22,21){USB设备1};\node[draw](h1)at(56,21){USB集线器1};
+\node[draw](d2)at(41,42){USB设备2};\node[draw](h2)at(75,42){USB集线器2};
+\node[draw](h3)at(56,62){USB集线器3};\node[draw](h4)at(98,62){USB集线器4};
+\node[draw](d3)at(36,77){USB设备3};\node[draw](d4)at(69,77){USB设备4};\node[draw](d5)at(98,77){USB设备5};
+\foreach \a/\b in {root/d1,root/h1,h1/d2,h1/h2,h2/h3,h2/h4,h3/d3,h3/d4,h4/d5}{\draw(\a.south)--(\b.north);}
+\foreach \y in {10,31,52,70}{\draw[dashed,gray](0,\y)--(117,\y);}
+\foreach \y/\lab in {0/根层,21/1层,42/2层,62/3层,77/4层}{\node[minimum width=0pt,anchor=west]at(112,\y){\lab};}
+\end{tikzpicture}\end{center}
+\TSCaption{3.6}{典型的USB系统拓扑结构}
+\TSCircle{3} 数据传输率（USB 1.0版）有两种，即采用普通无屏蔽双绞线，速度可达1.5 Mbps，若用带屏蔽的双绞线，速度可达12 Mbps。USB 2.0版的数据传输率最高可达480 Mbps。
+\par \TSCircle{4} 标准统一。USB的引入减轻了对目前 PC 中所有标准接口的需求，如串口的鼠标、键盘，

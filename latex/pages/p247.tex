@@ -1,0 +1,39 @@
+\TSPage{247}{6}{计算机的运算方法}
+图中A、X、Q均为$n+1$位的寄存器，其中X存放被乘数的原码，Q存放乘数的原码。移位和加控制电路受末位乘数$Q_n$的控制（当$Q_n=1$时，A和X内容相加后，A、Q右移一位；当$Q_n=0$时，只作A、Q右移一位的操作）。计数器C用于控制逐位相乘的次数。S存放乘积的符号。$G_M$为乘法标记。
+
+（3）原码一位乘控制流程
+
+原码一位乘控制流程如图6.8所示。
+
+乘法运算前，A寄存器被清零，作为初始部分积，被乘数原码在X中，乘数原码在Q中，计数器C中存放乘数的位数$n$。乘法开始后，首先通过异或运算，求出乘积的符号并存于S，接着将被乘数和乘数从原码形式变为绝对值。然后根据$Q_n$的状态决定部分积是否加上被乘数，再逻辑右移一位，重复$n$次，即得运算结果。
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,process/.style={draw,align=center,minimum width=31mm,minimum height=6mm},term/.style={draw,rounded corners=3mm,minimum width=13mm,minimum height=5mm},decision/.style={draw,diamond,aspect=1.8,inner sep=1pt,minimum width=18mm,minimum height=9mm}]
+\node[term](start)at(0,0){开始};
+\node[process](prepare)at(0,-16){0$\to$A\\被乘数（原码）$\to$X\\乘数（原码）$\to$Q\\$n\to$C};
+\node[process](sign)at(0,-34){$X_0\oplus Q_0\to$S};
+\node[process](abs)at(0,-44){$0\to X_0,0\to Q_0$};
+\node[decision](choose)at(0,-56){$Q_n=1$？};
+\node[process](add)at(0,-69){(A)+(X)$\to$A};
+\node[process,minimum width=38mm](shift)at(0,-80){A、Q同时逻辑右移一位};
+\node[process](dec)at(0,-91){(C)$-1\to$C};
+\node[decision](test)at(0,-104){C=0？};
+\node[term](end)at(0,-117){结束};
+\foreach \a/\b in {start/prepare,prepare/sign,sign/abs,abs/choose,add/shift,shift/dec,dec/test}{\draw[->](\a)--(\b);}
+\draw[->](choose.south)--node[right]{Y}(add.north);
+\draw[->](choose.east)--node[above,pos=.25]{N}(26,-56)--(26,-74)--(0,-74);
+\draw[->](test.east)--node[above,pos=.2]{N}(35,-104)--(35,-48)--(0,-48);
+\draw[->](test.south)--node[right]{Y}(end.north);
+\draw[decorate,decoration={brace,mirror,amplitude=2mm}] (-19,-7)--(-19,-25)node[midway,left=3mm]{准备};
+\node[left]at(sign.west){求积符};\node[left]at(abs.west){变为绝对值};
+\draw[decorate,decoration={brace,mirror,amplitude=2mm}](-21,-51)--(-21,-109)node[midway,left=3mm]{相乘};
+\end{tikzpicture}
+\TSCaption{6.8}{原码一位乘控制流程}
+\end{center}
+
+上述讨论的运算规则同样可用于整数原码。为了区别于小数乘法，书写上可将表6.9中的“.”改为“,”。
+
+为了提高乘法速度，可采用原码两位乘。
+
+（4）原码两位乘
+
+原码两位乘与原码一位乘一样，符号位的运算和数值部分是分开进行的，但原码两位乘是用

@@ -1,0 +1,6 @@
+\begin{tikzpicture}[x=.68cm,y=.38cm,every node/.style={font=\small}]
+\foreach \x/\n in {0/4,6.25/2}{\draw(\x,0)rectangle(\x+\n,3);\foreach \yy in {1,2}{\draw(\x,\yy)--(\x+\n,\yy);}\foreach \cc in {1,...,\n}{\draw(\x+\cc,0)--(\x+\cc,3);}\draw[decorate,decoration={brace,amplitude=5pt}] (\x,3.2)--(\x+\n,3.2)node[above=4pt,midway]{字节地址};\node[anchor=east]at(\x-.15,3.25){字地址};}
+\foreach \r in {0,1,2}{\node[anchor=east] at(-.12,2.5-\r){\pgfmathparse{int(4*\r)}\pgfmathresult};\node[anchor=east]at(6.13,2.5-\r){\pgfmathparse{int(2*\r)}\pgfmathresult};
+\foreach \c in {0,...,3}{\node at(\c+.5,2.5-\r){\pgfmathparse{int(4*\r+\c)}\pgfmathresult};}\node at(6.75,2.5-\r){\pgfmathparse{int(2*\r+1)}\pgfmathresult};\node at(7.75,2.5-\r){\pgfmathparse{int(2*\r)}\pgfmathresult};}
+\node at (2,-.75){（a）IBM 370};\node at (7.25,-.75){（b）PDP-11};
+\end{tikzpicture}

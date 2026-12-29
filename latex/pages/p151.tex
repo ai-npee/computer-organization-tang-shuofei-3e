@@ -1,0 +1,60 @@
+\TSPage{151}{4}{存储器}
+\begin{enumerate}[label=（\arabic*）,leftmargin=2em,start=4]
+\item 根据（1）的连接图，若出现地址线 $\mathrm{A}_{13}$ 与 CPU 断线，并搭接到高电平上，将出现什么后果？
+\end{enumerate}
+\end{question}\fontsize{10.25bp}{14.0bp}\selectfont
+\begin{question}{c04.hw.017}{exercise}\TSQuestion{c04.hw.017}{4.17}
+写出1100、1101、1110、1111对应的汉明码。
+\end{question}
+\begin{question}{c04.hw.018}{exercise}\TSQuestion{c04.hw.018}{4.18}
+已知接收到的汉明码（按配偶原则配置）为1100100、1100111、1100000、1100001，检查上述代码是否出错？第几位出错？
+\end{question}
+\begin{question}{c04.hw.019}{exercise}\TSQuestion{c04.hw.019}{4.19}
+已知接收到下列汉明码，分别写出它们所对应的欲传送代码。
+\par\noindent\hspace*{3em}1100000（按偶性配置）\par\noindent\hspace*{3em}1100010（按偶性配置）\par\noindent\hspace*{3em}1101001（按偶性配置）\par\noindent\hspace*{3em}0011001（按奇性配置）\par\noindent\hspace*{3em}1000000（按奇性配置）\par\noindent\hspace*{3em}1110001（按奇性配置）
+\end{question}
+\begin{question}{c04.hw.020}{exercise}\TSQuestion{c04.hw.020}{4.20}
+欲传送的二进制代码为1001101，用奇校验来确定其对应的汉明码，若在第6位出错，说明纠错过程。
+\end{question}
+\begin{question}{c04.hw.021}{exercise}\TSQuestion{c04.hw.021}{4.21}
+为什么在汉明码纠错过程中，新的检测位 $\mathrm{P}_4\mathrm{P}_2\mathrm{P}_1$ 的状态即指出了编码中错误的信息位？
+\end{question}
+\begin{question}{c04.hw.022}{exercise}\TSQuestion{c04.hw.022}{4.22}
+某机字长为16位，常规的存储空间为64 K字，若想不改用其他高速的存储芯片，而使访存速度提高到8倍，可采取什么措施？画图说明。
+\end{question}
+\begin{question}{c04.hw.023}{exercise}\TSQuestion{c04.hw.023}{4.23}
+设 CPU 共有16根地址线，8根数据线，并用 $\mathrm M/\overline{\mathrm{IO}}$ 作为访问存储器或 I/O 的控制信号（高电平为访存，低电平为访 I/O），$\overline{\mathrm{WR}}$（低电平有效）为写命令，$\overline{\mathrm{RD}}$（低电平有效）为读命令。设计一个容量为64 KB的采用低位交叉编址的8体并行结构存储器。现有右图所示的存储芯片及74138译码器。
+
+\par\noindent\begin{minipage}[t]{.61\linewidth}\vspace{0pt}
+画出 CPU 和存储芯片（芯片容量自定）的连接图，并写出图中每个存储芯片的地址范围（用十六进制数表示）。
+\end{minipage}\hfill\begin{minipage}[t]{.37\linewidth}\vspace{0pt}\centering
+\input{assets/unit2/fig4-hw23.tex}
+\end{minipage}\par
+\end{question}
+\begin{question}{c04.hw.024}{exercise}\TSQuestion{c04.hw.024}{4.24}
+一个4体低位交叉的存储器，假设存取周期为 $T$，CPU 每隔1/4存取周期启动一个存储体，试问依次访问64个字需多少个存取周期？
+\end{question}
+\begin{question}{c04.hw.025}{exercise}\TSQuestion{c04.hw.025}{4.25}
+什么是程序访问的局部性？存储系统中哪一级采用了程序访问的局部性原理？
+\end{question}
+\begin{question}{c04.hw.026}{exercise}\TSQuestion{c04.hw.026}{4.26}
+计算机中设置 Cache 的作用是什么？能不能把 Cache 的容量扩大，最后取代主存，为什么？
+\end{question}
+\begin{question}{c04.hw.027}{exercise}\TSQuestion{c04.hw.027}{4.27}
+Cache 制作在 CPU 芯片内有什么好处？将指令 Cache 和数据 Cache 分开又有什么好处？
+\end{question}
+\begin{question}{c04.hw.028}{exercise}\TSQuestion{c04.hw.028}{4.28}
+设主存容量为256 K字，Cache 容量为2 K字，块长为4。
+\begin{enumerate}[label=（\arabic*）,leftmargin=2em]
+\item 设计 Cache 地址格式，Cache 中可装入多少块数据？
+\item 在直接映射方式下，设计主存地址格式。
+\item 在四路组相联映射方式下，设计主存地址格式。
+\item 在全相联映射方式下，设计主存地址格式。
+\item 若存储字长为32位，存储器按字节寻址，写出上述三种映射方式下主存的地址格式。
+\end{enumerate}
+\end{question}
+\begin{question}{c04.hw.029}{exercise}\TSQuestion{c04.hw.029}{4.29}
+假设 CPU 执行某段程序时共访问 Cache 命中4 800次，访问主存200次，已知 Cache 的存取周期是30 ns，主存的存取周期是150 ns，求 Cache 的命中率以及 Cache-主存系统的平均访问时间和效率，试问该系统的性能提高了多少？
+\end{question}
+\begin{question}{c04.hw.030}{exercise}\TSQuestion{c04.hw.030}{4.30}
+一个组相联映射的 Cache 由64块组成，每组内包含4块。主存包含4 096块，每块由128字组成，访

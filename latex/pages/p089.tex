@@ -1,0 +1,17 @@
+\TSPage{89}{4}{存储器}
+2. PROM
+
+PROM 是可以实现一次性编程的只读存储器，\TSRef{fig.4.28}{图 4.28} 示意一个由双极型电路和熔丝构成的\par\noindent\begin{minipage}[t]{.67\linewidth}\vspace{0pt}
+基本单元电路。在这个电路中，基极由行线控制，发射极与列线之间形成一条镍铬合金薄膜制成的熔丝（可用光刻技术实现），集电极接电源 $V_{\mathrm{CC}}$。熔丝断和未断可区别其所存信息是“1”或“0”。
+
+\TSRef{fig.4.29}{图 4.29} 是由 \TSRef{fig.4.28}{图 4.28} 所示基本单元电路构成的 $16\times1$ 位双极型镍铬熔丝式 PROM 芯片。用户在使用前，可按需要将信息存入行、列交叉的耦合元件内。若欲存“0”，则置耦合元件一大电流，将熔丝烧掉。若欲存“1”，则耦合处不置大电流，熔丝不断。当被选中时，熔丝断掉处将读出“0”，熔丝未断处将读出“1”。例如，当地址 $A_3\sim A_0$ 为 0000 时，第 0 行、第 0 列被选中，此刻行、列交叉的耦合元件熔丝未断，故读出 $\mathrm D=1$；若 $A_3\sim A_0=0001$，
+\end{minipage}\hfill
+\begin{minipage}[t]{.29\linewidth}\vspace{0pt}\centering
+\input{figures/fig-p089-01.tex}
+\TSCaption{4.28}{双极型镍铬熔丝式单元电路}
+\end{minipage}
+\par\noindent 则第 1 行、第 0 列被选中，此刻行、列交叉的耦合元件熔丝已断，读出 $\mathrm D=0$。当然，已断的熔丝是无法再恢复的，故这种 ROM 往往只能实现一次编程，不得再修改。
+\begin{center}
+\input{figures/fig-p089-02.tex}
+\TSCaption{4.29}{16$\times$1 位双极型镍铬熔丝式 PROM}
+\end{center}

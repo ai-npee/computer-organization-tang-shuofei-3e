@@ -1,0 +1,71 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{tang3-style}[2026/12/29 Native typesetting for Tang third edition]
+\RequirePackage[paperwidth=185mm,paperheight=260mm,inner=15mm,outer=15mm,top=18mm,bottom=16mm]{geometry}
+\RequirePackage{fontspec,xeCJK,amsmath,amssymb,array,booktabs,tabularx,multicol,xcolor,colortbl,tikz,eso-pic,hyperref,bookmark,fancyvrb,enumitem,etoolbox,graphicx,pifont,mathtools,wrapfig,multirow}
+\usetikzlibrary{calc,arrows.meta,positioning,patterns,shapes.geometric,decorations.pathreplacing,fit,matrix,plotmarks,backgrounds,circuits.logic.US}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Consolas}
+\newCJKfontfamily\TSHeavy{SimHei}[AutoFakeBold=1.8]
+\newCJKfontfamily\TSKaiti{KaiTi}
+\newcommand\TSBold[1]{{\bfseries #1}}
+\newcommand\TSTerm[1]{{\TSKaiti #1}}
+\raggedbottom
+\pagestyle{empty}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+\hypersetup{unicode,hidelinks,hypertexnames=false,pdftitle={计算机组成原理（第3版）},pdfauthor={唐朔飞}}
+\urlstyle{same}
+\pdfstringdefDisableCommands{\def\quad{ }\def\qquad{ }\def\,{}\def\enspace{ }}
+\setlist{nosep,leftmargin=2em}
+\makeatletter
+\newif\ifTSFirst\TSFirsttrue
+\newcommand\TSBodyFont{\normalfont\linespread{1}\fontsize{10.5bp}{15.6bp}\selectfont\setlength{\parindent}{2em}\setlength{\parskip}{0pt}\setlength{\leftskip}{0pt}\setlength{\rightskip}{0pt}\setlength{\abovedisplayskip}{4bp}\setlength{\belowdisplayskip}{4bp}\setlength{\abovedisplayshortskip}{2bp}\setlength{\belowdisplayshortskip}{2bp}}
+\newcommand\TSPageBegin{\ifTSFirst\global\TSFirstfalse\else\par\clearpage\fi\thispagestyle{empty}\TSBodyFont}
+\newcommand\TSAnchor[1]{\hypertarget{ts.#1}{}\label{ts.#1}}
+\newcommand\TSRef[2]{\hyperlink{ts.#1}{#2}}
+\newcommand\TSLink[2]{\@ifundefined{r@ts.#1}{#2}{\TSRef{#1}{#2}}}
+\newcommand\TSOverlay[1]{\AddToShipoutPictureFG*{\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm,shift={(current page.north west)}]#1\end{tikzpicture}}}
+\newcommand\TSPartForChapter[1]{\ifnum#1<3 1\else\ifnum#1<6 2\else\ifnum#1<9 3\else4\fi\fi\fi}
+\newcommand\TSPartName[1]{\ifcase#1\or 概\quad 论\or 计算机系统的硬件结构\or 中央处理器\or 控制单元\fi}
+\newcommand\TSHeader[3]{\TSOverlay{
+ \draw[line width=.25pt](15,13.2)--(170,13.2);
+ \ifodd#1
+ \node[anchor=east,font=\bfseries\fontsize{9bp}{10bp}\selectfont]at(169.3,8.8){#1};
+ \node[font=\fontsize{9bp}{10bp}\selectfont]at(92.5,8.8){\TSLink{ch.#2}{第#2章\quad#3}};
+ \else
+ \node[anchor=west,font=\bfseries\fontsize{9bp}{10bp}\selectfont]at(15.7,8.8){#1};
+ \node[font=\fontsize{9bp}{10bp}\selectfont]at(92.5,8.8){\TSLink{part.\TSPartForChapter{#2}}{第\TSPartForChapter{#2}篇\quad\TSPartName{\TSPartForChapter{#2}}}};
+ \fi}}
+\newcommand\TSPage[3]{\TSPageBegin\setcounter{page}{#1}\TSAnchor{p.#1}\TSHeader{#1}{#2}{#3}\noindent\ignorespaces}
+\newcommand\TSBlankPage[1]{\TSPageBegin\setcounter{page}{#1}\TSAnchor{p.#1}\null}
+\newcommand\TSChapterPage[3]{\TSPageBegin\setcounter{page}{#1}\TSAnchor{p.#1}\TSAnchor{ch.#2}\pdfbookmark[0]{第#2章 #3}{ts.bm.ch.#2}\par\vspace*{12mm}\begin{center}{\TSHeavy\fontsize{22bp}{27bp}\selectfont\TSLink{toc}{第\,#2\,章\quad#3}}\end{center}\vspace{11mm}\par}
+\newcommand\TSPartPage[4]{\TSPageBegin\setcounter{page}{#1}\TSAnchor{p.#1}\TSAnchor{part.#2}\pdfbookmark[-1]{第#2篇 #3}{ts.bm.part.#2}\par\vspace*{91mm}\begin{center}{\TSHeavy\fontsize{27bp}{32bp}\selectfont\TSLink{toc}{第\,#2\,篇\qquad#3}}\end{center}\vspace{6mm}\par{\TSKaiti#4\par}}
+\newcommand\TSSection[3]{\par\addvspace{7mm}\noindent\TSAnchor{s.#1}\pdfbookmark[1]{#1 #2}{ts.bm.s.#1}{\fontsize{15.5bp}{20bp}\selectfont #1\quad#2\par}\nopagebreak[3]\vspace{5mm}}
+\newcommand\TSSub[3]{\par\addvspace{4.0mm}\noindent\TSAnchor{s.#1}\pdfbookmark[2]{#1 #2}{ts.bm.s.#1}{\TSHeavy\fontsize{13.1bp}{17bp}\selectfont#1\quad#2\par}\nopagebreak[3]\vspace{3.5mm}}
+\newcommand\TSAppendix[3]{\par\addvspace{6mm}\TSAnchor{app.#1}\pdfbookmark[1]{附录#1 #2}{ts.bm.app.#1}\begin{center}{\TSHeavy\fontsize{15bp}{19bp}\selectfont 附录#1\quad#2}\end{center}\vspace{2mm}}
+\newcommand\TSReferencesPage[1]{\TSPageBegin\setcounter{page}{#1}\TSAnchor{p.#1}\TSAnchor{references}\pdfbookmark[0]{参考文献}{ts.bm.references}\par\vspace*{12mm}\begin{center}{\TSHeavy\fontsize{22bp}{27bp}\selectfont 参\quad 考\quad 文\quad 献}\end{center}\vspace{9mm}}
+\newcommand\TSFrontPage[3]{\TSPageBegin\TSAnchor{#1}\pdfbookmark[0]{#2}{ts.bm.#1}#3}
+\newcommand\TSCaption[2]{\par\smallskip\TSAnchor{fig.#1}{\centering\fontsize{9bp}{12bp}\selectfont 图#1\quad#2\par}\smallskip}
+\newcommand\TSTableCaption[2]{\par\smallskip\TSAnchor{tab.#1}{\centering\bfseries\fontsize{9bp}{12bp}\selectfont 表#1\quad#2\par}\smallskip}
+\newenvironment{question}[2]{\par\def\TSQuestionKey{#1}\def\TSQuestionType{#2}}{\par}
+\newenvironment{answer}[2]{\par\def\TSAnswerKey{#1}\def\TSAnswerType{#2}}{\par}
+\newenvironment{questionfigure}[1]{\par}{\par}
+\newenvironment{answerfigure}[1]{\par}{\par}
+\newcommand\TSExerciseHead[2]{\par\addvspace{5mm}\TSAnchor{ex.#1}\pdfbookmark[1]{思考题与习题}{ts.bm.ex.#1}\begin{center}{\TSHeavy\fontsize{15bp}{19bp}\selectfont 思考题与习题}\end{center}\vspace{2mm}}
+\newcommand\TSQuestion[2]{\par\TSAnchor{q.#1}\indent{\bfseries#2}\quad\ignorespaces}
+\newcommand\TSExample[2]{\par\TSAnchor{q.#1}\indent{\bfseries 例#2}\quad\ignorespaces}
+\newcommand\TSAnswer[1]{\par\indent{\bfseries 解}\quad#1\ignorespaces}
+\newcommand\TSOmission[1]{\textnormal{〔原处涉及不宜重现的操作细节，已节略：#1〕}}
+\newcommand\TSCircle[1]{\ding{\numexpr171+#1\relax}}
+\DefineVerbatimEnvironment{TSCode}{Verbatim}{fontsize=\small,baselinestretch=1,frame=none,xleftmargin=2em}
+\newcommand\TSTocPart[2]{\par\medskip\begin{center}\TSKaiti\fontsize{14bp}{17bp}\selectfont\TSLink{part.#1}{第#1篇\quad#2}\end{center}\smallskip}
+\newcommand\TSTocPageBegin[1]{\TSPageBegin\setcounter{page}{#1}\ifnum#1=1 \TSAnchor{toc}\pdfbookmark[0]{目录}{ts.bm.toc}\par\vspace*{8mm}\begin{center}{\TSHeavy\fontsize{22bp}{26bp}\selectfont 目\qquad 录}\end{center}\vspace{10mm}\else
+\TSOverlay{\draw[line width=.25pt](15,13.2)--(170,13.2);\node[font=\fontsize{9bp}{10bp}\selectfont]at(92.5,9){目\quad 录};\ifodd#1\node[anchor=east,font=\bfseries\fontsize{9bp}{10bp}\selectfont]at(169,9){\Roman{page}};\else\node[anchor=west,font=\bfseries\fontsize{9bp}{10bp}\selectfont]at(16,9){\Roman{page}};\fi}\fi}
+\newcommand\TSTocEntry[4]{\par\noindent\hangindent=\dimexpr17pt*#1\relax\hangafter=1\hspace*{\dimexpr17pt*#1\relax}\ifnum#1=0\bfseries\else\normalfont\fi\TSLink{#2}{#3}\leaders\hbox to 3.1pt{\hss.\hss}\hfill\TSLink{#2}{\@ifundefined{r@ts.#2}{#4}{\pageref*{ts.#2}}}\par\normalfont}
+\newenvironment{TSTocColumns}{\begin{multicols}{2}\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}\fontsize{9.6bp}{13.6bp}\selectfont\raggedcolumns}{\end{multicols}}
+\newcommand\TSTocPair[2]{\par\noindent\begin{minipage}[t]{.48\linewidth}\fontsize{10.5bp}{15.6bp}\selectfont #1\end{minipage}\hfill\begin{minipage}[t]{.48\linewidth}\fontsize{10.5bp}{15.6bp}\selectfont #2\end{minipage}\par}
+\newcommand\TSMakeTOC{\input{front/toc-data.tex}}
+\makeatother

@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=.74cm,y=.66cm,every node/.style={font=\small,inner sep=1pt},b/.style={draw,align=center}]
+\node[b,minimum width=1.14cm,minimum height=.92cm](host)at(0,9.01){主机};\node[b,minimum width=1.14cm,minimum height=.92cm](adapter)at(0,5.31){主机\\适配器};
+\draw[double,<->,double distance=2pt](host.south)--(adapter.north)node[rotate=90,midway,fill=white]{CPU 总线};
+\foreach \y/\t in{9.01/ESDI,6.91/ST506,4.81/{}}{
+ \node[b,minimum height=.92cm,minimum width=1.38cm](d)at(4.12,\y){磁盘\\控制器};\node[b,minimum height=.92cm,minimum width=1.38cm](disk)at(7.40,\y){磁盘};
+ \draw[double,<->,double distance=2pt](d.east)--(disk.west)node[midway,fill=white]{\t};
+ \draw[double,->,double distance=2pt](2.35,\y)--(d.west);
+}
+\draw[double,<->,double distance=2pt](adapter.east)--(2.35,5.31)node[midway,above=2pt,font=\scriptsize,align=center]{SCSI\\总线};
+\draw[double,double distance=2pt](2.35,4.81)--(2.35,9.01);
+\draw[double,dashed,->](2.35,4.81)--(2.35,2.25)--(4.12,2.25)node[right,align=left]{最多可\\接 8 个\\设备};
+\node at(3.6,.25){（a）SCSI 接口系统结构图};
+\draw(8.8,1.05)rectangle(9.92,9.9);\draw(13.83,1.05)rectangle(14.95,9.9);
+\node[align=center]at(9.36,5.48){主\\机\\适\\配\\器\\接\\口\\[.5ex]{\scriptsize（50）}\\{\scriptsize 芯}};\node[align=center]at(14.39,5.48){外\\设\\控\\制\\器\\接\\口\\[.5ex]{\scriptsize（50）}\\{\scriptsize 芯}};
+\foreach \i in{0,...,7}{\draw(9.92,9.65-.48*\i)--(13.83,9.65-.48*\i);\node[font=\footnotesize,above]at(11.875,9.65-.48*\i){DB$_\i$ 数据总线第 \i\ 位};}
+\foreach \y/\txt in{5.81/{DBP 数据校验位},5.33/{ACK 认可（对 REQ 的确认）},4.85/{REQ 请求},4.05/{ATN 应答（对发送信息的确认）},3.57/{RST 复位外设},3.09/{SEL 选择外设},2.61/{BSY 忙},2.13/{C/D 命令/数据},1.65/{I/O 输入输出},1.17/{MSG 信息字节}}{\draw(9.92,\y)--(13.83,\y);\node[font=\scriptsize,above,text width=2.82cm,align=center]at(11.875,\y){\txt};}
+\node at(11.9,.25){（b）SCSI 接口信号线};
+\end{tikzpicture}

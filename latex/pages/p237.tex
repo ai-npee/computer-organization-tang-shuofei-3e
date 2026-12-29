@@ -1,0 +1,42 @@
+\TSPage{237}{6}{计算机的运算方法}
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth]
+\foreach \y/\carry/\word/\note in {0/{$C_y$}/{0\ 1\ 0\ 1\ 0\ 0\ 1\ 1}/{移位前},-10/0/{1\ 0\ 1\ 0\ 0\ 1\ 1\ 0}/{算术移位后}}{
+\draw(0,\y)rectangle(5,\y+6);\node at(2.5,\y+3){\carry};
+\draw(10,\y)rectangle(51,\y+6);\node at(30.5,\y+3){$\word$};
+\node[right] at (53,\y+3){\note};
+}
+\draw[->] (10,3)--(5,3);
+\end{tikzpicture}
+\TSCaption{6.4}{用带进位的移位实现算术左移}
+\end{center}
+\TSSub{6.3.2}{加法与减法运算}{237}
+加减法运算是计算机中最基本的运算，因减法运算可看作被减数加上一个减数的负值，即$A-B=A+(-B)$，故在此将机器中的减法运算和加法运算合在一起讨论。现代计算机中都采用补码作加减法运算。
+
+\noindent 1. 补码加减运算的基本公式
+
+补码加法的基本公式如下：
+\[\begin{array}{ll}\text{整数}&[A]_{\text{补}}+[B]_{\text{补}}=[A+B]_{\text{补}}(\bmod 2^{n+1})\\
+\text{小数}&[A]_{\text{补}}+[B]_{\text{补}}=[A+B]_{\text{补}}(\bmod2)\end{array}\]
+即补码表示的两个数在进行加法运算时，可以把符号位与数值位同等处理，只要结果不超出机器能表示的数值范围，运算后的结果按$2^{n+1}$取模（对于整数）或按2取模（对于小数），就能得到本次加法的运算结果。
+
+读者可根据补码定义，按两个操作数的四种正负组合情况加以证明。
+
+对于减法，因$A-B=A+(-B)$
+
+\noindent 则$[A-B]_{\text{补}}=[A+(-B)]_{\text{补}}$
+
+由补码加法基本公式可得
+\[\begin{array}{ll}\text{整数}&[A-B]_{\text{补}}=[A]_{\text{补}}+[-B]_{\text{补}}(\bmod2^{n+1})\\
+\text{小数}&[A-B]_{\text{补}}=[A]_{\text{补}}+[-B]_{\text{补}}(\bmod2)\end{array}\]
+因此，若机器数采用补码，当求$A-B$时，只需求$[-B]_{\text{补}}$（称$[-B]_{\text{补}}$为“求补”后的减数），就可按补码加法规则进行运算。而$[-B]_{\text{补}}$由$[B]_{\text{补}}$连同符号位在内，每位取反，末位加1而得。
+
+\begin{question}{c06.ex.008}{example}
+\TSExample{c06.ex.008}{6.8} 已知$A=0.1011,B=-0.0101$，求$[A+B]_{\text{补}}$。
+\end{question}
+\begin{answer}{c06.ex.008}{example}
+\TSAnswer{} 因为\qquad$A=0.1011,B=-0.0101$
+
+\noindent 所以\qquad$[A]_{\text{补}}=0.1011,[B]_{\text{补}}=1.1011$
+
+\noindent 则\qquad$[A]_{\text{补}}+[B]_{\text{补}}=\begin{array}[t]{@{}r@{\,}l@{}}0.1011&\\+1.1011&\\\cline{1-1}\underset{\substack{\uparrow\\\mathclap{\text{丢掉}}}}{\boxed{1}}\ 0.0110&=[A+B]_{\text{补}}\end{array}$

@@ -1,0 +1,51 @@
+% Source printed 423; native visual transcription only.
+\TSPage{423}{10}{控制单元的设计}
+\begin{center}
+\TSAnchor{qfig.c10.hw.022}
+\begin{tikzpicture}[x=8.8mm,y=8mm,>=stealth,font=\small]
+\node[draw,minimum width=18mm,minimum height=10mm](shift)at(0,7.45){移位器};
+\foreach \y/\t in {7.88/{右移 R},7.45/{左移 L},7.02/{直送 V}}{\draw[->](-2.1,\y)node[left,inner sep=.6pt]{\t}--(-1.03,\y);}
+\draw(-2.7,5.5)--(-1.65,6.4)--(1.65,6.4)--(2.7,5.5)--cycle;\node at(0,5.95){ALU};
+\draw[->,double](0,6.4)--(shift.south);
+\foreach \y/\t/\x in {6.29/+/ -1.8,5.95/-/-2.22,5.62/M/-2.57}{\draw[->](-3.55,\y)node[left]{\t}--(\x,\y);}
+\draw[<-](2.22,5.95)--(3.65,5.95)node[right]{$+1$};
+\node[draw,minimum width=22mm,minimum height=16mm,align=center](A)at(-1.46,3.95){A 选通门\\（与或门）};
+\node[draw,minimum width=22mm,minimum height=16mm,align=center](B)at(1.46,3.95){B 选通门\\（与或门）};
+\draw[->,double](A.north)--(-1.46,5.5);\draw[->,double](B.north)--(1.46,5.5);
+\foreach \y/\t in {4.67/{MDR$\to$A},4.27/{$R_1\to$A},3.87/{$R_2\to$A},3.47/{$R_3\to$A}}{\draw[->](-3.4,\y)node[left,inner sep=1pt]{\t}--(-2.71,\y);}
+\foreach \y/\t/\levels in {4.83/{PC$\to$B}/3.7,4.56/{$\overline R_1\to$B}/3.7,4.29/{$R_1\to$B}/5,4.02/{$\overline R_2\to$B}/3.7,3.75/{$R_2\to$B}/5,3.48/{$\overline R_3\to$B}/3.7,3.21/{$R_3\to$B}/5}{\draw[<-](2.71,\y)--(\levels,\y)node[right,inner sep=.6pt]{\t};}
+\draw(-1.36,-.78)rectangle(1.36,1.45);\foreach \y in {.8925,.335,-.2225}{\draw(-1.36,\y)--(1.36,\y);}
+\foreach \y/\t in {1.17/PC,.61/{$R_1$},.05/{$R_2$},-.5/{$R_3$}}{\node at(0,\y){\t};}
+\draw[double](-.1,1.45)--(-.1,1.9)--(-1.46,1.9)--(-1.46,2.95);
+\draw[double](.1,1.45)--(.1,1.9)--(1.78,1.9)--(1.78,2.95);
+\draw(.9,2.08)--(1.6,2.08)--(1.25,2.65)--cycle;
+\draw(1.25,2.08)--(1.25,1.9);\draw(1.25,2.86)--(1.25,2.65);\draw[fill=white](1.25,2.88)circle(1.4pt);\draw(1.25,2.94)--(1.25,2.95);
+\foreach \y/\t in {1.25/{$\mathrm{PC}_{out}$},.72/{$R_{1out}$},.19/{$R_{2out}$},-.34/{$R_{3out}$}}{\draw[->](-3.5,\y)node[left,inner sep=1pt]{\t}--(-1.36,\y);}
+\foreach \y/\t in {.98/{$R_{in}$},.45/{$R_{1in}$},-.08/{$R_{2in}$},-.61/{$R_{3in}$}}{\draw[->](-2.25,\y)node[left,inner sep=1pt]{\t}--(-1.36,\y);}
+\draw[->,double](shift.north)--(0,8.18)--(7.4,8.18)--(7.4,-1.61)--(0,-1.61)--(0,-.78);
+\end{tikzpicture}
+\end{center}
+\end{question}
+
+\TSAppendix{10A}{PC 整机介绍}{423}
+PC 整机主要由主板、处理器、主存、芯片组，以及通过各个端口和总线插槽接入的外部设备等组成。
+
+\TSSub{10A.1}{主板}{423}
+主板或系统板是装在 PC 主机箱中的一块印制电路板，其上安装了组成微型计算机的主要电路系统，并带有扩展插槽和多种接插件，用于插装各种接口卡和有关部件（如键盘、鼠标等）。主板性能的好坏直接影响整机的性能。
+
+\TSSub{10A.1.1}{主板的主要组成部件}{423}
+\ding{172} CPU 插座（Socket）或插槽（Slot）。
+
+\ding{173} 内存条插槽。
+
+\ding{174} 连接硬盘、软盘驱动器和光盘驱动器等外部设备接口的插座。
+
+\ding{175} 接插各种用途的接口卡所需的扩展插槽。
+
+\ding{176} 连接鼠标、键盘、打印机和调制解调器的串并端口。
+
+\ding{177} CPU 芯片、内存条、系统芯片组、BIOS（基本输入输出系统）芯片和 CMOS 芯片等。
+
+\ding{178} 电源、电池、电阻和电容等。
+
+\ding{179} 跳线和开关。

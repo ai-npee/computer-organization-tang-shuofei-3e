@@ -1,0 +1,51 @@
+% Source printed 388; native visual transcription only.
+\TSPage{388}{9}{控制单元的功能}
+\noindent 储器存取周期不统一，那么只有把最长的存取周期作为机器周期，才能采用同步控制，否则取指令和取数时间不同，无法用统一的基准。又如有些不访存指令，执行周期的微操作较少，无须 4 个节拍。因此，为了提高 CPU 的效率，在同步控制中又有三种方案。
+
+（1）采用定长的机器周期
+
+这种方案的特点是：不论指令所对应的微操作序列有多长，也不管微操作的繁简，一律以最长的微操作序列和最繁的微操作作为标准，采取完全统一的、具有相同时间间隔和相同数目的节拍作为基准来运行各种不同的指令，如\TSRef{fig.9.9}{图 9.9（a）}所示。显然，这种方案对于微操作序列较短的指令来说，会造成时间上的浪费。
+
+（2）采用不定长的机器周期
+
+采用这种方案时，每个机器周期内的节拍数可以不等，如\TSRef{fig.9.9}{图 9.9（b）}所示。这种控制方式可解决微操作执行时间不统一的问题。通常把大多数微操作安排在一个较短的机器周期内完成，而对某些复杂的微操作，采用延长机器周期或增加节拍的办法来解决，如\TSRef{fig.9.10}{图 9.10}所示。
+\begin{center}
+\begin{tikzpicture}[x=7mm,y=7mm,font=\small,>=stealth]
+\draw(0,0)--(10,0);
+\foreach \i in {0,...,9}{\draw(\i,0)--(\i,.23);\pgfmathtruncatemacro\k{mod(\i,4)}\ifnum\i<8\node[above]at(\i+.5,.15){$T_{\k}$};\else\node[above]at(\i+.5,.15){$T$};\fi}
+\foreach \i in {0,4,10}{\draw(\i,.3)--(\i,-1.6);}
+\draw(8,.3)--(8,-.62);
+\draw[<->](8,-.48)--node[above,inner sep=1pt]{延长}(10,-.48);
+\draw[<->](0,-1.25)--node[above,inner sep=1pt]{机器周期（取指令）}(4,-1.25);
+\draw[<->](4,-1.25)--node[above,inner sep=1pt]{机器周期（执行指令）}(10,-1.25);
+\end{tikzpicture}
+\end{center}
+\TSCaption{9.10}{延长机器周期示意}
+
+（3）采用中央控制和局部控制相结合的方法
+
+这种方案将机器的大部分指令安排在统一的、较短的机器周期内完成，称为中央控制，而将少数操作复杂的指令中的某些操作（如乘除法和浮点运算等）采用局部控制方式来完成，\TSRef{fig.9.11}{图 9.11}所示为中央控制和局部控制的时序关系。
+\begin{center}
+\begin{tikzpicture}[x=6.1mm,y=6.1mm,font=\small,>=stealth]
+\draw (0,0)--(13,0);
+\foreach \i in {0,...,3}{\draw(\i,0)--(\i,.19);}
+\foreach \i in {0,4,13}{\draw(\i,-.77)--(\i,.96);}
+\draw[<->](0,.6)--node[above,inner sep=1pt]{取指周期}(4,.6);
+\draw[<->](4,.6)--node[above,inner sep=1pt]{执行周期}(13,.6);
+\draw[<->](0,-.54)--node[above,inner sep=1pt]{机器周期}(4,-.54);
+\draw[<->](0,-1.65)--node[above,inner sep=1pt]{指令周期}(13,-1.65);
+\draw(0,-2.9)--(7,-2.9);
+\foreach \i in {0,...,6}{\draw(\i,-2.9)--(\i,-2.6);\pgfmathtruncatemacro\k{mod(\i,4)}\node[above]at(\i+.5,-2.72){$T_{\k}$};}
+\node[anchor=west]at(0,-3.23){中央控制节拍};
+\draw(12,-2.9)--(15,-2.9);
+\foreach \i/\k in {12/3,13/0,14/1}{\draw(\i,-2.9)--(\i,-2.6); \node[above]at(\i+.5,-2.72){$T_{\k}$};}
+\node[anchor=west]at(12,-3.23){中央控制节拍};
+\draw(13,-1.65)--(13,-2.63);
+\draw (7,-4.15)--(9,-4.15) (10.5,-4.15)--(12,-4.15);
+\foreach \i in {7,8,9,11,12}{\draw(\i,-4.15)--(\i,-3.92);}
+\node[above]at(7.5,-4.0){$T^*$};\node[above]at(8.5,-4.0){$T^*$};\node at(9.8,-4.13){$\cdots$};\node[above]at(11.5,-4.0){$T^*$};\node[anchor=west]at(7,-4.5){局部控制节拍};
+\end{tikzpicture}
+\end{center}
+\TSCaption{9.11}{中央控制和局部控制的时序关系}
+
+在设计局部控制线路时需要注意两点：其一，使局部控制的每一个节拍 $T^*$ 的宽度与中央控制的节拍宽度相同；其二，将局部控制节拍作为中央控制中机器节拍的延续，插入中央控制的执行周期内，使机器以同样的节奏工作，保证局部控制和中央控制的同步。$T^*$ 的多少可根据情况

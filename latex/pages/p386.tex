@@ -1,0 +1,44 @@
+% Source printed 386; native visual transcription only.
+\TSPage{386}{9}{控制单元的功能}
+\noindent 机内就会产生时钟信号。时钟信号可由机器主振电路（如晶体振荡器）发出的脉冲信号经整形（或倍频、分频）后产生，时钟信号的频率即为 CPU 主频。用时钟信号控制节拍发生器，就可产生节拍。每个节拍的宽度正好对应一个时钟周期。在每个节拍内机器可完成一个或几个需同时执行的操作，它是控制计算机操作的最小时间单位。\TSRef{fig.9.8}{图 9.8}反映了机器周期、时钟周期和节拍的关系，图中一个机器周期内有 4 个节拍 $T_0,T_1,T_2,T_3$。
+\begin{center}
+\begin{tikzpicture}[x=7.1mm,y=6.9mm,>=stealth,font=\small]
+\foreach \i in {0,...,9}{\draw[densely dashed,gray](\i,-.8)--(\i,7.6);}
+\foreach \i in {0,...,8}{\draw(\i,6.7)--(\i,7.2)--(\i+.5,7.2)--(\i+.5,6.7)--(\i+1,6.7);}
+\node[left] at(-.2,6.95){时钟};
+\draw[->](-.82,6.27)--(0,6.27);\draw[<-](1,6.27)--(1.85,6.27);\node[left]at(-.83,6.27){时钟周期};
+\foreach \t in {0,1,2,3}{\pgfmathsetmacro\y{5.4-1.65*\t}\node[left]at(-.13,\y+.22){$T_{\t}$};
+\foreach \i in {0,...,8}{\pgfmathtruncatemacro\k{mod(\i,4)}\ifnum\t=\k\draw(\i,\y)--(\i,\y+.48)--(\i+1,\y+.48)--(\i+1,\y);\else\draw(\i,\y)--(\i+1,\y);\fi}}
+\draw[<->](0,-.6)--node[above,inner sep=1pt]{机器周期}(4,-.6);
+\draw[<->](4,-.6)--node[above,inner sep=1pt]{机器周期}(8,-.6);
+\end{tikzpicture}
+\end{center}
+\TSCaption{9.8}{机器周期、时钟周期和节拍的关系}
+
+3. 多级时序系统
+
+\TSRef{fig.9.9}{图 9.9}反映了指令周期、机器周期、节拍（状态）和时钟周期的关系。可见，一个指令周期包含若干个机器周期，一个机器周期又包含若干个时钟周期（节拍），每个指令周期内的机器周期数可以不等，每个机器周期内的节拍数也可以不等。其中，图 9.9（a）为定长的机器周期，每个机
+\begin{center}
+\begin{tikzpicture}[x=7.4mm,y=7mm,>=stealth,font=\small]
+\foreach \i in {0,...,11}{\draw(\i,1.48)--(\i,1.96)--(\i+.5,1.96)--(\i+.5,1.48)--(\i+1,1.48);}
+\node[left]at(-.2,1.7){时钟};
+\draw (0,.12)--(12,.12);
+\foreach \i in {0,...,11}{\draw(\i,.12)--(\i,.45);\pgfmathtruncatemacro\k{mod(\i,4)}\node[above]at(\i+.5,.23){$T_{\k}$};}
+\node[left,align=center]at(-.2,.32){节拍\\（状态）};
+\foreach \i in {0,4,8,12}{\draw(\i,.12)--(\i,-1.8);}
+\foreach \a/\b/\txt in {0/4/取指令,4/8/取有效地址,8/12/执行指令}{\draw[<->](\a,-.94)--node[above,align=center,inner sep=1pt]{机器周期\\（\txt）}(\b,-.94);}
+\draw[<->](0,-1.55)--node[above,inner sep=1pt]{指令周期}(12,-1.55);
+\node at(6,-2.36){（a）定长的机器周期};
+\begin{scope}[yshift=-38mm]
+\draw(0,.12)--(7,.12);
+\foreach \i in {0,...,6}{\draw(\i,.12)--(\i,.45);\pgfmathtruncatemacro\k{mod(\i,4)}\node[above]at(\i+.5,.23){$T_{\k}$};}
+\node[left,align=center]at(-.2,.32){节拍\\（状态）};
+\foreach \i in {0,4,7}{\draw(\i,.12)--(\i,-1.8);}
+\draw[<->](0,-.94)--node[above,align=center,inner sep=1pt]{机器周期\\（取指令）}(4,-.94);
+\draw[<->](4,-.94)--node[above,align=center,inner sep=1pt]{机器周期\\（执行指令）}(7,-.94);
+\draw[<->](0,-1.55)--node[above,inner sep=1pt]{指令周期}(7,-1.55);
+\node at(6,-2.36){（b）不定长的机器周期};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\TSCaption{9.9}{指令周期、机器周期、节拍和时钟周期的关系}

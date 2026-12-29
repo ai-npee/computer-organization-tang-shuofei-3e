@@ -1,0 +1,47 @@
+\TSPage{261}{6}{计算机的运算方法}
+分析原码恢复余数法得知：
+
+当余数$R_i>0$时，可上商“1”，再对$R_i$左移一位后减除数，即$2R_i-y^*$。
+
+当余数$R_i<0$时，可上商“0”，然后先做$R_i+y^*$，即完成恢复余数的运算，再做$2(R_i+y^*)-y^*$，即$2R_i+y^*$。
+
+可见，原码恢复余数法可归纳如下：
+
+当$R_i>0$，商上“1”，做$2R_i-y^*$的运算。
+
+当$R_i<0$，商上“0”，做$2R_i+y^*$的运算。
+
+这里已经看不出余数的恢复问题了，而只是做加$y^*$或减$y^*$，因此，一般将其称为加减交替法或不恢复余数法。
+
+\begin{question}{c06.ex.025}{example}
+\TSExample{c06.ex.025}{6.25} 已知$x=-0.1011,y=0.1101$，求$\left[\dfrac xy\right]_{\text{原}}$。
+\end{question}
+\begin{answer}{c06.ex.025}{example}
+\TSAnswer{} 由$x=-0.1011,y=0.1101$
+
+\noindent 得\qquad $[x]_{\text{原}}=1.1011,x^*=0.1011$
+
+\hspace{3em}$[y]_{\text{原}}=0.1101,y^*=0.1101,[-y^*]_{\text{补}}=1.0011$
+
+表6.21列出了此例商值的求解过程。
+\TSTableCaption{6.21}{例6.25加减交替法的求解过程}
+\begin{center}\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.3\linewidth}|>{\raggedleft\arraybackslash}p{.23\linewidth}|X}\hline
+\rowcolor{gray!20}被除数（余数）&\multicolumn{1}{c|}{商}&\centering\arraybackslash 说\qquad 明\\\hline
+$0.\ 1\ 0\ 1\ 1$&$0.\ 0\ 0\ 0\ 0$&\\
+$+1.\ 0\ 0\ 1\ 1$&&$+[-y^*]_{\text{补}}$（减除数）\\\hline
+$1.\ 1\ 1\ 1\ 0$&$0$&余数为负，上商“0”\\
+$1.\ 1\ 1\ 0\ 0$&$0\phantom{\,0}$&$\gets1$位\\
+$+0.\ 1\ 1\ 0\ 1$&&$+[y^*]_{\text{补}}$（加除数）\\\hline
+$0.\ 1\ 0\ 0\ 1$&$0\ 1$&余数为正，上商“1”\\
+$1.\ 0\ 0\ 1\ 0$&$0\ 1\phantom{\,0}$&$\gets1$位\\
+$+1.\ 0\ 0\ 1\ 1$&&$+[-y^*]_{\text{补}}$（减除数）\\\hline
+$0.\ 0\ 1\ 0\ 1$&$0\ 1\ 1$&余数为正，上商“1”\\
+$0.\ 1\ 0\ 1\ 0$&$0\ 1\ 1\phantom{\,0}$&$\gets1$位\\
+$+1.\ 0\ 0\ 1\ 1$&&$+[-y^*]_{\text{补}}$（减除数）\\\hline
+$1.\ 1\ 1\ 0\ 1$&$0\ 1\ 1\ 0$&余数为负，上商“0”\\
+$1.\ 1\ 0\ 1\ 0$&$0\ 1\ 1\ 0\phantom{\,0}$&$\gets1$位\\
+$+0.\ 1\ 1\ 0\ 1$&&$+[y^*]_{\text{补}}$（加除数）\\\hline
+$0.\ 0\ 1\ 1\ 1$&$0\ 1\ 1\ 0\ 1$&余数为正，上商“1”\\\hline
+\end{tabularx}
+\end{center}

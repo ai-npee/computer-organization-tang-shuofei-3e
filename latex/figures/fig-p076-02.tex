@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=.79cm,y=.74cm,every node/.style={font=\footnotesize,inner sep=1pt}]
+\node[draw,minimum width=.6cm,minimum height=2.7cm,align=center](xde)at(.75,4.4){X\\地\\址\\译\\码\\器};
+\foreach \i in {0,...,4}{\draw[<-]([yshift={(\i-2)*.5cm}]xde.west)--++(-.75,0)node[left]{$A_{\i}$};}
+\draw[dash dot](1.75,3.15)rectangle(5.8,6.2);
+\foreach \x/\y/\t in {2.4/5.75/{0,0},5.05/5.75/{0,31},2.4/3.75/{31,0},5.05/3.75/{31,31}}{\node[draw] (b)at(\x,\y){\t};\draw (b.south)--++(0,-.45);}
+\draw(xde.east|-0,5.13)--(5.05,5.13);\draw(xde.east|-0,3.13)--(5.05,3.13);
+\node at(1.38,5.35){$X_0$};\node at(1.42,3.36){$X_{31}$};
+\foreach \x in {2.4,5.05}{\draw(\x+.6,5.75)--(\x+.6,2.35);\draw(\x+.42,2.58)--(\x+.42,2.1);\draw(\x+.6,2.56)--(\x+.6,2.12);\draw(\x,3.15)--(\x,2.35)--(\x+.42,2.35);\draw(\x+.6,2.32)--(\x+.94,2.32)--(\x+.94,1.9);}
+\node at(3.9,4.55){$32\times32$ 矩阵};\node at(3.8,5.75){$\cdots$};\node at(3.8,3.75){$\cdots$};\node at(2.4,4.7){$\vdots$};\node at(5.05,4.7){$\vdots$};
+\node[draw,minimum width=3.4cm,minimum height=.47cm](yde)at(3.75,.95){Y 地址译码器};
+\draw(2.4,3.15)--(2.4,1.45)node[below,left]{$Y_0$};\draw(5.05,3.15)--(5.05,1.45)node[below,right]{$Y_{31}$};\node at(3.75,1.7){$\cdots$};
+\foreach \i in {0,...,4}{\draw[<-](2.48+.55*\i,.48)--++(0,-.5)node[below]{$A_{\pgfmathparse{int(9-\i)}\pgfmathresult}$};}
+\node[draw,minimum height=.48cm](io)at(6.42,1.85){I/O};
+\draw(3.34,1.9)--(io.west);\draw(5.99,1.9)--(io.west);\draw[<->](io.east)--++(.5,0)node[above,midway]{D};
+\end{tikzpicture}

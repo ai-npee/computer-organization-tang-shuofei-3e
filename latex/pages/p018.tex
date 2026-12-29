@@ -1,0 +1,17 @@
+\TSPage{18}{1}{计算机系统概论}
+数，或用 FLOPS（Floating Point Operation Per Second，浮点运算次数每秒）来衡量运算速度。
+\TSSection{1.4}{本书结构}{18}
+本书介绍计算机组成原理，其内容安排如下：
+\par 第1篇：概论，介绍计算机系统的基本组成、应用与发展。
+\par 第2篇：计算机系统的硬件结构，引导读者自顶向下了解计算机系统的硬件结构，包括中央处理器、存储器、I/O等主要部件以及连接它们的系统总线。其中，除中央处理器比较复杂放在第3篇单独讲述外，其他各部件均在此篇介绍。
+\par 第3篇：中央处理器（CPU），本篇讲述 CPU 的功能和结构，并对影响 CPU 特性、结构和功能的算逻单元及其运算方法、指令系统、指令流水、中断系统等进行详细分析。有关控制单元（CU）在第4篇单独介绍。
+\par 第4篇：控制单元（CU），本篇在详细分析时序系统以及微操作命令节拍安排的基础上，分别介绍如何用组合逻辑控制及微程序控制两种方法设计和实现控制单元。
+\par 总之，全书按自顶向下、由表及里的层次结构，向读者展示计算机的组成及其工作原理，目的是使读者能先从整体上对计算机有一个粗略的认识，然后，逐步深入到机器内核，从而更容易形成计算机的整体概念。\TSRef{fig.1.12}{图1.12}形象地描述了上述各章节之间的联系。
+\begin{center}\begin{tikzpicture}[x=1mm,y=-1mm,font=\fontsize{9bp}{11bp}\selectfont]
+\draw[line width=.6pt](0,0)circle(24);\node at(0,-20){计算机};\draw(-9,-9)circle(8.5)node{存储器};\draw(9,-9)circle(8.5)node{I/O};\draw(0,2)circle(8.5)node{系统总线};\draw(0,16)circle(8.5)node{CPU};
+\draw[line width=.6pt](-30,54)circle(24);\node at(-30,34){中央处理器};\draw(-39,44)circle(8.5)node{ALU};\draw(-21,44)circle(8.5)node{CU};\draw(-30,55)circle(8.5)node[align=center]{CPU内部\\互连};\draw(-30,69)circle(8.5)node{寄存器};
+\draw[line width=.6pt](30,54)circle(24);\node at(30,34){控制单元};
+\draw(25,45)circle(10.3)node{排队逻辑};\draw(42,52)circle(10.3)node[align=center]{控制单元\\寄存器和\\解码器};\draw(31,67)circle(10.3)node{控制存储器};
+\draw(-7,10)--(-44,35);\draw(8,19)--(-6,54);\draw(-21,35.5)--(30,30);\draw(-21,52.5)--(13,71);
+\end{tikzpicture}\end{center}
+\TSCaption{1.12}{全书各章节之间的关系}

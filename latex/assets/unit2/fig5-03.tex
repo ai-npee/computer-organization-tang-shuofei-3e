@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=.52cm,y=.52cm,font=\scriptsize,>=stealth]
+\node[draw,minimum width=1.22cm,minimum height=.83cm] (cpu) at(0,0){CPU};
+\node[draw,minimum width=1.22cm,minimum height=.83cm] (m) at(3,0){主存};
+\node[draw,minimum width=.48cm,minimum height=.83cm,align=center,inner sep=1pt](ch)at(5.4,0){通\\道};
+\node[draw,minimum width=1.1cm,minimum height=.83cm,inner sep=1pt,anchor=west](dev)at(ch.east){I/O设备};
+\draw[<->,double,thick](cpu.east)--(m.west);
+\draw[<->,double,thick](m.east)--(ch.west);
+\end{tikzpicture}

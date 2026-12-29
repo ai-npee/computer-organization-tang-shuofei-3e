@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=.59cm,y=.52cm,every node/.style={font=\footnotesize,inner sep=1pt},b/.style={draw,align=center}]
+\node[b,minimum width=2.05cm,minimum height=.55cm](ctl)at(1.65,4.2){控制线路};
+\node[b,minimum width=1.6cm,minimum height=.52cm](queue)at(1.65,1.4){排队器};
+\node[b,minimum width=1.35cm,minimum height=.95cm](gen)at(5.2,4.2){节拍\\发生器};
+\node[b,minimum width=1.35cm,minimum height=.95cm](flag)at(5.2,1.35){Q\quad$\overline Q$\\$C_M$};
+\draw[->](queue.north)--(ctl.south);\fill(1.65,2.75)circle(1.35pt);\draw[->](1.65,2.75)--(3.45,2.75)--(3.45,.15)--(4.9,.15)--(4.9,.73);
+\draw[->](flag.north)--(gen.south);\draw[->](gen.west)--(ctl.east);\draw[->](7.65,3.0)node[right]{主脉冲}--(5.79,3.0)--(5.79,3.58);
+\foreach \x in{.45,.82,2.91}{\draw[->](\x,4.72)--++(0,1.0);}\node at(1.65,5.35){$\cdots$};\node[above]at(1.65,5.9){控制信号};
+\foreach \x in{.91,1.39,1.88,2.36}{\draw[->](\x,-.04)--(\x,.91);}\node[below]at(1.65,-.15){来自各个请求源};\node[right,align=center,font=\scriptsize]at(6.48,1.35){存控\\标记触发器};
+\end{tikzpicture}

@@ -1,0 +1,31 @@
+\TSPage{60}{3}{系统总线}
+送到总线上的所有部件；也可以由每个部件各自的时序发生器发出，但必须由总线控制部件发出的时钟信号对它们进行同步。
+\par 图3.16表示某个输入设备向 CPU 传输数据的同步通信过程。
+\begin{center}\begin{tikzpicture}[x=1.25mm,y=-1mm,font=\fontsize{9bp}{10.5bp}\selectfont,>=Latex]
+\draw[<->](7,-5)--(55,-5)node[midway,above]{总线传输周期};
+\foreach \x in {7,19,31,43,55}{\draw[dashed,gray](\x,7)--(\x,39);}
+\draw(0,4)--(7,4);
+\foreach \x in {7,19,31,43,55}{\draw(\x,4)--(\x,-1)--({\x+6},-1)--({\x+6},4)--({\x+12},4);}
+\foreach \x/\n in {7/1,19/2,31/3,43/4}{\draw[<->](\x,8)--({\x+12},8)node[midway,above]{$T_{\n}$};}
+\draw[pattern=north east lines](0,13)rectangle(6,18);\draw[pattern=north east lines](55,13)rectangle(64,18);
+\draw(3,15.5)--(6,13)--(53,13)--(56,15.5)--(53,18)--(6,18)--cycle;
+\draw[pattern=north east lines](0,24)rectangle(16,28);\draw[pattern=north east lines](43,24)rectangle(64,28);
+\draw(0,24)--(16,24)--(19,28)--(40,28)--(43,24)--(64,24);
+\draw[pattern=north east lines](0,34)rectangle(28,38);\draw[pattern=north east lines](43,34)rectangle(64,38); \draw(28,36)--(30,33.5)--(41,33.5)--(43,36)--(41,38.5)--(30,38.5)--cycle;
+\foreach \y/\n in {4/时钟,15.5/地址,26/读命令,36/数据}{\node[anchor=east]at(-2,\y){\n};}
+\end{tikzpicture}\end{center}
+\TSCaption{3.16}{同步式数据输入传输}
+图中总线传输周期是连接在总线上的两个部件完成一次完整且可靠的信息传输时间，它包含4个时钟周期 $T_1,T_2,T_3,T_4$。
+\par CPU在 $T_1$ 上升沿发出地址信息；在 $T_2$ 的上升沿发出读命令；与地址信号相符合的输入设备按命令进行一系列内部操作，且必须在 $T_3$ 的上升沿到来之前将 CPU 所需的数据送到数据总线上；CPU在 $T_3$ 时钟周期内，将数据线上的信息送到其内部寄存器中；CPU在 $T_4$ 的上升沿撤销读命令，输入设备不再向数据总线上传送数据，撤销它对数据总线的驱动。如果总线采用三态驱动电路，则从 $T_4$ 起，数据总线呈浮空状态。
+\par 同步通信在系统总线设计时，对 $T_1,T_2,T_3,T_4$ 都有明确、唯一的规定。
+\par 对于读命令，其传输周期如下：
+\par $T_1$\quad 主模块发地址。
+\par $T_2$\quad 主模块发读命令。
+\par $T_3$\quad 从模块提供数据。
+\par $T_4$\quad 主模块撤销读命令，从模块撤销数据。
+\par 对于写命令，其传输周期如下：
+\par $T_1$\quad 主模块发地址。
+\par $T_{1.5}$\quad 主模块提供数据。
+\par $T_2$\quad 主模块发出写命令，从模块接收到命令后，必须在规定时间内将数据总线上的数据写到地址总线所指明的单元中。
+\par $T_4$\quad 主模块撤销写命令和数据等信号。
+\par 写命令传输周期的时序如\TSRef{fig.3.17}{图3.17}所示。

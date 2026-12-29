@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=.8cm,y=.68cm,every node/.style={font=\small,inner sep=1pt}]
+\foreach \x in{0,...,8}{\draw[dashed](\x,4.85)--(\x,-.5);}
+\node[left]at(0,4.37){时间};
+\foreach \i in{0,1,2,3}{
+ \pgfmathsetmacro{\y}{3.65-\i*1.08}
+ \node[left]at(-.35,\y){启动存储体 \i};
+ \draw(-.34,\y)--(\i,\y)--(\i,\y-.63)--(\i+.45,\y-.63)--(\i+.45,\y)--(\i+4,\y)--(\i+4,\y-.63)--(\i+4.45,\y-.63)--(\i+4.45,\y)--(8.72,\y);
+}
+\draw(8,3.65)--(8,3.02)--(8.45,3.02)--(8.45,3.65)--(8.72,3.65);
+\foreach \x in{0,4}{\draw[<->](\x,4.47)--(\x+4,4.47)node[above,midway]{单体访存周期};}
+\end{tikzpicture}

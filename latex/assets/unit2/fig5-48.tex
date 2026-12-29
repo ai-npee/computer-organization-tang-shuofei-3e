@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=.75cm,y=.75cm,font=\small,>=stealth,
+blk/.style={draw,align=left,inner sep=4pt,minimum width=4cm},
+dec/.style={draw,diamond,align=center,aspect=2.0,inner sep=1pt,minimum width=3.7cm,minimum height=2.05cm}]
+\node (cpu) at(0,10){CPU};
+\node[blk,minimum height=2.35cm](pre)at(0,8.2){预处理：\\主存起始地址$\to$DMA\\设备地址$\to$DMA\\传送数据个数$\to$DMA\\启动设备};
+\node[blk,minimum height=1.4cm](dat)at(0,5.15){数据传送：\\继续执行主程序\\同时完成一批数据的传送};
+\node[blk,minimum height=1.4cm](after)at(0,2.6){后处理：\\中断服务程序\\做 DMA 结束处理};
+\node[blk,minimum height=.55cm,align=center](cont)at(0,.65){继续执行主程序};
+\draw[->](pre)--(dat);\draw[->](dat)--(after);\draw[->](after)--(cont);
+\node at(0,-1.1){（a）DMA传送过程};
+\node (start)at(7.3,10.3){DMA请求};
+\node[dec](yes)at(7.3,8.45){允许传送？};
+\node[blk,minimum height=1.92cm](transfer)at(7.3,5.22){主存地址送总线\\数据送 I/O 设备（或主存）\\修改主存地址\\修改字计数器};
+\node[dec](done)at(7.3,2.4){数据块\\传送结束？};
+\node[draw,align=center,minimum width=2.62cm,minimum height=1.03cm](end)at(7.3,-.04){向 CPU 申请\\程序中断};
+\draw[->](start)--(yes);\draw[->](yes)--(transfer)node[midway,right]{Y};\draw[->](transfer)--(done);\draw[->](done)--(end)node[midway,right]{Y};
+\draw[->](done.west)--(4.25,2.4)--(4.25,9.87)--(7.3,9.87);\draw[->](yes.west)--(4.25,8.45);
+\node[above left]at(yes.west){N};\node[above left]at(done.west){N};
+\node at(7.3,-1.1){（b）数据传送阶段的细化};
+\end{tikzpicture}

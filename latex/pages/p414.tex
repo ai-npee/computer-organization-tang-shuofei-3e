@@ -1,0 +1,40 @@
+% Source printed 414; native visual transcription only.
+\TSPage{414}{10}{控制单元的设计}
+\noindent 两个完全不同的部件中完成的，因此可将这两部分操作并行进行，以缩短微指令周期，这就是并行微程序控制，如\TSRef{fig.10.15}{图 10.15（b）}所示，与指令二级流水相似。
+\begin{center}
+\begin{tikzpicture}[x=35mm,y=7.5mm,>=stealth,font=\small]
+\foreach \i/\l in {0/{取第 $i$ 条微指令},1/{执行第 $i$ 条微指令},2/{取第 $i+1$ 条微指令},3/{执行第 $i+1$ 条微指令}}{
+\draw(\i,0)rectangle(\i+1,.76);\node at(\i+.5,.38){\l};}
+\foreach \x in {0,2,4}{\draw(\x,.76)--(\x,1.41);}
+\draw[<->](0,1.15)--node[above,inner sep=1pt]{第 $i$ 条微指令周期}(2,1.15);
+\draw[<->](2,1.15)--node[above,inner sep=1pt]{第 $i+1$ 条微指令周期}(4,1.15);
+\node at(2,-.62){（a）串行操作};
+\foreach \r/\t in {0/i,1/{i+1},2/{i+2}}{
+ \pgfmathsetmacro\y{-2.1-.8*\r}
+ \draw(\r,\y)rectangle(\r+1,\y+.8); \node at(\r+.5,\y+.4){取第 $\t$ 条微指令};
+ \draw(\r+1,\y)rectangle(\r+2,\y+.8); \node at(\r+1.5,\y+.4){执行第 $\t$ 条微指令};}
+\node at(2,-4.35){（b）并行操作};
+\end{tikzpicture}
+\end{center}
+\TSCaption{10.15}{串行微程序和并行微程序控制方式}
+
+当采用并行微程序控制时，为了不影响本条微指令的正确执行，需增加一个微指令寄存器来暂存下一条微指令。由于执行本条微指令与取下一条微指令是同时进行的，因此当遇到需要根据本条微指令的处理结果来决定下条微指令的地址时，就不能并行操作，此时可延迟一个微指令周期再取微指令。
+
+\TSSub{10.2.9}{微程序设计举例}{414}
+微程序设计控制单元的主要任务是编写对应各条机器指令的微程序，具体步骤是首先写出对应机器指令的全部微操作及节拍安排，然后确定微指令格式，最后编写出每条微指令的二进制代码（称为微指令码点）。
+
+1. 写出对应机器指令的微操作及节拍安排
+
+为了便于与组合逻辑设计比较，仍以 10 条机器指令为例，而且 CPU 结构同组合逻辑设计假设相同。此外，为了简化起见，不考虑间接寻址和中断的情况。下面分别按取指阶段和执行阶段列出其微操作序列。
+
+（1）取指阶段的微操作及节拍安排
+
+取指阶段的微操作基本与组合逻辑控制相同，不同的是指令取至 IR 后，微程序控制需由操作码形成执行阶段微程序的入口地址，即
+
+\noindent\hspace*{3em}\begin{tabular}{@{}ll@{}}
+$T_0$&$\mathrm{PC}\to\mathrm{MAR},1\to\mathrm R$\\
+$T_1$&$\mathrm{M(MAR)}\to\mathrm{MDR},\mathrm{(PC)}+1\to\mathrm{PC}$\\
+$T_2$&$\mathrm{MDR}\to\mathrm{IR},\mathrm{OP(IR)}\to$微地址形成部件（编码器）
+\end{tabular}
+
+如果把一个 T 内的微操作安排在一条微指令中完成，上述微操作对应 3 条微指令。

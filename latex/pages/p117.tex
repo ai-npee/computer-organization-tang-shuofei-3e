@@ -1,0 +1,30 @@
+\TSPage{117}{4}{存储器}
+\TSSub{4.3.2}{Cache—主存地址映射}{117}
+
+由主存地址映射到 Cache 地址称为地址映射。地址映射方式很多，有直接映射（固定的映射关系）、全相联映射（灵活性大的映射关系）、组相联映射（上述两种映射的折中）。
+
+1. 直接映射
+
+\TSRef{fig.4.54}{图 4.54} 示出了直接映射方式主存与缓存中字块的对应关系。
+\begin{center}
+\input{figures/fig-p117-01.tex}
+\TSCaption{4.54}{直接映射}
+\end{center}
+
+图中每个主存块只与一个缓存块相对应，映射关系式为
+\[
+i=j\bmod C\qquad\text{或}\qquad i=j\bmod 2^c
+\]
+其中，$i$ 为缓存块号，$j$ 为主存块号，$C$ 为缓存块数。映射结果表明每个缓存块对应若干个主存块，如 \TSRef{tab.4.4}{表 4.4} 所示。
+\begin{center}
+\TSTableCaption{4.4}{直接映射方式主存块和缓存块的对应关系}
+\begin{tabular}{>{\centering\arraybackslash}p{.21\linewidth}|>{\centering\arraybackslash}p{.69\linewidth}}
+\hline 缓存块&主\quad 存\quad 块\\\hline
+0&$0,C,\cdots,2^m-C$\\\hline
+1&$1,C+1,\cdots,2^m-C+1$\\\hline
+$\cdots$&$\cdots$\\\hline
+$C-1$&$C-1,2C-1,\cdots,2^m-1$\\\hline
+\end{tabular}
+\end{center}
+
+这种方式的优点是实现简单，只需利用主存地址的某些位直接判断，即可确定所需字块是否在缓存中。由图 4.54 可见，主存地址高 $m$ 位被分成两部分：低 $c$ 位是指 Cache 的字块地址，高 $t$ 位（$t=m-c$）是指主存字块标记，它被记录在建立了对应关系的缓存块的“标记”位中。当缓存接

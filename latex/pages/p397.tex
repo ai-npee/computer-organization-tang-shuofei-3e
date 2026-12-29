@@ -1,0 +1,67 @@
+% Source printed 397; native visual transcription only.
+\TSPage{397}{10}{控制单元的设计}
+\noindent\hspace*{3em}\begin{tabular}{@{}ll@{}}
+$T_0$&\\
+$T_1$&\\
+$T_2$&$\overline{\mathrm{AC}}\to\mathrm{AC}$
+\end{tabular}
+
+3）算术右移一位指令 SHR
+
+\noindent\hspace*{3em}\begin{tabular}{@{}ll@{}}
+$T_0$&\\
+$T_1$&\\
+$T_2$&$\mathrm{L(AC)}\to\mathrm{R(AC)},\mathrm{AC}_0\to\mathrm{AC}_0$
+\end{tabular}
+
+4）循环左移一位指令 CSL
+
+\noindent\hspace*{3em}\begin{tabular}{@{}ll@{}}
+$T_0$&\\
+$T_1$&\\
+$T_2$&$\mathrm{R(AC)}\to\mathrm{L(AC)},\mathrm{AC}_0\to\mathrm{AC}_n$（即 $\rho^{-1}(\mathrm{AC})$）
+\end{tabular}
+
+5）停机指令 STP
+
+\noindent\hspace*{3em}\begin{tabular}{@{}ll@{}}
+$T_0$&\\
+$T_1$&\\
+$T_2$&$0\to\mathrm G$
+\end{tabular}
+
+（2）访存指令
+
+1）加法指令 ADD X
+
+\noindent\hspace*{3em}\begin{tabular}{@{}ll@{}}
+$T_0$&$\mathrm{Ad(IR)}\to\mathrm{MAR},1\to\mathrm R$\\
+$T_1$&$\mathrm{M(MAR)}\to\mathrm{MDR}$\\
+$T_2$&$\mathrm{(AC)+(MDR)}\to\mathrm{AC}$（该操作实际包括 $\mathrm{(AC)}\to\mathrm{ALU},\mathrm{(MDR)}\to\mathrm{ALU},\mathrm{ALU}\to\mathrm{AC}$）
+\end{tabular}
+
+2）存数指令 STA X
+
+\noindent\hspace*{3em}\begin{tabular}{@{}ll@{}}
+$T_0$&$\mathrm{Ad(IR)}\to\mathrm{MAR},1\to\mathrm W$\\
+$T_1$&$\mathrm{AC}\to\mathrm{MDR}$\\
+$T_2$&$\mathrm{MDR}\to\mathrm{M(MAR)}$
+\end{tabular}
+
+3）取数指令 LDA X
+
+\noindent\hspace*{3em}\begin{tabular}{@{}ll@{}}
+$T_0$&$\mathrm{Ad(IR)}\to\mathrm{MAR},1\to\mathrm R$\\
+$T_1$&$\mathrm{M(MAR)}\to\mathrm{MDR}$\\
+$T_2$&$\mathrm{MDR}\to\mathrm{AC}$
+\end{tabular}
+
+（3）转移类指令
+
+1）无条件转移指令 JMP X
+
+\noindent\hspace*{3em}\begin{tabular}{@{}ll@{}}
+$T_0$&\\
+$T_1$&\\
+$T_2$&$\mathrm{Ad(IR)}\to\mathrm{PC}$
+\end{tabular}

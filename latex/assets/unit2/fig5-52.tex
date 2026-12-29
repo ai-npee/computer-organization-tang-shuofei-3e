@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=.8cm,y=.72cm,font=\small,>=stealth]
+\foreach \y/\lab in {7.2/磁盘,5.62/磁带,4.05/打印机}{\draw[->](0,\y)--(13.8,\y)node[below]{$t$};\node[left]at(0,\y){\lab};}
+\foreach \x in {2.1,5.4,8.7,12.0}{\draw[thick](\x,7.2)--++(0,.53)node[above]{DMA请求};}
+\foreach \x in {2.1,7.05,12.0}{\draw[thick](\x,5.62)--++(0,.53)node[above]{DMA请求};}
+\draw[thick](.82,4.05)--++(0,.53)node[above]{DMA请求};
+\draw[<->](2.1,7.56)--(5.4,7.56)node[midway,above]{30 $\mu$s};
+\draw[<->](2.1,5.98)--(7.05,5.98)node[midway,above]{45 $\mu$s};
+\foreach \y/\lab in {2.48/{为打印\\机服务},.83/{为磁盘\\服务},-.82/{为磁带\\服务}}{
+\draw(0,\y)--(13.8,\y);\node[left,align=center]at(0,\y){\lab};}
+\foreach \x/\y/\num in {.92/2.48/1,2.1/.83/2,2.78/-.82/3,5.4/.83/4,7.05/-.82/5,8.7/.83/6,12.0/.83/7,12.68/-.82/8}{
+\filldraw[fill=white,thick](\x,\y)--(\x,{\y+.64})--({\x+.7},{\y+.64})--({\x+.7},\y);
+\node at({\x+.35},{\y+.31}){$T_{\num}$};}
+\draw[->](.31,3.45)--(.92,3.45);\draw[<-](1.62,3.45)--(2.48,3.45)node[above]{5 $\mu$s};
+\draw(.92,3.1)--(.92,3.58)(1.62,3.1)--(1.62,3.58);
+\end{tikzpicture}

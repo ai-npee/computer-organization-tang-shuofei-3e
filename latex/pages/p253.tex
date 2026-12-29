@@ -1,0 +1,61 @@
+\TSPage{253}{6}{计算机的运算方法}
+比较式（6.12）和式（6.16），在$\bmod2$的前提下，$[-x]_{\text{补}}=-[x]_{\text{补}}$成立\textsuperscript{\TSCircle{1}}，所以式（6.15）和式（6.16）表达的算法与校正法的结论完全相同，故式（6.14）可以改写为
+\begin{equation*}
+\begin{aligned}
+{}[x\cdot y]_{\text{补}}&=[x]_{\text{补}}(y_12^{-1}+y_22^{-2}+\cdots+y_n2^{-n})-[x]_{\text{补}}\cdot y_0\\
+&=[x]_{\text{补}}(-y_0+y_12^{-1}+y_22^{-2}+\cdots+y_n2^{-n})\\
+&=[x]_{\text{补}}[-y_0+(y_1-y_12^{-1})+(y_22^{-1}-y_22^{-2})+\cdots\\
+&\qquad +(y_n2^{-(n-1)}-y_n2^{-n})]\\
+&=[x]_{\text{补}}[(y_1-y_0)+(y_2-y_1)2^{-1}+\cdots+(y_n-y_{n-1})2^{-(n-1)}+(0-y_n)2^{-n}]\\
+&=[x]_{\text{补}}[(y_1-y_0)+(y_2-y_1)2^{-1}+\cdots+(y_{n+1}-y_n)2^{-n}]
+\end{aligned}
+\tag{6.17}\label{eq.6.17}
+\end{equation*}
+其中，$y_{n+1}=0$。
+
+这样，可得如下递推公式。
+\begin{equation*}
+\left.
+\begin{aligned}
+{}[z_0]_{\text{补}}&=0\\
+{}[z_1]_{\text{补}}&=2^{-1}\{[z_0]_{\text{补}}+(y_{n+1}-y_n)[x]_{\text{补}}\}\\
+{}[z_2]_{\text{补}}&=2^{-1}\{[z_1]_{\text{补}}+(y_n-y_{n-1})[x]_{\text{补}}\}\\
+&\vdots\\
+{}[z_i]_{\text{补}}&=2^{-1}\{[z_{i-1}]_{\text{补}}+(y_{n-i+2}-y_{n-i+1})[x]_{\text{补}}\}\\
+&\vdots\\
+{}[z_n]_{\text{补}}&=2^{-1}\{[z_{n-1}]_{\text{补}}+(y_2-y_1)[x]_{\text{补}}\}\\
+{}[x\cdot y]_{\text{补}}=[z_{n+1}]_{\text{补}}&=[z_n]_{\text{补}}+(y_1-y_0)[x]_{\text{补}}
+\end{aligned}
+\right\}\tag{6.18}\label{eq.6.18}
+\end{equation*}
+由此可见，开始时$y_{n+1}=0$，部分积初值$[z_0]_{\text{补}}$为0，每一步乘法由$(y_{i+1}-y_i)(i=1,2,\cdots,n)$决定原部分积加$[x]_{\text{补}}$或加$[-x]_{\text{补}}$或加0，再右移一位得新的部分积，以此重复$n$步。第$n+1$步由$(y_1-y_0)$决定原部分积加$[x]_{\text{补}}$或加$[-x]_{\text{补}}$或加0，但不移位，即得$[x\cdot y]_{\text{补}}$。
+
+这里的$(y_{i+1}-y_i)$之差值恰恰与乘数末两位$y_i$及$y_{i+1}$的状态对应，对应的操作如表6.15所示。当运算至最后一步时，乘积不再右移。这样的运算规则计算机很容易实现。
+
+\par\smallskip\noindent\rule{.25\linewidth}{.35pt}\par
+{\small\noindent\TSCircle{1} 证明：$[-x]_{\text{补}}=-[x]_{\text{补}}\quad(\bmod2)$\par
+\noindent\begin{minipage}[t]{.49\linewidth}\raggedright
+（1）若$[x]_{\text{补}}=0.x_1x_2\cdots x_n$\par
+则$x=0.x_1x_2\cdots x_n$\par
+所以$-x=-0.x_1x_2\cdots x_n$\par
+故$[-x]_{\text{补}}=1.\bar x_1\bar x_2\cdots\bar x_n+2^{-n}(\bmod2)$\hfill(a)\par
+又因为$[x]_{\text{补}}=0.x_1x_2\cdots x_n$\par
+所以$-[x]_{\text{补}}=-0.x_1x_2\cdots x_n$\par
+\hfill$=2-0.x_1x_2\cdots x_n(\bmod2)$\par
+\hfill$=1.\bar x_1\bar x_2\cdots\bar x_n+2^{-n}$\hfill(b)\par
+比较（a）、（b）两式可得\par
+\quad$[-x]_{\text{补}}=-[x]_{\text{补}}(\bmod2)$\par
+证毕
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}\raggedright
+（2）若$[x]_{\text{补}}=1.x_1x_2\cdots x_n$\par
+则$x=-(0.\bar x_1\bar x_2\cdots\bar x_n+2^{-n})$\par
+所以$-x=0.\bar x_1\bar x_2\cdots\bar x_n+2^{-n}$\par
+故$[-x]_{\text{补}}=0.\bar x_1\bar x_2\cdots\bar x_n+2^{-n}(\bmod2)$\hfill(c)\par
+又因为$[x]_{\text{补}}=1.x_1x_2\cdots x_n$\par
+\hfill$=-(0.\bar x_1\bar x_2\cdots\bar x_n+2^{-n})(\bmod2)$\par
+所以$-[x]_{\text{补}}=0.\bar x_1\bar x_2\cdots\bar x_n+2^{-n}$\hfill(d)\par
+比较（c）、（d）两式可得\par
+\quad$[-x]_{\text{补}}=-[x]_{\text{补}}(\bmod2)$\par
+证毕
+\end{minipage}\par}

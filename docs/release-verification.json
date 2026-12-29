@@ -1,0 +1,20 @@
+{
+  "baseline_physical_pages": 436,
+  "published_physical_pages": 437,
+  "baseline_sha256": "5b22d83303e6a8149ca4f5c4490ac02a4ef818a72267ce45a16e20788cc8a80e",
+  "published_sha256": "820de0b496f54335b75f203f9f79be3b7e12b48193268d27d920f83d9394e9d2",
+  "pixel_differences": [],
+  "text_differences": [],
+  "link_differences": [],
+  "anchor_target_differences": [],
+  "bookmark_differences": [],
+  "qr_decoded": "https://qm.qq.com/q/saxNRxmHaC",
+  "info_page": 2,
+  "info_links": [
+    "https://github.com/ai-npee/computer-organization-tang-shuofei-3e",
+    "https://qm.qq.com/q/saxNRxmHaC",
+    "https://qm.qq.com/q/saxNRxmHaC"
+  ],
+  "qq_group_present": true,
+  "passed": true
+}

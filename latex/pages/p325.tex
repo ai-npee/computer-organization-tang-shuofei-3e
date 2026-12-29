@@ -1,0 +1,23 @@
+\TSPage{325}{7}{指令系统}
+\input{figures/cn4-bitfields.tex}
+\begin{center}\begin{tikzpicture}[x=.31cm,y=.62cm,font=\small]\CNFieldRow{0}{1}{6/OP,2/M,8/A}\end{tikzpicture}\end{center}
+其中，OP 为操作码，6位不变；M 为寻址模式，2位不变；A 为位移量8位，对应位移量为 $-128\sim+127$。
+\end{answer}
+\begin{question}{c07.ex.007}{example}\TSExample{c07.ex.007}{7.7} 设某机共能完成110种操作，CPU 有8个通用寄存器（16位），主存容量为4 M字，采用寄存器-存储器型指令。
+
+（1）欲使指令可直接访问主存的任一地址，指令字长应取多少位？画出指令格式。
+
+（2）若在上述设计的指令字中设置一寻址特征位 X，且 X=1 表示某个寄存器作基址寄存器，画出指令格式。试问基址寻址可否访问主存的任一单元？为什么？如果不能，提出一种方案，使其可访问主存的任一位置。
+
+（3）若主存容量扩大到4 G字，且存储字长等于指令字长，则在不改变上述硬件结构的前提下，可采用什么方法使指令可访问存储器的任一位置？
+\end{question}
+\begin{answer}{c07.ex.007}{example}\TSAnswer{}（1）欲使指令可直接访问4 M字存储器的任一单元，采用寄存器-存储器型指令，该机指令应包括22位的地址码、3位寄存器编号和7位操作码，即指令字长取 $22+3+7=32$ 位，指令格式如下：
+\begin{center}\begin{tikzpicture}[x=.24cm,y=.65cm,font=\small]\CNFieldRow{0}{1}{7/OP,3/R,22/A}\end{tikzpicture}\end{center}
+（2）在上述指令格式中增设一寻址特征位，且 X=1 表示某个寄存器作基址寄存器 $R_B$。其指令格式如下：
+\begin{center}\begin{tikzpicture}[x=.245cm,y=.65cm,font=\small]\draw(0,0)rectangle(32,.8);\foreach \x in {6.4,12.8,19.2,25.6}{\draw(\x,0)--(\x,.8);}\foreach \x/\v/\n in {3.2/OP/7,9.6/R/3,16/X/1,22.4/$R_B$/3,28.8/A/18}{\node at(\x,.4){\v};\node at(\x,1.08){\n};}\end{tikzpicture}\end{center}
+由于通用寄存器仅16位，形式地址18位，不足以覆盖4 M地址空间，可将 $R_B$ 寄存器内容左移6位，低位补0，形成22位基地址，然后与形式地址相加，所得的有效地址即可访问4 M字存储器的任一单元。
+
+（3）若主存容量扩大到4 G字，且存储字长等于指令字长，则在不改变上述硬件结构的前提下，采用一次间接寻址即可访问存储器的任一单元，因为间接寻址后得到的有效地址为32位，$2^{32}=4\ \mathrm G$。
+\end{answer}
+\TSSection{7.5}{RISC 技术}{325}
+RISC 即精简指令系统计算机（Reduced Instruction Set Computer），与其对应的是 CISC，即复杂指令系统计算机（Complex Instruction Set Computer）。

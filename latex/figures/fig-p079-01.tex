@@ -1,0 +1,30 @@
+\begin{tikzpicture}[x=.87cm,y=.85cm,every node/.style={font=\scriptsize,inner sep=1pt}]
+\draw (0,1.8)rectangle(1.2,7.8);\draw(0,-.75)rectangle(1.2,1.8);\node[text width=1em,align=center] at(.28,4.8){行地址译码器};\node[text width=1em,align=center] at(.28,.5){列地址译码器};
+\foreach \j in{0,...,5}{\pgfmathtruncatemacro{\i}{8-\j}\draw[<-](0,7.2-.47*\j)--(-.68,7.2-.47*\j)node[left]{$A_\i$};}
+\foreach \y/\j in {1.2/9,.65/2,.1/1,-.45/0}{\draw[<-](0,\y)--(-.68,\y)node[left]{$A_\j$};}
+\foreach \x/\a/\b/\name in {2.05/0/15/第一组,4.76/16/31/第二组,7.46/32/47/第三组,10.16/48/63/第四组}{
+ \draw[<->](\x,7.55)--(\x+2.5,7.55)node[midway,above]{\name};
+ \foreach \u/\label in {0/\a,2.1/\b}{
+  \pgfmathsetmacro{\z}{\x+.32+\u}
+  \draw (\z,7.35)--(\z,7.05); \node[draw,fill=white,minimum width=.44cm,minimum height=.45cm] at(\z,6.77){\label};
+  \draw(\z,6.38)--(\z,3.12);\node[draw,fill=white,minimum width=.44cm,minimum height=.45cm]at(\z,2.05){\label};
+  \draw (\z,2.63)--(\z,2.43);\draw(\z,1.66)--(\z,.56);
+  \draw(\z-.10,1.33)--(\z-.10,1.04);\draw(\z+.1,1.33)--(\z+.1,1.04);
+  \foreach \y in {7.35,6.25,5.32,3.58,2.63}{\fill(\z,\y)circle(1.35pt);}
+ }
+ \node at(\x+1.55,6.8){$\cdots$};\node at(\x+1.55,2.05){$\cdots$};
+ \draw(\x+.25,.4)--(\x+2.4,.4);\draw(\x+.25,.4)--(\x+.25,-.4)--(\x+1.25,-.4);
+ \draw (\x+.5,.55)--(\x+.5,-.13)--(\x+1.65,-.13);
+ \draw(\x+.15,2.05)--(\x+.15,-.32)--(\x+1.14,-.32);
+ \node[draw,minimum width=1.35cm,minimum height=.48cm] (rw) at(\x+1.35,-.9){读/写电路};
+ \draw(\x+1.25,-.4)--(\x+1.25,-.66);\draw(\x+1.65,-.13)--(\x+1.65,-.66);
+ \draw[<->](rw.east)--++(.58,0)node[above,midway,font=\tiny]{$\mathrm{I/O}_{\pgfmathparse{int((\x-2.05)/2.7+1.01)}\pgfmathresult}$};
+ \draw(\x+.9,-1.15)--(\x+.9,-1.55);\fill(\x+.9,-1.55)circle(1.35pt);
+ \draw(\x+1.75,-1.15)--(\x+1.75,-1.36);\fill(\x+1.75,-1.36)circle(1.35pt);
+}
+\draw(3.12,7.35)--(3.12,7.05);\node[draw,fill=white,minimum width=.44cm,minimum height=.45cm]at(3.12,6.77){1};\draw(3.12,6.5)--(3.12,3.12);\node[draw,fill=white,minimum width=.44cm,minimum height=.45cm]at(3.12,2.05){1};\draw(3.12,2.63)--(3.12,2.43);\draw(3.12,1.66)--(3.12,.56);\draw(3.02,1.33)--(3.02,1.04);\draw(3.22,1.33)--(3.22,1.04);\foreach \y in {7.35,6.25,5.32,3.58,2.63}{\fill(3.12,\y)circle(1.35pt);}
+\foreach \y/\t in {7.35/0,6.25/1,5.32/2,3.58/62,2.63/63}{\draw(1.2,\y)--(12.72,\y);\node[anchor=east]at(1.16,\y){\t};}
+\foreach \y/\t in {.84/0,.56/1,-.32/15}{\draw(1.2,\y)--(12.65,\y);\node[anchor=east]at(1.16,\y){\t};}
+\node at(1.03,4.53){$\vdots$};\node at(1.03,.1){$\vdots$};\foreach \x in {2.37,4.47,5.08,7.18,7.78,9.88,10.48,12.58}{\node at(\x,4.49){$\vdots$};}
+\draw(1.45,-1.36)--(12.9,-1.36);\node[above left,font=\scriptsize]at(1.45,-1.36){$\overline{\mathrm{WE}}$};\draw(1.45,-1.55)--(12.9,-1.55);\node[below left,font=\scriptsize]at(1.45,-1.55){$\overline{\mathrm{CS}}$};
+\end{tikzpicture}

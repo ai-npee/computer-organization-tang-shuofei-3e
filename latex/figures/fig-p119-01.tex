@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=.89cm,y=.69cm,every node/.style={font=\small,inner sep=1pt}]
+\node[above]at(3.55,8.55){Cache（$r=1$）};\node[above]at(10.4,8.55){主存};\node[above]at(-.35,8.55){组};
+\draw(0,4.75)rectangle(7.22,8.55);
+\foreach \x in{1.8,3.61,5.42}{\draw(\x,4.75)--(\x,8.55);}
+\foreach \y in{7.8,7.05,5.5}{\draw(0,\y)--(7.22,\y);}
+\foreach \y/\a/\b/\g in{8.175/0/1/0,7.425/2/3/1,5.125/{2^c-2}/{2^c-1}/{2^{c-r}-1}}{\node at(.9,\y){标记};\node at(2.705,\y){字块 $\a$};\node at(4.515,\y){标记};\node at(6.32,\y){字块 $\b$};\node[left]at(0,\y){$\g$};}
+\foreach \x in{.9,2.705,4.515,6.32}{\node at(\x,6.28){$\vdots$};}
+\draw(9.2,-1.25)rectangle(11.63,8.55);
+\foreach \y in{7.8,7.05,5.5,4.75,4.00,3.25,1.75,1.0,.25,-.50}{\draw(9.2,\y)--(11.63,\y);}
+\foreach \y/\t in{8.175/0,7.425/1,5.125/{2^{c-r}-1},4.375/{2^{c-r}},3.625/{2^{c-r}+1},1.375/{2^{c-r+1}-1},.625/{2^{c-r+1}},-.875/{2^m-1}}{\node[font=\footnotesize]at(10.415,\y){字块 $\t$};}
+\foreach \y in{6.28,2.5,-.12}{\node at(10.415,\y){$\vdots$};}
+\foreach \a/\b in{8.175/8.175,8.175/4.375,8.175/.625,7.425/7.425,7.425/3.625,5.125/5.125,5.125/1.375,5.125/-.875}{\draw(7.22,\a)--(9.2,\b);}
+\node[above]at(1.38,2.85){主存地址};\draw(0,2.85)rectangle(6.68,2.08);
+\draw(2.85,2.85)--(2.85,2.08);\draw(4.57,2.85)--(4.57,2.08);
+\node at(1.425,2.46){主存字块标记};\node at(3.71,2.46){组地址};\node at(5.625,2.46){字块内地址};
+\node[below]at(1.425,2.08){$s=t+r$ 位};\node[below]at(3.71,2.08){$q=c-r$ 位};\node[below]at(5.625,2.08){$b$ 位};
+\draw(0,2.08)--(0,.9);\draw(4.57,2.08)--(4.57,.9);\draw[<->](0,1.11)--(4.57,1.11)node[midway,above]{$m$ 位};
+\end{tikzpicture}

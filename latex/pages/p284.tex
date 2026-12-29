@@ -1,0 +1,63 @@
+\TSPage{284}{6}{计算机的运算方法}
+\noindent 1. 并行加法器
+
+并行加法器由若干个全加器组成，如图6.19所示。$n+1$个全加器级联就组成了一个$n+1$位的并行加法器。
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth]
+\foreach \x/\idx/\prev in {0/n/{n-1},18/{n-1}/{n-2},36/{n-2}/{n-3},64/1/0,82/0/{-1}}{
+\draw (\x,0)rectangle++(14,7);
+\node at (\x+7,3.5){FA$_{\idx}$};
+\draw (\x+3,0)--++(0,-10) (\x+7,0)--++(0,-10);
+\draw (\x+9.5,7)--++(0,7) node[above]{$S_{\idx}$};
+\draw (\x+4.5,7)--++(0,2)--++(-6,0)node[above]{$C_{\idx}$};
+\draw (\x+11.5,0)--++(0,-7)--++(4.5,0);
+}
+\draw (16,-7)--(16,9)--(22.5,9);
+\draw (34,-7)--(34,9)--(40.5,9);
+\draw (80,-7)--(80,9)--(86.5,9);
+\draw (60,-7)--(60,9)--(68.5,9);
+\node at(56,3.5){$\cdots$};
+\node[right]at(98,-7){$C_{-1}$};
+\end{tikzpicture}
+\TSCaption{6.19}{并行加法器示意图}
+\end{center}
+由于每位全加器的进位输出是高一位全加器的进位输入，因此当全加器有进位时，这种一级一级传递进位的过程将会大大影响运算速度。
+
+由全加器的逻辑表达式可知：
+\[\begin{aligned}
+\text{和}\quad S_i&=\bar A_i\bar B_iC_{i-1}+\bar A_iB_i\bar C_{i-1}+A_i\bar B_i\bar C_{i-1}+A_iB_iC_{i-1}\\
+\text{进位}\quad C_i&=\bar A_iB_iC_{i-1}+A_i\bar B_iC_{i-1}+A_iB_i\bar C_{i-1}+A_iB_iC_{i-1}\\
+&=A_iB_i+(A_i+B_i)C_{i-1}
+\end{aligned}\]
+可见，$C_i$进位由两部分组成：本地进位$A_iB_i$，可记作$d_i$，与低位无关；传递进位$(A_i+B_i)C_{i-1}$，与低位有关，可称$A_i+B_i$为传递条件，记作$t_i$，则
+\[C_i=d_i+t_iC_{i-1}\]
+由$C_i$的组成可以将逐级传递进位的结构转换为以进位链的方式实现快速进位。目前进位链通常采用串行和并行两种。
+
+\noindent 2. 串行进位链
+
+串行进位链是指并行加法器中的进位信号采用串行传递，图6.19所示就是一个典型的串行进位的并行加法器。
+
+以四位并行加法器为例，每一位的进位表达式可表示为
+\begin{equation*}
+\left.
+\begin{aligned}C_0&=d_0+t_0C_{-1}\\C_1&=d_1+t_1C_0\\C_2&=d_2+t_2C_1\\C_3&=d_3+t_3C_2\end{aligned}
+\right\}\tag{6.22}\label{eq.6.22}
+\end{equation*}
+由式（6.22）可见，采用与非逻辑电路可方便地实现进位传递，如图6.20所示。
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth]
+\foreach \x/\i in {0/3,27/2,54/1,81/0}{
+\draw (\x,0)rectangle++(5,10);\node at(\x+2.5,5){\&};
+\draw (\x+12,2.5)rectangle++(5,10);\node at(\x+14.5,7.5){\&};
+\draw[fill=white](\x-.7,5)circle(.7mm) (\x+11.3,7.5)circle(.7mm);
+\draw (\x-6,5)--(\x-1.4,5);\node[above] at(\x-5,10){$C_{\i}$};
+\draw(\x+5,7.5)--(\x+10.6,7.5);
+\draw(\x+5,2.5)--(\x+8,2.5)--(\x+8,-2)node[below]{$\bar d_{\i}$};
+\draw(\x+17,5)--(\x+20,5)--(\x+20,0)node[below]{$t_{\i}$};
+\draw(\x+17,10)--(\x+21,10);
+\draw(\x+21,10)--(\x+21,5);
+}
+\node[right]at(102,10){$C_{-1}$};
+\end{tikzpicture}
+\TSCaption{6.20}{四位串行进位链}
+\end{center}

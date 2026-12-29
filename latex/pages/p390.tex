@@ -1,0 +1,77 @@
+% Source printed 390; native visual transcription only.
+\TSPage{390}{9}{控制单元的功能}
+1. Intel 8085 的组成
+
+\TSRef{fig.9.12}{图 9.12}是 Intel 8085 的组成框图，其内部有 3 个 16 位寄存器，即 SP、PC 和增减地址锁存器 IDAL，11 个 8 位寄存器，即 B、C、D、E、H、L、IR、AC、暂存器 TR 以及地址缓冲寄存器 ABR 和地址数据缓冲寄存器 ADBR，以及一个 5 位的状态标志寄存器 FR。ALU 能实现 8 位算术运算和逻辑运算。控制单元的具体组成将在第 10 章讲述，图中的定时和控制（CU）能对外发出各种控制信号。8085 内还有中断控制和 I/O 控制，内部数据总线为 8 位。图中未标出 8085 片内的控制信号。
+\begin{center}
+\begin{tikzpicture}[x=8.7mm,y=7.5mm,font=\scriptsize,>=stealth,rg/.style={draw,minimum width=12.6mm,minimum height=4.8mm},bus/.style={double,->,double distance=1pt}]
+\draw[thick](0,4.8)--(13.9,4.8) (0,4.5)--(13.9,4.5);
+\node[anchor=south west]at(0,4.85){8 位内部数据总线};
+\node[rg,minimum width=31mm](int)at(5,5.8){中断控制};
+\node[rg,minimum width=17mm](io)at(10.1,5.8){I/O 控制};
+\draw[<->,double](int.south)--(5,4.8);\draw[<->,double](io.south)--(10.1,4.8);
+\foreach \x/\t in {3.15/{\overline{\mathrm{INTR}}},4.5/{RST5.5},5.9/{RST7.5}}{\draw[<-](\x,6.12)--(\x,7.1)node[above]{$\t$};}
+\draw[->](3.83,6.12)--(3.83,7.5)node[above]{INTA};
+\draw[<-](5.2,6.12)--(5.2,7.5)node[above]{RST6.5};\draw[<-](6.6,6.12)--(6.6,7.5)node[above]{TRAP};
+\draw[<-](9.55,6.12)--(9.55,6.95)node[above]{SID};\draw[->](10.65,6.12)--(10.65,6.95)node[above]{SOD};
+\foreach \n/\l/\x in {AC/AC(8)/1,TR/TR(8)/3.05,FR/FR(5)/5.15,IR/IR(8)/7.95}{
+\node[rg](\n)at(\x,3.75){\l};}
+\foreach \n/\x in {AC/1,TR/3.05,FR/5.15}{\draw[<->,double](\n.north)--(\x,4.5);}
+\draw[<-,double](IR.north)--(7.95,4.5);
+\draw (4.2,2.72)--(6.08,2.72)--(6.08,.95)--(4.2,.95)--(4.2,1.42)--(4.43,1.78)--(4.2,2.14)--cycle;
+\node at(5.15,1.83){ALU};
+\draw[->,double](AC.south)--(1,1.17)--(4.18,1.17);
+\draw[->,double](TR.south)--(3.05,2.38)--(4.18,2.38);
+\draw[->](5.42,3.43)--(5.42,2.72);\draw[<-](4.83,3.43)--(4.83,2.72);
+\draw[->,double](6.08,1.83)--(6.7,1.83)--(6.7,4.5);
+\node[rg,minimum height=14.5mm,align=center](dec)at(7.95,1.83){指令译码\\和\\机器周期\\编码};
+\draw[->,double](IR)--(dec);
+\draw[->,double](dec.south)--(7.95,.4);
+\draw(1.69,.4)rectangle(8.18,-1.48);\node at(4.935,-.22){定时和控制};
+\node at(4.935,-1.08){时钟\quad 控制\quad 状态\quad DMA\quad 复位};
+\foreach \y/\t in {.15/{+5 V},-.21/地,-.56/{$X_1$},-.91/{$X_2$}}
+ {\draw[->](1.1,\y)node[left]{\t}--(1.69,\y);}
+\foreach \i/\txt/\yd in {0/{CLK(out)}/-2.1,1/Ready/-2.82,2/{$\overline{\mathrm{RD}}$}/-2.1,3/{$\overline{\mathrm{WR}}$}/-2.45,4/ALE/-2.1,5/{$S_0$}/-2.45,6/{$S_1$}/-2.1,7/{$\mathrm{IO}/\overline{\mathrm M}$}/-2.45,8/HOLD/-2.93,9/HLDA/-2.1,10/{Reset in}/-2.55,11/{Reset out}/-2.1}{
+ \pgfmathsetmacro\x{2+\i*.53}
+ \ifnum\i=1 \draw[<-](\x,-1.48)--(\x,-1.95);\else
+ \ifnum\i=8 \draw[<-](\x,-1.48)--(\x,-1.95);\else
+ \ifnum\i=10 \draw[<-](\x,-1.48)--(\x,-1.95);\else
+ \draw[->](\x,-1.48)--(\x,-1.95);\fi\fi\fi
+ \ifdim\yd pt<-2.11pt\draw[gray](\x,-1.98)--(\x,\yd);\fi\node[anchor=north,fill=white,inner sep=0.5pt]at(\x,\yd){\txt};}
+\draw (9.5,4.04)rectangle(11.55,.95);
+\foreach \y in {3.52,3.0,2.48,1.96,1.44}{\draw(9.5,\y)--(11.55,\y);}
+\draw(10.525,4.04)--(10.525,2.48);
+\foreach \y/\l/\r in {3.79/B(8)/C(8),3.26/D(8)/E(8),2.74/H(8)/L(8)}{\node at(10.0,\y){\l};\node at(11.03,\y){\r};}
+\foreach \y/\l in {2.22/SP(16),1.7/PC(16),1.18/IDAL(16)}\node at(10.525,\y){\l};
+\draw[<->,double](10.525,4.04)--(10.525,4.5);
+\node[rg](abr)at(10.525,-.91){ABR(8)};\node[rg](adbr)at(12.86,-.91){ADBR(8)};
+\draw[->,double](10.52,.95)--(10.52,-.56);
+\draw[->,double](10.74,.95)--(10.74,.7)--(12.45,.7)--(12.45,-.56);
+\draw[<->,double](13.15,-.56)--(13.15,4.5);
+\draw[->,double](abr.south)--(10.525,-1.86);\node[below,align=center]at(10.525,-1.86){$A_{15}$--$A_8$\\地址总线};
+\draw[<->,double](adbr.south)--(12.86,-1.86);\node[below,align=center]at(12.86,-1.86){$\mathrm{AD}_7$--$\mathrm{AD}_0$\\地址/数据总线};
+\end{tikzpicture}
+\end{center}
+\TSCaption{9.12}{Intel 8085 的组成框图}
+
+2. Intel 8085 的外部信号
+
+8085 芯片引脚图如\TSRef{fig.9.13}{图 9.13}所示，共 40 根引脚。外部信号分以下几类。
+
+（1）地址和数据信号
+
+\ding{172} $A_{15}\sim A_8$（出）：16 位地址的高 8 位。
+
+\ding{173} $\mathrm{AD}_7\sim\mathrm{AD}_0$（入/出）：16 位地址的低 8 位或 8 位数据，它们共用相同的引脚。
+
+\ding{174} SID（入）：串行输入。
+
+\ding{175} SOD（出）：串行输出。
+
+（2）定时和控制信号
+
+\ding{172} CLK（出）：系统时钟，每周期代表一个 $T$ 状态。
+
+\ding{173} $X_1,X_2$（入）：来自外部晶体或其他设备，以驱动内部的时钟发生器。
+
+\ding{174} ALE（出）：地址暂存使能信号，在机器周期的第一个时钟周期产生，使外围芯片保

@@ -1,0 +1,64 @@
+\begin{tikzpicture}[x=.89cm,y=.78cm,font=\small,>=stealth]
+\begin{scope}
+\draw[->](0,0)--(10.7,0)node[below]{$t$};\draw[dashed](0,.28)--(0,-3.35);
+\node[left]at(0,0){主存工作时间};
+\node[align=center,left]at(0,-1.18){CPU控制\\并使用主存};
+\node[align=center,left]at(0,-2.86){DMA控制\\并使用主存};
+\draw[dashed](3.66,-.48)--(3.66,-3.35)(8.1,-.48)--(8.1,-3.35);
+\draw[thick](0,-1.18)--(3.66,-1.18)(8.1,-1.18)--(10.7,-1.18);
+\draw[<->](3.66,-1.18)--(8.1,-1.18)node[midway,fill=white,inner sep=2pt]{CPU不执行程序};
+\draw[<->](0,-2.86)--(3.66,-2.86)node[midway,fill=white,inner sep=2pt]{DMA不工作};
+\draw[thick](3.66,-2.86)--(8.1,-2.86);\node[right]at(8.1,-2.86){DMA不工作};
+\draw[<->](3.66,-3.37)--(8.1,-3.37)node[midway,above]{DMA工作};
+\node at(5.35,-4.22){（a）停止 CPU 访问主存};
+\end{scope}
+\begin{scope}[shift={(0,-5.55)}]
+\draw[->](0,0)--(10.7,0)node[below]{$t$};\draw[dashed](0,.28)--(0,-3.35);
+\node[left]at(0,0){主存工作时间};
+\node[align=center,left]at(0,-1.28){CPU控制\\并使用主存};
+\node[align=center,left]at(0,-2.82){DMA控制\\并使用主存};
+\foreach \x in {0,1.9,2.88,3.87,5.77,6.75,8.68}{\draw[thick](\x,-1.28)--++(.91,0);}
+\foreach \x in {.99,4.85,7.74}{\draw[thick](\x,-2.82)--++(.91,0);}
+\node at(5.35,-4.15){（b）周期挪用};
+\end{scope}
+\begin{scope}[shift={(0,-11.02)}]
+\draw[->](0,0)--(10.7,0)node[below]{$t$};\draw[dashed](0,.28)--(0,-10.2);
+\node[left]at(0,0){主存工作时间};
+\node[align=center,left]at(0,-1.28){DMA控制\\并使用主存};
+\node[align=center,left]at(0,-2.8){CPU控制\\并使用主存};
+\foreach \k in {0,...,4}{
+\draw[dashed]({2*\k},-.75)--({2*\k},-3.35);
+\draw[thick]({2*\k},-1.28)--++(.92,0);
+\draw[thick]({2*\k+1.08},-2.8)--++(.92,0);}
+\draw[dashed](10,-.75)--(10,-3.35);
+\node[left]at(0,-4.95){CPU工作周期};
+\node[left]at(0,-5.97){C$_1$};
+\node[left]at(0,-7.0){C$_2$};
+\draw(0,-4.95)--(.82,-4.95)--(.82,-4.38)--(7.43,-4.38)--(7.43,-4.95)--(8.5,-4.95);
+\draw[<->](.82,-4.95)--(7.43,-4.95)node[midway,above]{1.2 $\mu$s};
+\draw(0,-5.97)--(.82,-5.97)--(.82,-5.4)--(4.12,-5.4)--(4.12,-5.97)--(8.5,-5.97);
+\draw[<->](.82,-5.97)--(4.12,-5.97)node[midway,above]{600 ns};
+\draw(0,-7)--(4.12,-7)--(4.12,-6.42)--(7.43,-6.42)--(7.43,-7)--(8.5,-7);
+\draw[<->](4.12,-7)--(7.43,-7)node[midway,above]{600 ns};
+\node[left]at(0,-7.84){地址和控制总线};
+\node[align=center,left]at(0,-9.04){数据总线\\（写）};
+\node[align=center,left]at(0,-10.40){数据总线\\（读）};
+\foreach \y/\starts/\ends in {-7.84/{.82,4.12}/{4.12,7.43},-9.04/{2.10,5.51}/{4.12,7.43},-10.4/{2.56,6.05}/{4.12,7.43}}{
+\draw(0,{\y+.29})--(.62,{\y+.29})--(1.02,{\y-.29})(0,{\y-.29})--(.62,{\y-.29})--(1.02,{\y+.29});
+\ifdim\y pt=-7.84pt\else
+\pgfmathsetmacro{\rightFirst}{\y<-9?2.56:2.10}
+\pgfmathsetmacro{\rightMid}{\y<-9?6.05:5.51}
+\filldraw[fill=gray!22](.82,\y)--(1.02,{\y+.29})--({\rightFirst-.20},{\y+.29})--(\rightFirst,\y)--({\rightFirst-.20},{\y-.29})--(1.02,{\y-.29})--cycle;
+\filldraw[fill=gray!22](4.12,\y)--(4.32,{\y+.29})--({\rightMid-.20},{\y+.29})--(\rightMid,\y)--({\rightMid-.20},{\y-.29})--(4.32,{\y-.29})--cycle;
+\fi
+\foreach \l [count=\j] in \starts {
+\ifnum\j=1\def\r{4.12}\def\t{DMA}\else\def\r{7.43}\def\t{CPU}\fi
+\draw(\l,\y)--({\l+.20},{\y+.29})--({\r-.20},{\y+.29})--(\r,\y)--({\r-.20},{\y-.29})--({\l+.20},{\y-.29})--cycle;
+\node at({(\l+\r)/2},\y){\t};
+}
+\draw(7.43,\y)--(7.63,{\y+.29})--(8.5,{\y+.29})(7.43,\y)--(7.63,{\y-.29})--(8.5,{\y-.29});
+}
+\node at(1.46,-9.7){无效区};
+\node at(5.35,-11.63){（c）DMA与CPU交替访问};
+\end{scope}
+\end{tikzpicture}

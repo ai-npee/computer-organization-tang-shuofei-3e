@@ -1,0 +1,14 @@
+\TSPage{84}{4}{存储器}
+\begin{center}
+\input{figures/fig-p084-01.tex}
+\TSCaption{4.21}{16 K$\times$1 位 4116 动态 RAM 存储矩阵示意图}
+\end{center}
+\noindent $\overline{\mathrm{CAS}}$ 滞后于 $\overline{\mathrm{RAS}}$ 的时间必须要超过其规定值。
+
+\par\hspace{2em}\textbullet\enspace $\overline{\mathrm{RAS}}$ 和 $\overline{\mathrm{CAS}}$ 正、负电平的宽度应大于规定值，以保证芯片内部正常工作。
+
+\par\hspace{2em}\textbullet\enspace 行地址对 $\overline{\mathrm{RAS}}$ 的下降沿以及列地址对 $\overline{\mathrm{CAS}}$ 的下降沿应有足够的地址建立时间和地址保持时间，以确定行、列地址均能准确写入芯片。
+
+1）读时序
+
+在读工作方式时（写允许 $\overline{\mathrm{WE}}=1$），读工作周期是指动态 RAM 完成一次“读”所需的最短时间 $t_{\mathrm{CRD}}$，也是 $\overline{\mathrm{RAS}}$ 的一个周期。如 \TSRef{fig.4.22}{图 4.22} 所示，为了确保读出数据无误，必须要求写允许 $\overline{\mathrm{WE}}=1$ 在列地址送入前（即 $\overline{\mathrm{CAS}}$ 下降沿到来前）建立，而 $\overline{\mathrm{WE}}=1$ 的撤除应在 $\overline{\mathrm{CAS}}$ 失效后（即 $\overline{\mathrm{CAS}}$ 上升沿后）；还要求读出数据应在 $\overline{\mathrm{RAS}}$ 有效后一段时间 $t_{\mathrm{a\overline{RAS}}}$ 且 $\overline{\mathrm{CAS}}$ 有效后一段时间 $t_{\mathrm{a\overline{CAS}}}$ 时出现，而数据有效的撤除时间应在 $\overline{\mathrm{CAS}}$ 失效后一段时间 $t_{\mathrm{h\overline{CAS}-OUT}}$。

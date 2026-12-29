@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=.82cm,y=.67cm,every node/.style={font=\small,inner sep=1pt},b/.style={draw,align=center}]
+\draw(.5,5.30)rectangle(.83,8.94);\draw(-.7,5.3)rectangle(1.08,5.1);
+\foreach \y in{5.82,6.32,6.82,7.32,7.82,8.32}{\draw(-1.0,\y)--(3.5,\y);\draw(2.51,\y-.09)rectangle(2.87,\y+.09);\draw(2.87,\y-.09)--(3.10,\y+.18)--(4.35,\y+.18);\draw(2.87,\y+.09)--(3.10,\y-.18)--(4.35,\y-.18);}
+\draw[decorate,decoration={brace,mirror,amplitude=5pt}](-1.03,8.32)--(-1.03,5.82)node[left=7pt,midway,align=center]{磁\\盘\\组};
+\draw[fill=white](4.35,5.74)rectangle(5.3,8.40);\foreach \y in{5.62,8.52}{\foreach \x in{4.55,5.08}{\draw(\x,\y)circle(.10);}}
+\draw(4.17,8.98)--(4.17,8.62)--(5.52,8.62)--(5.52,8.98);\draw(4.17,5.24)--(4.17,5.5)--(5.52,5.5)--(5.52,5.24);
+\node at(-1.1,9.28){磁盘};\draw(-.8,9.10)--(.02,8.32);\node at(1.6,9.28){主轴};\draw(1.45,9.10)--(.66,8.94);\node at(3.14,9.28){磁头};\draw(3.14,9.10)--(2.69,8.32);
+\node[below]at(-.7,5.04){传动机构};\node[below]at(3.72,5.56){读/写臂};
+\node[b,minimum width=1.35cm,minimum height=.8cm](coil)at(6.75,7.1){音圈\\电机};\draw(5.3,7.1)--(coil.west);
+\draw(0,1.84)rectangle(5.51,4.1);
+\node[b,minimum width=1.53cm,minimum height=.81cm](pos)at(1.17,3.15){位置检测\\定位驱动};\node[b,minimum width=1.48cm,minimum height=.81cm](ctl)at(3.11,3.15){模拟控制};\node[b,minimum height=.81cm,minimum width=.65cm](amp)at(4.62,3.15){放\\大};
+\draw[->](-.62,3.15)--(pos.west)node[left,pos=0,align=right]{由磁盘控制\\器送来的目\\标磁道信号};\draw[->](pos.east)--(ctl.west);\draw[->](ctl.east)--(amp.west);
+\draw[->](amp.east)--(8.66,3.15)--(8.66,8.42)--(6.75,8.42)--(coil.north);
+\draw[dashed,->](2.69,5.82)--(2.69,4.62)--(1.17,4.62)--(pos.north);
+\draw[dashed,->](coil.east)--(7.97,7.1)--(7.97,4.62)--(3.11,4.62)--(ctl.north);
+\node[align=center]at(8.29,6.20){测\\速\\输\\出};\node at(2.75,2.22){闭环自动控制系统};
+\end{tikzpicture}

@@ -1,0 +1,27 @@
+\begin{tikzpicture}[x=.83cm,y=.73cm,every node/.style={font=\small,inner sep=1pt},b/.style={draw,align=center}]
+\draw(0,7.4)--(14.5,7.4);\draw(0,6.91)--(14.5,6.91);\node at(7.25,7.15){地址总线};
+\draw(0,0)--(14.5,0);\draw(0,-.51)--(14.5,-.51);\node at(7.25,-.25){数据总线};
+\node[b,minimum width=.95cm,minimum height=4.25cm,align=center](mem)at(.6,3.28){主\\[3ex]存};
+\node[b,minimum width=.95cm,minimum height=4.25cm](cpu)at(13.9,3.28){CPU};
+\draw[double,<-](mem.north)--(.6,6.91);\draw[double,->](cpu.north)--(13.9,6.91);
+\draw[double,<->](mem.south)--(.6,0);\draw[double,<->](cpu.south)--(13.9,0);
+\draw(9.25,5.8)rectangle(13.03,6.38);\draw(11.14,5.8)--(11.14,6.38);
+\node at(10.2,6.09){块号};\node at(12.08,6.09){块内地址};\node[left]at(9.25,6.09){主存地址};
+\draw[double,->](11.14,6.91)--(11.14,6.38);
+\node[b,minimum width=1.8cm,minimum height=1.3cm](map)at(10.5,4.38){主存-Cache\\地址映射\\变换机构};
+\draw[->](10.5,5.8)--(map.north);
+\node[b,diamond,aspect=1.55,inner sep=0pt,minimum width=1.65cm](hit)at(8.05,4.38){命中?};
+\node[b,diamond,aspect=1.55,inner sep=0pt,minimum width=1.65cm](room)at(5.8,4.38){可装进?};
+\node[b,minimum width=1.48cm,minimum height=1.3cm](rep)at(3.45,4.38){Cache\\替换机构};
+\draw[->](map.west)--(hit.east);\draw[->](hit.west)--(room.east)node[midway,above]{N};\draw[->](room.west)--(rep.east)node[midway,above]{N};
+\draw[dashed,->](rep.west)--(1.18,4.38)node[above=4pt,midway,align=center,font=\scriptsize]{访问主存\\替换 Cache};
+\draw[dashed,->](room.south)--(5.8,2.98)--(1.18,2.98)node[above,midway]{访问主存装入 Cache};\node at(5.99,3.35){Y};
+\draw(10.07,2.04)rectangle(13.03,2.62);\draw(11.14,2.04)--(11.14,2.62);\node at(10.6,2.32){块号};\node at(12.08,2.32){块内地址};\node[above left,font=\scriptsize]at(10.07,2.3){Cache 地址};
+\draw[->](12.08,5.8)--(12.08,2.62);
+\draw[->](map.south)--(10.5,2.62);
+\draw[dashed,->](hit.south)--(8.05,2.98)--(10.5,2.98); \node at(8.28,3.35){Y};
+\node[b,minimum width=2.14cm,minimum height=.94cm](cache)at(7.23,1.43){Cache 存储体};
+\draw[->](10.07,2.32)--(7.23,2.32)--(cache.north);
+\draw[double,<->](cache.west)--(1.18,1.43)node[above,midway]{直接通路};
+\draw[double,<->](cache.south)--(7.23,0);
+\end{tikzpicture}

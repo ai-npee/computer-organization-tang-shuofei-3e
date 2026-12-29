@@ -1,0 +1,18 @@
+\TSPage{90}{4}{存储器}
+3. EPROM
+
+EPROM 是一种可擦除可编程只读存储器。它可以由用户对其所存信息作任意次的改写。目前用得较多的 EPROM 是由浮动栅雪崩注入型 MOS 管构成的，又称 FAMOS 型 EPROM，如 \TSRef{fig.4.30}{图 4.30} 所示。
+\begin{center}
+\input{figures/fig-p090-01.tex}
+\TSCaption{4.30}{N 型沟道浮动栅 MOS 电路}
+\end{center}
+
+图中所示的 N 型沟道浮动栅 MOS 电路，在漏端 D 加上正电压（如 25 V、50 ms 宽的正脉冲），便会形成一个浮动栅，它阻止源 S 与漏 D 之间的导通，致使此 MOS 管处于“0”状态。若对 D 端不加正电压，则不能形成浮动栅，此 MOS 管便能正常导通，呈“1”状态。由此，用户可按需要对不同位置的 MOS 管 D 端施正电压或不施正电压，便制成了用户所需的 ROM。一旦用户需重新改变其状态，可用紫外线照射，驱散浮动栅，再按需要将不同位置的 MOS 管 D 端重新置于正电压，又得出新状态的 ROM，故称之为 EPROM。
+
+\TSRef{fig.4.31}{图 4.31} 为 2716 型 EPROM 的逻辑图和引脚图。
+\begin{center}
+\input{figures/fig-p090-02.tex}
+\TSCaption{4.31}{2716 型 EPROM 逻辑图及引脚图}
+\end{center}
+
+这类芯片的外引脚除地址线、数据线外，还有两个电源引出头 $V_{\mathrm{CC}}$ 和 $V_{\mathrm{PP}}$。其中 $V_{\mathrm{CC}}$ 接 $+5$ V；$V_{\mathrm{PP}}$ 平时接 $+5$ V，当其接 $+25$ V 时用来完成编程。$V_{\mathrm{SS}}$ 为地。$\overline{\mathrm{CS}}$ 为片选端，读出时为低电平，编程

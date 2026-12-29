@@ -1,0 +1,30 @@
+\begin{tikzpicture}[x=.80cm,y=.80cm,font=\small,>=stealth,n/.style={draw,align=center,minimum height=.63cm,inner sep=3pt}]
+\node[n,minimum width=1.9cm](m)at(7.25,9){主存};
+\node[n,minimum width=1.9cm](mc)at(7.25,7.9){存控};
+\draw(m)--(mc);
+\foreach \x/\num in {3.25/1,6.0/2,8.75/3,11.5/4}{
+\node[n,minimum width=1.95cm](cp\num)at(\x,6.3){处理机 \num\\（或通道 \num）};
+\draw[->](mc.south)--(cp\num.north);}
+\node[n,minimum width=1.95cm](t1)at(.5,4.9){磁带控制器};
+\node[n,minimum width=1.95cm](t2)at(3.25,4.9){磁带控制器};
+\draw[<->](t2)--(cp1);\draw[->](cp1.south west)to[out=210,in=20](t1.north east);
+\node[n,minimum width=1.95cm](pr)at(6,4.65){打印机和\\卡片阅读机\\的控制器};
+\node[n,minimum width=1.95cm](di)at(8.75,4.9){磁盘控制器};
+\draw[<->](cp2)--(pr);\draw[<->](cp3)--(di);\draw[<->](cp4.south)--++(0,-.8);
+\foreach \x/\tn in {.5/t1,3.25/t2}{
+\draw[->]({\x-.82},1.15)--({\x-.82},2.0);
+\draw[->]({\x-.82},2.55)--({\x-.82},4.5);
+\node at({\x-.82},2.27){$\vdots$};
+\foreach \y/\lab in {3.25/1,2.65/2,1.15/$n$}{
+\node[n,minimum width=1.35cm,minimum height=.47cm](dev)at({\x+.36},\y){磁带机 \lab};
+\draw[->]({\x-.82},\y)--(dev.west);
+}}
+\draw[->](5.18,2.55)--(5.18,3.75);\draw (5.18,1.15)--(5.18,1.95);
+\node at(5.18,2.27){$\vdots$};
+\foreach \y/\lab in {3.25/{行式打印机1},2.65/{行式打印机2},1.15/卡片阅读机}{
+\node[n,minimum width=1.95cm,minimum height=.47cm](dev)at(6.65,\y){\lab};
+\draw[->](5.18,\y)--(dev.west);}
+\draw[->](8.56,2.55)--(8.56,4.55);\draw (8.56,1.15)--(8.56,1.95);\node at(8.56,2.27){$\vdots$};
+\foreach \yy in {2.7,3.0,3.3}{\draw[->](8.56,\yy)--(9.18,\yy);}
+\draw[decorate,decoration={brace,amplitude=3pt}](9.33,3.38)--(9.33,2.62)node[right,midway=3pt]{去磁盘};
+\end{tikzpicture}

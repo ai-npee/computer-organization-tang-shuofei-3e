@@ -1,0 +1,53 @@
+% Source printed 420; native visual transcription only.
+\TSPage{420}{10}{控制单元的设计}
+\TSTableCaption{10.4}{例 10.7 表格}
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\fill[black!12](0,0)rectangle(153,-13.5);
+\draw[thick](0,0)--(153,0) (0,-48.5)--(153,-48.5);
+\draw(25.5,0)--(25.5,-48.5) (25.5,-6.7)--(153,-6.7) (0,-13.5)--(153,-13.5);
+\node at(12.75,-6.75){微指令};\node at(89.25,-3.35){激活的控制信号};
+\foreach \i/\l in {1/a,2/b,3/c,4/d,5/e,6/f,7/g,8/h,9/i,10/j}{\node at({25.5+12.75*(\i-.5)},-10.1){\l};}
+\foreach \i in {1,...,9}{\draw({25.5+12.75*\i},-6.7)--({25.5+12.75*\i},-48.5);}
+\foreach \r/\cols in {1/{1,3,5,7,9},2/{1,2,4,6,8,10},3/{1,4,5,6},4/{1},5/{1,4,10}}{
+\node at(12.75,{-13.5-7*(\r-.5)}){$\mathrm I_{\r}$};
+\foreach \i in \cols{\node at({25.5+12.75*(\i-.5)},{-13.5-7*(\r-.5)}){$\checkmark$};}
+\draw(0,{-13.5-7*\r})--(153,{-13.5-7*\r});}
+\end{tikzpicture}
+\end{center}
+\end{question}
+\begin{answer}{c10.ex.007}{example}
+\TSAnswer{}由\TSRef{tab.10.4}{表 10.4}可见，控制信号 c、g、i 仅在微指令 $\mathrm I_1$ 同时出现，可合并用 1 位控制字段表示。控制信号 b、h 仅在微指令 $\mathrm I_2$ 中同时出现，也可合并用 1 位控制字段表示。这样 10 个控制信号 a～j 可压缩到 7 个，其格式如\TSRef{fig.10.18}{图 10.18}所示。
+\begin{center}
+\begin{tikzpicture}[x=10mm,y=1mm,font=\small]
+\draw(0,0)rectangle(7,9);
+\foreach \i in {1,...,6}{\draw(\i,0)--(\i,9);}
+\foreach \i/\l in {1/a,2/bh,3/cgi,4/d,5/e,6/f,7/j}{\node at(\i-.5,4.5){\l};\node[below]at(\i-.5,0){\i};}
+\end{tikzpicture}
+\end{center}
+\TSCaption{10.18}{例 10.7 压缩后的微指令控制字段}
+\end{answer}
+
+\TSExerciseHead{10}{420}
+\begin{question}{c10.hw.001}{exercise}
+\TSQuestion{c10.hw.001}{10.1} 假设响应中断时，要求将程序断点存在堆栈内，并且采用软件方法寻找中断服务程序的入口地址，试写出中断隐指令的微操作及节拍安排。
+\end{question}
+\begin{question}{c10.hw.002}{exercise}
+\TSQuestion{c10.hw.002}{10.2} 写出完成下列指令的微操作及节拍安排（包括取指操作）。
+
+（1）指令“ADD $R_1$，X”完成将 $R_1$ 寄存器的内容和主存 X 单元的内容相加结果存于 $R_1$ 的操作。
+
+（2）指令“ISZ X”完成将主存 X 单元的内容增 1，并根据其结果若为 0，则跳过下一条指令执行。
+\end{question}
+\begin{question}{c10.hw.003}{exercise}
+\TSQuestion{c10.hw.003}{10.3} 按序写出下列程序所需的全部微操作命令及节拍安排。
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\fill[black!12](0,0)rectangle(153,-8);
+\draw[thick](0,0)--(153,0)(0,-43)--(153,-43);\draw(64.5,0)--(64.5,-43);
+\node at(32.25,-4){指令地址};\node at(108.75,-4){指\qquad 令};
+\draw(0,-8)--(153,-8);
+\foreach \r/\a/\op in {1/300/{LDA\quad306},2/301/{ADD\quad307},3/302/{BAN\quad304},4/303/{STA\quad305},5/304/STP}{\node at(32.25,{-8-7*(\r-.5)}){\a};\node at(108.75,{-8-7*(\r-.5)}){\op};\draw(0,{-8-7*\r})--(153,{-8-7*\r});}
+\end{tikzpicture}
+\end{center}
+\end{question}

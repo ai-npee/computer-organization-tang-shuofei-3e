@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1.0cm,y=.93cm,every node/.style={font=\small},b/.style={draw,align=center,minimum height=2.28cm}]
+\draw (0,0) rectangle(5.2,3);
+\node[b,minimum width=.9cm] at(.65,1.5){译\\码\\驱\\动};
+\node[b,minimum width=2.35cm]at(2.6,1.5){存\\储\\矩\\阵};
+\node[b,minimum width=.9cm]at(4.56,1.5){读\\写\\电\\路};
+\foreach \y in {2.7,2.4,1.15,.92}{\draw[->](-.8,\y)--(0,\y);\draw[<->](5.2,\y)--(6,\y);}
+\node at(-.45,1.78){$\vdots$};\node at(5.62,1.78){$\vdots$};
+\draw[decorate,decoration={brace,mirror,amplitude=4pt}](-.8,2.7)--(-.8,.92) node[left=8pt,midway,align=center]{地\\址\\线};
+\draw[decorate,decoration={brace,amplitude=4pt}](6,2.7)--(6,.92) node[right=8pt,midway,align=center]{数\\据\\线};
+\draw[->](-.8,.5)--(0,.5)node[left,pos=0]{片选线};
+\draw[<-](5.2,.5)--(6,.5)node[right]{读/写控制线};
+\end{tikzpicture}

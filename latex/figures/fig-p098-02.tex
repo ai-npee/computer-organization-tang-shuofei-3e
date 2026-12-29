@@ -1,0 +1,6 @@
+\begin{tikzpicture}[x=.49cm,y=.52cm,every node/.style={font=\small,inner sep=1pt}]
+\foreach \x/\t in{0/{A_{19}},1/{\cdots},3/{A_{16}},4/{A_{15}},5/{\cdots},7/{A_{12}},8/{A_{11}},9/{\cdots},11/{A_8},12/{A_7},13/{\cdots},15/{A_4},16/{A_3},17/{\cdots},19/{A_0}}{\node at(\x,0){$\t$};}
+\foreach \x in{0,...,19}{\node at(\x,-1){1};\node at(\x,-3){\ifnum\x<4 1\else 0\fi};}
+\node at(0,-2){$\cdots$};
+\draw[decorate,decoration={brace,amplitude=4pt}](19.43,-1)--(19.43,-3)node[midway,right=6pt,align=left]{64 K$\times$8 位 ROM，\\其中 1 片 32 K$\times$8 位（奇）\\1 片 32 K$\times$8 位（偶）};
+\end{tikzpicture}

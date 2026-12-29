@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=.95cm,y=.88cm,every node/.style={font=\small,inner sep=1pt}]
+\node[left]at(0,4.5){A};\node[left]at(0,3.25){$\overline{\mathrm{CS}}$};\node[left]at(0,2.0){$\overline{\mathrm{WE}}$};\node[left]at(0,.75){$\mathrm D_{\rm OUT}$};\node[left]at(0,-.5){$\mathrm D_{\rm IN}$};
+\draw(0,4.75)--(.2,4.75)--(1.45,4.25)--(8.75,4.25)--(10,4.75)--(10.55,4.75);
+\draw(0,4.25)--(.2,4.25)--(1.45,4.75)--(8.75,4.75)--(10,4.25)--(10.55,4.25);
+\foreach \y in{3.5,2.25}{\draw(0,\y)--(2.55,\y)--(3.04,\y-.52)--(7.24,\y-.52)--(7.65,\y)--(10.55,\y);\fill[pattern=north east lines](0,\y-.52)rectangle(2.55,\y);\fill[pattern=north east lines](7.65,\y-.52)rectangle(10.55,\y);}
+\draw (.3,1)--(3.55,1)--(4.05,.73);\draw(.3,.48)--(3.55,.48)--(4.05,.73)--(10.55,.73);
+\fill[pattern=north east lines](4.05,.48)rectangle(10.55,1);
+\draw (.3,-.75)--(4.95,-.75)--(5.68,-.25)--(10.55,-.25);\draw(.3,-.25)--(4.95,-.25)--(5.68,-.75)--(10.55,-.75);
+\fill[pattern=north east lines](.3,-.75)rectangle(4.95,-.25);\fill[pattern=crosshatch](9.25,-.75)rectangle(10.55,-.25);
+\draw(.82,5.48)--(.82,2.7)node[above,pos=0]{地址有效};\draw(9.38,5.48)--(9.38,3.3)node[above,pos=0]{地址失效};
+\draw[<->](.82,4.98)--(9.38,4.98)node[midway,above]{$t_{\rm WC}$};
+\draw(2.75,3.88)--(2.75,2.02);\draw(7.45,3.88)--(7.45,-.12);
+\draw[<->](.82,3.72)--(2.75,3.72)node[above,midway]{$t_{\rm AW}$};\draw[<->](2.75,3.72)--(7.45,3.72)node[above,midway]{$t_{\rm W}$};\draw[<->](7.45,3.72)--(9.38,3.72)node[midway,above]{$t_{\rm WR}$};
+\draw(4.05,2.48)--(4.05,.33);\draw[<->](2.75,2.53)--(4.05,2.53)node[above,midway]{$t_{\rm DTW}$};
+\draw(5.68,1.14)--(5.68,-1.04);\draw(9.25,1.46)--(9.25,-.14);
+\draw[<->](5.68,.04)--(7.45,.04)node[above,midway]{$t_{\rm DW}$};
+\draw[<->](7.45,.04)--(9.25,.04)node[above,midway]{$t_{\rm DH}$};
+\end{tikzpicture}

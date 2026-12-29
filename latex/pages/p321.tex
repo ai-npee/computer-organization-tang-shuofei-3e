@@ -1,0 +1,34 @@
+\TSPage{321}{7}{指令系统}
+\begin{center}
+\input{figures/cn4-bitfields.tex}
+\begin{tikzpicture}[font=\footnotesize,x=.24cm,y=.57cm]
+\CNFieldRow{0}{2}{16/OP-CODE}\node[anchor=east]at(-.5,.4){(a)};
+\CNFieldRow{-2.1}{2}{10/OP-CODE,6/目的地址}\node[anchor=east]at(-.5,-1.7){(b)};
+\CNFieldRow{-4.2}{2}{4/OP,6/源地址,6/目的地址}\node[anchor=east]at(-.5,-3.8){(c)};
+\CNFieldRow{-6.3}{2}{10/OP,6/目的地址,16/存储器地址}\node[anchor=east]at(-.5,-5.9){(d)};
+\CNFieldRow{-8.4}{2}{4/OP,6/源地址,6/目的地址,16/存储器地址 1,16/存储器地址 2}\node[anchor=east]at(-.5,-8){(e)};
+\end{tikzpicture}
+\TSCaption{7.20}{PDP-11 五种指令格式}
+\end{center}
+寄存器-寄存器型、寄存器-存储器型和存储器-存储器型。
+
+PDP-11 指令系统和寻址方式比较复杂，既增加了硬件的价格，又增加了编程的复杂度，但好处是能编出非常高效的程序。
+
+3. IBM 360
+
+IBM 360 属于系列机。所谓系列机，是指其基本指令系统相同，基本体系结构相同的一系列计算机。IBM 370 对 IBM 360 是完全向上兼容的。所以 IBM 370 可看作 IBM 360 的扩展、延伸或改进。
+
+IBM 360 是32位机器，按字节寻址，并可支持多种数据类型，如字节、半字、字、双字（双精度实数）、压缩十进制数、字符串等。在 CPU 中有16个32位通用寄存器（用户可选定任一个寄存器作为基址寄存器 BR 或变址寄存器 IX），4个双精度（64位）浮点寄存器。指令字长有16位、32位、48位三种，如图7.21所示。
+\begin{center}
+\input{figures/cn4-bitfields.tex}
+\begin{tikzpicture}[font=\small,x=.215cm,y=.61cm,>=stealth]
+\foreach \x in {0,16,32,48}{\draw(\x,1.25)--(\x,2.1);}
+\foreach \x/\a/\b/\t in {8/0/16/第一个半字,24/16/32/第二个半字,40/32/48/第三个半字}{\draw[<->](\a,1.5)--(\b,1.5);\node at(\x,1.92){\t};}
+\CNFieldRow{0}{2}{8/OP,4/$R_1$,4/$R_2$}\node[anchor=east,align=center]at(-.5,.4){RR\\格式};
+\CNFieldRow{-2.0}{2}{8/OP,4/$R_1$,4/X,4/B,12/D}\node[anchor=east,align=center]at(-.5,-1.6){RX\\格式};
+\CNFieldRow{-4.0}{2}{8/OP,4/$R_1$,4/$R_3$,4/B,12/D}\node[anchor=east,align=center]at(-.5,-3.6){RS\\格式};
+\CNFieldRow{-6.0}{2}{8/OP,8/I,4/B,12/D}\node[anchor=east,align=center]at(-.5,-5.6){SI\\格式};
+\CNFieldRow{-8.0}{2}{8/OP,8/L,4/$B_1$,12/$D_1$,4/$B_2$,12/$D_2$}\node[anchor=east,align=center]at(-.5,-7.6){SS\\格式};
+\end{tikzpicture}
+\TSCaption{7.21}{IBM 360/370 指令格式}
+\end{center}

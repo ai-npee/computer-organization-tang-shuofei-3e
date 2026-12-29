@@ -1,0 +1,48 @@
+\TSPage{251}{6}{计算机的运算方法}
+\noindent 后加上$[-x]_{\text{补}}$进行校正，也称校正法，用递推公式表示如下：
+\begin{equation*}
+\left.
+\begin{aligned}
+{}[z_0]_{\text{补}}&=0\\
+{}[z_1]_{\text{补}}&=2^{-1}(y_n[x]_{\text{补}}+[z_0]_{\text{补}})\\
+{}[z_2]_{\text{补}}&=2^{-1}(y_{n-1}[x]_{\text{补}}+[z_1]_{\text{补}})\\
+&\vdots\\
+{}[z_i]_{\text{补}}&=2^{-1}(y_{n-i+1}[x]_{\text{补}}+[z_{i-1}]_{\text{补}})\\
+&\vdots\\
+{}[z_n]_{\text{补}}&=2^{-1}(y_1[x]_{\text{补}}+[z_{n-1}]_{\text{补}})\\
+{}[x\cdot y]_{\text{补}}&=[z_n]_{\text{补}}+[-x]_{\text{补}}
+\end{aligned}\right\}\tag{6.13}\label{eq.6.13}
+\end{equation*}
+比较式（6.13）与式（6.11）可见，乘数为负的补码乘法与乘数为正时类似，只需最后加上一项校正项$[-x]_{\text{补}}$即可。
+
+\begin{question}{c06.ex.019}{example}
+\TSExample{c06.ex.019}{6.19} 已知$[x]_{\text{补}}=1.0101,[y]_{\text{补}}=0.1101$，求$[x\cdot y]_{\text{补}}$。
+\end{question}
+\begin{answer}{c06.ex.019}{example}
+\TSAnswer{} 因为乘数$y>0$，所以按原码一位乘的算法运算，只是在相加和移位时按补码规则进行，如表6.13所示。考虑到运算时可能出现绝对值大于1的情况（但此刻并不是溢出），故部分积和被乘数取双符号位。
+\TSTableCaption{6.13}{例6.19的运算过程}
+\begin{center}\renewcommand{\arraystretch}{1.23}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.23\linewidth}|>{\raggedright\arraybackslash\hspace{8mm}}p{.19\linewidth}|X}\hline
+\rowcolor{gray!20}部分积&\multicolumn{1}{c|}{乘数}&\centering\arraybackslash 说\qquad 明\\\hline
+$00.\ 0\ 0\ 0\ 0$&$1\ 1\ 0\ \underline1$&初值$[z_0]_{\text{补}}=0$\\
+$+11.\ 0\ 1\ 0\ 1$&&$y_4=1,+[x]_{\text{补}}$\\\hline
+$11.\ 0\ 1\ 0\ 1$&&\\
+$11.\ 1\ 0\ 1\ 0$&$1\ 1\ 1\ \underline0$&$\to1$位，得$[z_1]_{\text{补}}$，乘数同时$\to1$位\\
+$11.\ 1\ 1\ 0\ 1$&$0\ 1\ 1\ \underline1$&$y_3=0,\to1$位，得$[z_2]_{\text{补}}$，乘数同时$\to1$位\\
+$+11.\ 0\ 1\ 0\ 1$&&$y_2=1,+[x]_{\text{补}}$\\\hline
+$11.\ 0\ 0\ 1\ 0$&$0\ 1$&\\
+$11.\ 1\ 0\ 0\ 1$&$0\ 0\ 1\ \underline1$&$\to1$位，得$[z_3]_{\text{补}}$，乘数同时$\to1$位\\
+$+11.\ 0\ 1\ 0\ 1$&&$y_1=1,+[x]_{\text{补}}$\\\hline
+$10.\ 1\ 1\ 1\ 0$&$0\ 0\ 1$&\\
+$11.\ 0\ 1\ 1\ 1$&$0\ 0\ 0\ 1$&$\to1$位，得$[z_4]_{\text{补}}$\\\hline
+\end{tabularx}
+\end{center}
+
+\noindent 故\quad 乘积$[x\cdot y]_{\text{补}}=1.01110001$
+\end{answer}
+
+\begin{question}{c06.ex.020}{example}
+\TSExample{c06.ex.020}{6.20} 已知$[x]_{\text{补}}=0.1101,[y]_{\text{补}}=1.0101$，求$[x\cdot y]_{\text{补}}$。
+\end{question}
+\begin{answer}{c06.ex.020}{example}
+\TSAnswer{} 因为乘数$y<0$，故先不考虑符号位，按原码一位乘的运算规则运算，最后再加上$[-x]_{\text{补}}$，如表6.14所示。

@@ -1,0 +1,44 @@
+\TSPage{242}{6}{计算机的运算方法}
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,box/.style={draw,minimum width=9mm,minimum height=8mm,align=center}]
+\node[box](v) at (0,20){V};
+\node[box,minimum height=12mm](o) at (0,2){溢出\\判断};
+\node[box,minimum width=37mm](a) at (34,20){A};
+\node[box,minimum width=37mm](add) at (34,2){加法器($n+1$位)};
+\node[box,minimum width=37mm](x) at (34,-15){X};
+\node[box](ga) at (68,20){$G_A$};
+\node[box](gs) at (85,20){$G_S$};
+\node[box,minimum height=12mm,minimum width=21mm](c) at (73,2){求补控制\\逻辑};
+\foreach \n in {a,x}{\node at ($(\n.west)+(4,0)$){0};\node at ($(\n.east)+(-4,0)$){$n$};}
+\draw[->](o.north)--(v.south);\draw[->](add.west)--(o.east);
+\draw[->,double,double distance=1.1pt] ($(add.north)+(-11,0)$)--($(a.south)+(-11,0)$);
+\draw[->,double,double distance=1.1pt] ($(a.south)+(10,0)$)--($(add.north)+(10,0)$);
+\draw[->,double,double distance=1.1pt] (x.north)--(add.south);
+\draw[->] (gs.north)--++(0,4)--++(8,0)|-(c.east);
+\draw[->] (c.west)--(add.east);
+\fill (58,2)circle(1.1pt);\draw[->](58,2)--(58,-23)--(44,-23)--(44,-19);
+\end{tikzpicture}
+\TSCaption{6.5}{补码定点加减法硬件配置}
+\end{center}
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,process/.style={draw,align=center,minimum width=37mm,minimum height=11mm},term/.style={draw,rounded corners=3mm,minimum width=13mm,minimum height=5mm},decision/.style={draw,diamond,aspect=1.8,inner sep=1pt,minimum width=17mm,minimum height=9mm}]
+\node[term](start)at(0,0){开始};
+\node[process](prepare)at(0,-15){被加（减）数（补码）$\to$A\\加（减）数（补码）$\to$X};
+\node[decision](plus)at(0,-33){加法吗？};
+\node[process,minimum width=23mm,minimum height=6mm](neg)at(30,-41){减数求补};
+\node[process](sum)at(0,-57){(A)+(X)$\to$A\\$(\bmod2$或$\bmod2^{n+1})$};
+\node[decision](ov)at(0,-76){溢出吗？};
+\node[process,minimum width=23mm,minimum height=6mm](flag)at(30,-76){置溢出标志};
+\node[term](end)at(0,-93){结束};
+\draw[->](start)--(prepare);\draw[->](prepare)--(plus);
+\draw[->](plus.east)-|node[pos=.2,above]{N}(neg.north);
+\draw[->](plus.south)--node[right,pos=.3]{Y}(sum.north);
+\draw[->](neg.south)--++(0,-3)-|(0,-46);
+\draw[->](sum)--(ov);\draw[->](ov.east)--node[above]{Y}(flag.west);
+\draw[->](ov.south)--node[right]{N}(end.north);
+\node[left] at (prepare.west){准备};\node[left] at (sum.west){相加};\node[left] at (-18,-76){判溢出};
+\end{tikzpicture}
+\TSCaption{6.6}{补码加减运算控制流程}
+\end{center}
+
+由图可见，加（减）法运算前，被加（减）数的补码在A中，加（减）数的补码在X中。若是加法，直接完成$(\mathrm A)+(\mathrm X)\to\mathrm A$（$\bmod2$或$\bmod2^{n+1}$）的运算；若是减法，则需对减数求补，再和A寄存器的内容相加，结果送A。最后完成溢出判断。

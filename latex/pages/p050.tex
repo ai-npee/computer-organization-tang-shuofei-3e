@@ -1,0 +1,16 @@
+\TSPage{50}{3}{系统总线}
+出了 AGP（Accelerated Graphics Port，加速图形端口），这是显示卡专用的局部总线，基于 PCI 2.1版规范并进行扩充修改而成，它采用点对点通道方式，以66.7 MHz 的频率直接与主存联系，以主存作为帧缓冲器，实现了高速存取。最大数据传输率（数据宽度为32位）为266 MBps，是传统 PCI 总线带宽的2倍。AGP还定义了一种“双激励”（Double Pumping）的传输技术，能在一个时钟的上、下沿双向传递数据，这样，AGP实现的传输频率为66.7 MHz$\times2$，即133 MHz，最大数据传输率可增为533 MBps。后来又依次推出了 AGP2X、AGP4X、AGP8X多个版本，数据传输速率可达2.1 GBps。
+\par 6. RS-232C总线
+\par RS-232C（RS即 Recommended Standard 的缩写，232为标识号，C表示修改次数）是由美国电子工业协会 EIA（Electronic Industries Association）推荐的一种串行通信总线标准，它是应用于串行二进制交换的数据终端设备（DTE）和数据通信设备（DCE）之间的标准接口，如\TSRef{fig.3.5}{图3.5}所示。
+\begin{center}\begin{tikzpicture}[x=1mm,y=-1mm,font=\fontsize{9bp}{11bp}\selectfont,>=Latex]
+\draw(0,0)rectangle(20,30);\draw[dashed](10,0)--(10,30);\node[align=center]at(5,15){计\\算\\机};\node[align=center]at(15,15){并/串\\转换\\及\\串/并\\转换};
+\draw(36,0)rectangle(56,30)node[midway]{Modem};\draw(74,0)rectangle(94,30)node[midway]{Modem};
+\draw(110,0)rectangle(130,30);\draw[dashed](120,0)--(120,30);\node[align=center]at(115,15){并/串\\转换\\及\\串/并\\转换};\node[align=center]at(125,15){计\\算\\机};
+\foreach \xa/\xb in {20/36,94/110}{\draw[fill=white](\xa,15)--({\xa+3},13)--({\xa+3},14.2)--({\xb-3},14.2)--({\xb-3},13)--(\xb,15)--({\xb-3},17)--({\xb-3},15.8)--({\xa+3},15.8)--({\xa+3},17)--cycle;\node[above]at({(\xa+\xb)/2},12.8){RS-232};}
+\draw[dashed](56,15)--(74,15);\node[above]at(65,15){通信线路};
+\foreach \x/\n in {10/DTE,46/DCE,84/DCE,120/DTE}{\node at(\x,33){\n};}
+\end{tikzpicture}\end{center}
+\TSCaption{3.5}{串行通信系统}
+在图3.5中，DTE（Data Terminal Equipment）是数据终端设备，它是产生二进制信号的数据源，也是接收信息的目的地，是由数据发生器或接收器或兼具两者组成的设备，它可以是一台计算机。DCE（Data Communication Equipment）是数据通信设备，它实质是一个信号的匹配器，既能满足 DTE 的要求，又能使传输信号符合线路要求。它具有提供数据终端设备与通信线路之间通信的建立、维持和终止连接等功能，同时还执行信号变换与编码。它可以是一个 Modem（调制解调器）。DTE 与 DCE 之间传输的是“0”或“1”的数据，通过 RS-232C 接口规定的各种控制信号，可实现两者之间的协调配合。
+\par 众所周知，计算机之间通信传送的是数字信号，它要求传送的频带很宽，而计算机远程通信通常是通过载波电话传送的，不可能有这样宽的频带。如果数字信号直接进行通信，经过传输线后，必然会产生畸变。因此在发送端必须通过调制器将数字信号转换成模拟信号，即对载波电话线上载波进行调制；而在接收端又必须用解调器检出从发送端来的模拟信号，并恢复为原来的数字信号。
+\par 值得注意的是：RS-232C规定的逻辑电平与计算机系统中 TTL 和 MOS 电平不一样。在计算机系统中，以$+5$ V代表逻辑“1”，接地电压代表逻辑“0”。而 RS-232C 的电气特征规定低电平表示逻辑“1”，并要求低电平为$-15\sim-3$ V；用高电平表示逻辑“0”，并要求高电平为$+3\sim+15$ V，因

@@ -1,0 +1,46 @@
+\TSPage{278}{6}{计算机的运算方法}
+下面举例说明浮点乘法运算的全过程。
+
+设机器数阶码取3位（不含阶符），尾数取7位（不含数符），要求阶码用移码运算，尾数用补码运算，最后结果保留1倍字长。
+\begin{question}{c06.ex.033}{example}
+\TSExample{c06.ex.033}{6.33} 已知$x=2^{-101}\times0.0110011,y=2^{011}\times(-0.1110010)$，求$x\cdot y$。
+\end{question}
+\begin{answer}{c06.ex.033}{example}
+\TSAnswer{} 由$x=2^{-101}\times0.0110011,y=2^{011}\times(-0.1110010)$
+
+\noindent 得
+\[\begin{aligned}
+{}[x]_{\text{补}}&=11,011;\ 00.0110011\\
+{}[y]_{\text{补}}&=00,011;\ 11.0001110
+\end{aligned}\]
+\TSCircle{1} 阶码运算：
+\[\begin{aligned}
+{}[j_x]_{\text{移}}&=00,011,[j_y]_{\text{补}}=00,011\\
+{}[j_x+j_y]_{\text{移}}&=[j_x]_{\text{移}}+[j_y]_{\text{补}}\\
+&=00,011+00,011\\
+&=00,110\text{ 对应真值}-2
+\end{aligned}\]
+\TSCircle{2} 尾数相乘（采用Booth算法）：
+
+其过程如表6.30所示。
+\TSTableCaption{6.30}{例6.33尾数相乘过程}
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.3\linewidth}|>{\raggedright\arraybackslash\hspace{2mm}}p{.2\linewidth}|>{\centering\arraybackslash}p{.14\linewidth}|X}\hline
+\rowcolor{gray!20}部分积&\multicolumn{1}{c|}{乘\quad 数}&$y_{n+1}$&\centering\arraybackslash 说\qquad 明\\\hline
+$00.\ 0\ 0\ 0\ 0\ 0\ 0\ 0$&$1.0\ 0\ 0\ 1\ 1\ 1\ \underline0$&$\underline0$&\\
+$00.\ 0\ 0\ 0\ 0\ 0\ 0\ 0$&$0\ 1\ 0\ 0\ 0\ 1\ 1\ \underline1$&$\underline0$&$\to1$位\\
+$+11.\ 1\ 0\ 0\ 1\ 1\ 0\ 1$&&&$+[-S_x]_{\text{补}}$\\\hline
+$11.\ 1\ 0\ 0\ 1\ 1\ 0\ 1$&$0$&&\\
+$11.\ 1\ 1\ 0\ 0\ 1\ 1\ 0$&$1\ 0\ 1\ 0\ 0\ 0\ 1\ \underline1$&$\underline1$&$\to1$位\\
+$11.\ 1\ 1\ 1\ 0\ 0\ 1\ 1$&$0\ 1\ 0\ 1\ 0\ 0\ 0\ \underline1$&$\underline1$&$\to1$位\\
+$11.\ 1\ 1\ 1\ 1\ 0\ 0\ 1$&$1\ 0\ 1\ 0\ 1\ 0\ 0\ \underline0$&$\underline1$&$\to1$位\\
+$+00.\ 0\ 1\ 1\ 0\ 0\ 1\ 1$&&&$+[S_x]_{\text{补}}$\\\hline
+$00.\ 0\ 1\ 0\ 1\ 1\ 0\ 0$&$1\ 0\ 1\ 0$&&\\
+$00.\ 0\ 0\ 1\ 0\ 1\ 1\ 0$&$0\ 1\ 0\ 1\ 0\ 1\ 0\ \underline0$&$\underline0$&$\to1$位\\
+$00.\ 0\ 0\ 0\ 1\ 0\ 1\ 1$&$0\ 0\ 1\ 0\ 1\ 0\ 1\ \underline0$&$\underline0$&$\to1$位\\
+$00.\ 0\ 0\ 0\ 0\ 1\ 0\ 1$&$1\ 0\ 0\ 1\ 0\ 1\ 0\ \underline1$&$\underline0$&$\to1$位\\
+$+11.\ 1\ 0\ 0\ 1\ 1\ 0\ 1$&&&$+[-S_x]_{\text{补}}$\\\hline
+$11.\ 1\ 0\ 1\ 0\ 0\ 1\ 0$&$1\ 0\ 0\ 1\ 0\ 1\ 0$&&\\\hline
+\end{tabularx}
+\end{center}
+\TSCircle{3} 规格化：

@@ -1,0 +1,66 @@
+% Source printed 381; native visual transcription only.
+\TSPage{381}{9}{控制单元的功能}
+\noindent 控制信号。
+
+\ding{178} 使 PC 内容加 1（图中未标出）。
+
+（2）间址周期
+
+\ding{172} $C_5$ 有效，打开 MDR 和 MAR 之间的控制门，将指令的形式地址送至 MAR。
+
+\ding{173} $C_1$ 有效，打开 MAR 送往地址总线的输出门。
+
+\ding{174} 通过控制总线向主存发送读命令。
+
+\ding{175} $C_2$ 有效，打开数据总线送至 MDR 的输入门，至此，有效地址存入 MDR。
+
+\ding{176} $C_3$ 有效，打开 MDR 和 IR 之间的控制门，将有效地址送至 IR 的地址码字段。
+
+（3）执行周期
+
+\ding{172} $C_5$ 有效，打开 MDR 和 MAR 之间的控制门，将有效地址送至 MAR。
+
+\ding{173} $C_1$ 有效，打开 MAR 送往地址总线的输出门。
+
+\ding{174} 通过控制总线向主存发送读命令。
+
+\ding{175} $C_2$ 有效，打开数据总线送至 MDR 的输入门，至此，操作数存入 MDR。
+
+\ding{176} $C_6$、$C_7$ 同时有效，打开 AC 和 MDR 通往 ALU 的控制门。
+
+\noindent\begin{minipage}[t]{.64\textwidth}
+\setlength{\parindent}{2em}
+\indent\ding{177} 通过 CPU 内部控制总线对 ALU 发“ADD”加控制信号，完成 AC 的内容和 MDR 的内容相加。
+
+\ding{178} $C_8$ 有效，打开 ALU 通往 AC 的控制门，至此将求和结果存入 AC。
+
+图中 $C_9$ 和 $C_{10}$ 分别是控制 PC 的输出和输入的控制信号，$C_{11}$ 和 $C_{12}$ 分别是控制 AC 的输出和输入的控制信号。
+
+2. 采用 CPU 内部总线的方式
+
+\TSRef{fig.9.4}{图 9.4}示意了采用 CPU 内部总线方式的数据通路和控制信号的关系，图中每一个小圆处都有一个控制信号，它控制寄存器到总线或总线到寄存器之间的传送。例如，$\mathrm{IR}_{\mathrm i}$ 表示控制从内部总线到指令寄存器的输入控制门；$\mathrm{PC}_{\mathrm o}$ 表示控制从程序计数器到内部总线的输出控制门。下标为 i 表示输入控制，下标为 o 表示输出控制，以此类推。与\TSRef{fig.9.3}{图 9.3}相比，图 9.4 多了两个寄存器 Y 和 Z，这是由于 ALU 是一个组合逻辑电路，在其运算过程中必须保持两个输入端不变，其中一个输入可以从 Y 寄存器中获得，另一个输入可以从内部总线上获得。当 CPU 内有多个通用寄存器时，由于设置了寄存器 Y，可实现任意两个寄存器之间的算逻运算。此外，ALU 的输出不能直接与内部总线相连，因为其输出又会通过总线反馈到 ALU 的输入，影响运算的正确性，故用寄存器 Z 暂存运算结果，再根据需要送至指定的目标。
+\end{minipage}\hfill
+\begin{minipage}[t]{.34\textwidth}\vspace{0pt}
+\centering
+\begin{tikzpicture}[x=5mm,y=6.1mm,>=stealth,font=\scriptsize,reg/.style={draw,minimum width=10mm,minimum height=4.6mm},gt/.style={circle,draw,fill=white,inner sep=1.2pt}]
+\node[reg] (cu) at(0,13.5){CU};\node[reg] (clk)at(-3.7,13.5){时钟};\draw[->](clk)--(cu);
+\foreach \x in {-.55,.55}{\draw[->](\x,14)--(\x,15);}
+\node[above]at(0,15){控制信号};\node at(0,14.5){$\cdots$};
+\foreach \n/\y in {IR/11.6,PC/9.7,MAR/7.8,MDR/5.9,AC/4,Y/2.1,ALU/-.1,Z/-1.75}
+ \node[reg] (\n)at(0,\y){\n};
+\draw[->](IR)--(cu);
+\draw (3.5,12.1)--(3.5,-2.4) (4.1,12.1)--(4.1,-2.4);
+\node[rotate=270] at(4.6,10.0){CPU 内部总线};
+\foreach \n/\y in {IR/11.6,MAR/7.8,Y/2.1}{\draw[->](3.5,\y)--(\n.east);\node[gt] at(1.95,\y){};\draw[->](1.95,\y+.72)--(1.95,\y+.18);\node[anchor=west,inner sep=0.4pt]at(2.08,\y+.45){$\mathrm{\n}_{\mathrm i}$};}
+\foreach \n/\y in {PC/9.7,MDR/5.9,AC/4}{\draw[->](3.5,\y+.67)--(0,\y+.67)--(\n.north);\node[gt] at(1.95,\y+.67){};\draw[->](1.95,\y+1.15)--(1.95,\y+.83);\node[anchor=west,inner sep=.4pt]at(2.08,\y+1.03){$\mathrm{\n}_{\mathrm i}$};
+\draw[->](\n.south)--(0,\y-.67)--(3.5,\y-.67);\node[gt] at(1.95,\y-.67){};\draw[->](1.95,\y-.18)--(1.95,\y-.51);\node[anchor=west,inner sep=.4pt]at(2.08,\y-.28){$\mathrm{\n}_{\mathrm o}$};}
+\draw[->](MAR.west)--(-2.6,7.8)node[left]{地址线};
+\draw[<->](MDR.west)--(-2.6,5.9)node[left]{数据线};
+\draw[->](Y.south)--(-.55,.33)--(-.55,.33);
+\draw[->](3.5,1.0)--(.55,1.0)--(.55,.33);\node[gt]at(1.95,1.0){};\draw[->](1.95,1.65)--(1.95,1.18);\node[anchor=west]at(2,1.45){$\mathrm{ALU_i}$};
+\foreach \y in {-.32,-.10,.12}{\draw[->](-1.8,\y)--(-1,\y);}
+\node[left]at(-1.8,-.1){控制信号};
+\draw[->](ALU)--(Z); \draw[->](Z.east)--(3.5,-1.75);\node[gt]at(1.95,-1.75){};\draw[->](1.95,-1)--(1.95,-1.57);\node[anchor=west]at(2.0,-1.25){$\mathrm{Z_o}$};
+\end{tikzpicture}
+\TSCaption{9.4}{采用 CPU 内部总线方式的数据通路和控制信号}
+\end{minipage}

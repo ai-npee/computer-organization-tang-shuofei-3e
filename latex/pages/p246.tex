@@ -1,0 +1,59 @@
+\TSPage{246}{6}{计算机的运算方法}
+\TSTableCaption{6.9}{例6.17数值部分的计算}
+\begin{center}\renewcommand{\arraystretch}{1.23}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.21\linewidth}|>{\raggedright\arraybackslash\hspace{5mm}}p{.16\linewidth}|X}\hline
+\rowcolor{gray!20}部 分 积&\multicolumn{1}{c|}{乘\quad 数}&\centering\arraybackslash 说\qquad 明\\\hline
+$0.\ 0\ 0\ 0\ 0$&$1\ 1\ 0\ \underline1$&开始部分积$z_0=0$\\
+$+0.\ 1\ 1\ 1\ 0$&&乘数为1，加上$x^*$\\\hline
+$0.\ 1\ 1\ 1\ 0$&&\\
+$0.\ 0\ 1\ 1\ 1$&$0\ 1\ 1\ \underline0$&$\to$1位得$z_1$，乘数同时$\to$1位\\
+$+0.\ 0\ 0\ 0\ 0$&&乘数为0，加上0\\\hline
+$0.\ 0\ 1\ 1\ 1$&$0$&\\
+$0.\ 0\ 0\ 1\ 1$&$1\ 0\ 1\ \underline1$&$\to$1位得$z_2$，乘数同时$\to$1位\\
+$+0.\ 1\ 1\ 1\ 0$&&乘数为1，加上$x^*$\\\hline
+$1.\ 0\ 0\ 0\ 1$&$1\ 0$&\\
+$0.\ 1\ 0\ 0\ 0$&$1\ 1\ 0\ \underline1$&$\to$1位得$z_3$，乘数同时$\to$1位\\
+$+0.\ 1\ 1\ 1\ 0$&&乘数为1，加上$x^*$\\\hline
+$1.\ 0\ 1\ 1\ 0$&$1\ 1\ 0$&\\
+$0.\ 1\ 0\ 1\ 1$&$0\ 1\ 1\ 0$&$\to$1位得$z_4$，乘数已全部移出\\\hline
+\end{tabularx}
+\end{center}
+
+即$x^*\cdot y^*=0.10110110$
+
+乘积的符号位为$x_0\oplus y_0=1\oplus1=0$
+
+\noindent 故\qquad $[x\cdot y]_{\text{原}}=0.10110110$
+\end{answer}
+
+值得注意的是，这里部分积取$n+1$位，以便存放乘法过程中绝对值大于或等于1的值。此外，由于乘积的数值部分是两数绝对值相乘的结果，故原码一位乘法运算过程中的右移操作均为逻辑右移。
+
+（2）原码一位乘所需的硬件配置
+
+图6.7是实现原码一位乘运算的基本硬件配置框图。
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,box/.style={draw,minimum width=34mm,minimum height=7mm,align=center}]
+\node[box](a)at(0,0){A};
+\node[box](q)at(44,0){Q};
+\node[box](add)at(0,-15){$n+1$位加法器};
+\node[box](control)at(44,-15){移位和加控制};
+\node[box](gate)at(0,-30){控制门};
+\node[box](x)at(0,-45){X};
+\node[box,minimum width=17mm](count)at(29,-45){计数器C};
+\node[box,minimum width=10mm](s)at(46,-45){S};
+\node[box,minimum width=10mm](gm)at(60,-45){$G_M$};
+\foreach \r in {a,q,x}{\node at($(\r.west)+(4,0)$){0};\node at($(\r.east)+(-4,0)$){$n$};}
+\draw ($(q.east)+(-8,-3.5)$)--($(q.east)+(-8,3.5)$);
+\draw[->] (a.east)--(q.west);
+\draw[->,double,double distance=1pt] ($(a.south)+(-8,0)$)--($(add.north)+(-8,0)$);
+\draw[->,double,double distance=1pt] (add.north)--(a.south);
+\draw[->,double,double distance=1pt] (gate.north)--(add.south);
+\draw[->,double,double distance=1pt] (x.north)--(gate.south);
+\draw[->] (control.west)--(add.east);
+\draw[->] (control.south)--(44,-30)--(gate.east);
+\draw[->] ($(q.east)+(-4,3.5)$)--++(0,3)--++(8,0)|-(control.east);
+\draw (control.north)--(44,-8);\draw[->] (44,-8)--(6,-8)--(13,-3.5);
+\draw[->] (29,-8)--(35,-3.5); \node[above] at (47,-8){右移};
+\end{tikzpicture}
+\TSCaption{6.7}{原码一位乘运算基本配置}
+\end{center}

@@ -1,0 +1,42 @@
+\TSPage{288}{6}{计算机的运算方法}
+由图可见，当$D_i,T_i(i=5\sim8)$及外来进位$C_{-1}$形成后，再经过$2.5t_y$便可同时产生$C_{15}$、$C_{11}$、$C_7$、$C_3$。至于$D_i$和$T_i$可由式（6.24）求得，它们都是由小组产生的，按其逻辑表达式可画出相应的电路。实际上只需对图6.21略做修改便可得双重分组进位链中的小组进位链线路，该线路能产生$D_i$和$T_i$，如图6.25所示。
+\begin{center}
+\def\TSCarryInputs{0/d_3,1/t_3,2/d_2,3/t_2,4/d_1,5/t_1,6/d_0,7/t_0,8/{C_{-1}}}
+\def\TSCarryOutputs{3/3/4/8,2/53/4/2,1/91/3/1,0/119/2/0}
+\def\TSCarryOutLabel#1{\ifnum#1=8 D_8\else C_{#1}\fi}
+\def\TSCarryGroups{
+\draw (37,0)rectangle(47,5);\node at(42,2.5){\&};
+\draw[fill=white](42,5.6)circle(.6mm);\draw(42,6.2)--(42,15);
+\draw (38,15)rectangle(46,20);\node at(42,17.5){1};
+\draw[fill=white](42,20.6)circle(.6mm);\draw(42,21.2)--(42,24)node[above]{$T_8$};
+\foreach \x/\i in {39/1,41/3,43/5,45/7}{\pgfmathsetmacro{\yy}{-4-2.7*\i}\draw(\x,0)--(\x,\yy);\fill(\x,\yy)circle(.7pt);}}
+\input{figures/carry4}
+\TSCaption{6.25}{双重分组跳跃进位链的小组进位线路}
+\end{center}
+
+可见，每小组可产生本小组的本地进位$D_i$和传送条件$T_i$以及组内的各低位进位，但不能产生组内最高位进位，即第五组形成$D_5,T_5,C_{14},C_{13},C_{12}$，不产生$C_{15}$；第六组形成$D_6,T_6,C_{10},C_9,C_8$，不产生$C_{11}$；第七组形成$D_7,T_7,C_6,C_5,C_4$，不产生$C_7$；第八组形成$D_8,T_8,C_2,C_1,C_0$，不产生$C_3$。
+
+图6.24和图6.25两种类型的线路可构成16位加法器的双重分组跳跃进位链框图，如图6.26所示。
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth]
+\draw(0,31)rectangle(100,41);\node at(50,36){第\quad 二\quad 重\quad 进\quad 位\quad 链};
+\foreach \x/\g/\h/\a/\b in {1/5/15/14/12,27/6/11/10/8,53/7/7/6/4,79/8/3/2/0}{
+\draw(\x,1)rectangle(\x+21,8);\node at(\x+10.5,4.5){第\g{}小组};
+\draw[->](\x+10,41)--++(0,9)node[above]{$C_{\h}$};
+\draw[->](\x+3,8)--(\x+3,31)node[pos=.9,left]{$D_\g$};\draw[->](\x+6.5,8)--(\x+6.5,31)node[pos=.9,right]{$T_\g$};
+\foreach \t in {10,13.5,17}{\draw[->](\x+\t,8)--++(0,6);}
+\node[above,font=\small]at(\x+13.5,14){$C_\a$～$C_\b$};
+\foreach \p in {0,...,7}{\draw[->](\x+1.5+2.55*\p,-5)--(\x+1.5+2.55*\p,1);}
+\node[below,font=\scriptsize]at(\x+5,-5){$d_\h$～$d_\b$};
+\node[below,font=\scriptsize]at(\x+16,-5){$t_\h$～$t_\b$};
+\ifnum\g>5
+\fill(\x+10,45)circle(1pt);
+\draw[->](\x+10,45)--(\x-2,45)--(\x-2,4.5)--(\x-5,4.5);
+\fi}
+\draw[->](106,4.5)node[right]{$C_{-1}$}--(100,4.5);
+\draw[->](106,4.5)--(106,36)--(100,36);\fill(106,4.5)circle(1pt);
+\end{tikzpicture}
+\TSCaption{6.26}{16位并行加法器的双重分组跳跃进位链框图}
+\end{center}
+
+由图6.24、图6.25和图6.26可计算出从$d_i,t_i$及$C_{-1}$（外来进位）形成后开始，经$2.5t_y$形成$C_2,C_1,C_0$和全部$D_i,T_i$；再经$2.5t_y$形成大组内的4个进位$C_{15},C_{11},C_7,C_3$；再经过$2.5t_y$形成第

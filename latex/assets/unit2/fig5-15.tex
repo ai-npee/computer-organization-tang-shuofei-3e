@@ -1,0 +1,30 @@
+\begin{tikzpicture}[x=.79cm,y=.79cm,font=\small,>=stealth,blk/.style={draw,align=center,inner sep=4pt}]
+\draw (0,7.9)rectangle(1.18,9.5);
+\node[align=center]at(.59,8.7){6位\\计数器};
+\draw(6.2,7.9)rectangle(7.4,9.5);
+\node at(6.8,8.8){ROM};\node at(6.8,8.17){$\overline{\mathrm{CS}}$};
+\draw(8.25,7.9)rectangle(9.45,9.5);\node at(8.85,8.7){CPU};
+\foreach \k in {0,...,5}{\draw(1.18,{9.33-.25*\k})--(6.2,{9.33-.25*\k});}
+\draw[->](7.4,9.2)--(8.25,9.2);\draw[<-](7.4,8.2)--(8.25,8.2)node[midway,above]{$\overline{\mathrm{RD}}$};
+\draw(1.9,6.85)rectangle(4.94,7.42);\node at(3.42,7.135){译码器};
+\foreach \xx/\k in {2.17/0,3.43/1,4.65/2}{\fill(\xx,{9.33-.25*\k})circle(.055); \draw[->](\xx,{9.33-.25*\k})--(\xx,7.42);}
+\draw(1.9,3.4)rectangle(4.94,6.45);\node at(3.42,4.92){$8\times8$键盘};
+\foreach \k in {0,...,7}{\draw[->]({2.16+.36*\k},6.85)--({2.16+.36*\k},6.45);}
+\draw (5.35,3.4)rectangle(5.9,6.45);\node[align=center]at(5.625,4.92){译\\码\\器};
+\foreach \k in {0,1,2}{\fill({5.41+.18*\k},{8.58-.25*\k})circle(.055); \draw[->]({5.41+.18*\k},{8.58-.25*\k})--({5.41+.18*\k},6.45);}
+\foreach \k in {0,...,7}{\draw[->](5.35,{3.68+.36*\k})--(4.94,{3.68+.36*\k});}
+\node[blk,minimum width=1.17cm,minimum height=.88cm](clk) at(.59,6.9){时钟\\发生器};
+\draw[->](clk)--(.59,7.9);
+\node[blk,minimum width=1.2cm,minimum height=.55cm](mono)at(4.33,2.68){单稳};
+\draw[->](4.33,3.4)--(mono);
+\node[blk,minimum width=1.48cm,minimum height=1.07cm](req)at(5.92,1.57){中断请求\\触发器};
+\draw[->](mono.south)--(4.33,1.94)--(5.18,1.94);
+\draw[->](req.east)-|(8.85,7.9);
+\draw[->](4.33,1.94)--(.77,1.94)--(.77,6.33);
+\draw[->](6.8,7.1)--(6.8,7.9);\node[align=center,right]at(7.18,7.1){地址\\译码\\输入};
+\fill(6.8,7.1)circle(.05);\draw(6.8,7.1)--(7.17,7.1);
+\node[blk,minimum height=1.2cm](del)at(6.8,5.8){延\\迟};
+\draw[->](6.8,7.1)--(del.north);
+\draw(del.south)--(6.8,4.6)--(7.2,4.6)--(7.2,.43)--(.38,.43);\draw[->](.38,.43)--(.38,6.33);
+\fill(4.33,.43)circle(.05);\draw[->](4.33,.43)--(4.33,1.14)--(5.16,1.14);
+\end{tikzpicture}

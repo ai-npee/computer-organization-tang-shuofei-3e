@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=.71cm,y=.71cm,font=\small,>=stealth]
+\node[draw,minimum width=.75cm,minimum height=1.8cm,align=center](m)at(0,1.5){主\\[4pt]机};
+\node[draw,minimum width=.75cm,minimum height=1.8cm,align=center](i)at(1.8,1.5){接\\[4pt]口};
+\node[draw,minimum width=1.4cm,minimum height=1.8cm,align=center](v)at(4,1.5){刷新\\存储器};
+\node[draw,minimum width=1.24cm,minimum height=.68cm](ad)at(6.55,2.31){A/D};
+\node[draw,minimum width=1.24cm,minimum height=.68cm](da)at(6.55,.67){D/A};
+\node[draw,minimum width=1.47cm,minimum height=.68cm](cam)at(9.1,2.31){摄像机};
+\node[draw,minimum width=1.47cm,minimum height=1.04cm](mon)at(9.1,.67){};
+\draw[rounded corners=3pt](8.2,.16)rectangle(10.0,1.18);\node at(9.1,.67){监视器};
+\draw(cam.east)--++(.66,.28)--++(0,-.56)--cycle;
+\draw[<->](m)--(i);\draw[<->](i)--(v);\draw[->](cam)--(ad);\draw[->](ad.west)--(4.98,2.31);
+\draw[->](4.98,.67)--(da.west);\draw[->](da)--(mon);
+\draw[dash dot](.9,-.49)rectangle(7.8,3.1);
+\node at(4.44,-.2){视频数字化仪};
+\end{tikzpicture}

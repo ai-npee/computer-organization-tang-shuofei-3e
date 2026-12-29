@@ -1,0 +1,9 @@
+\begin{tikzpicture}[x=.85cm,y=.63cm,every node/.style={font=\small,inner sep=1pt}]
+\draw(0,1.5)--(3.9,1.5);\draw(4.9,1.5)--(9.65,1.5);\draw(11.1,1.5)--(12.4,1.5);
+\node at(4.42,1.5){$\cdots$};\node at(10.37,1.5){$\cdots$};
+\foreach \x/\t in {0/{W/R},.88/{W/R},1.76/{W/R},2.64/{W/R},5.2/REF,6.08/{W/R},6.96/{W/R},7.84/{W/R},8.72/{W/R},11.28/REF}{\draw(\x,.72)--(\x,2.78);\node at(\x+.44,2.17){\t};}
+\foreach \x in {3.52,9.60,12.16}{\draw(\x,.72)--(\x,2.78);}
+\node at(.44,1.08){$t_{\rm C}$};\node[align=center]at(1.32,.94){0.5\\$\mu$s};\node[align=center]at(5.64,.94){0.5\\$\mu$s};\node at(6.52,1.08){$t_{\rm C}$};\node[align=center]at(11.72,.94){0.5\\$\mu$s};
+\foreach \x in{0,6.08,12.16}{\draw(\x,.72)--(\x,-.45);}
+\draw[<->](0,-.11)--(6.08,-.11)node[above,midway]{15.6 $\mu$s};\draw[<->](6.08,-.11)--(12.16,-.11)node[above,midway]{15.6 $\mu$s};
+\end{tikzpicture}

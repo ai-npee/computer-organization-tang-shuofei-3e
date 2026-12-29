@@ -1,0 +1,36 @@
+\TSPage{317}{7}{指令系统}
+\begin{center}
+\begin{tikzpicture}[font=\small,>=stealth,x=.91cm,y=.72cm]
+\draw(0,2.9)rectangle(3.3,3.6);\draw(1.1,2.9)--(1.1,3.6);\draw[fill=gray!15](1.1,2.9)rectangle(1.9,3.6);\node at(.55,3.25){OP};\node at(2.6,3.25){A};\node at(1.5,4){寻址特征};
+\draw(-.5,1.8)rectangle(1.5,2.4);\node at(.5,2.1){1000};\node[anchor=east]at(-.5,2.1){PC};
+\draw(1.5,.72)--(3.05,.72)--(2.65,-.05)--(1.9,-.05)--cycle;\node at(2.275,.34){ALU};
+\draw[->](.5,1.8)--(.5,1.35)--(1.9,1.35)--(1.9,.72);\draw[->](2.6,2.9)--(2.6,.72);
+\draw(5.0,2.45)rectangle(8.0,-1.9);\node at(6.5,2.8){主存};\draw(5.0,1.83)--(8,1.83);\draw(5,.95)--(8,.95);\draw(6.05,.95)--(6.05,1.83);\draw[fill=gray!15](6.05,.95)rectangle(6.85,1.83);\node at(5.52,1.39){OP};\node at(7.42,1.39){A};\node[anchor=east]at(5,1.39){1000};
+\draw(5,-.46)--(8,-.46);\draw(5,-1.18)--(8,-1.18);\node at(6.5,.25){$\vdots$};\node at(6.5,-.82){操作数};\draw[->](2.27,-.05)--(2.27,-.82)--(5,-.82);
+\draw[->](6.5,1.83) .. controls(4.0,4.6)and(3.2,4.3)..(2.6,3.6);
+\draw[decorate,decoration={brace,amplitude=2.5pt}](8.04,-.46)--(8.04,.95)node[midway,right=3pt]{相对距离A};
+\end{tikzpicture}
+\TSCaption{7.17}{相对寻址示意图}
+\end{center}
+相对寻址的最大特点是转移地址不固定，它可随 PC 值的变化而变，因此，无论程序在主存的哪段区域，都可正确运行，对于编写浮动程序特别有利。例如，表7.2中有一条转移指令“BNE M”，它存于 M+3 单元内，也即
+\begin{center}
+\begin{tikzpicture}[font=\normalsize,>=stealth]
+\node[anchor=west]at(0,2.0){$\vdots$};
+\foreach \y/\a/\ins in {1.5/M/{ADD\quad X,D},.9/{M+1}/INX,.3/{M+2}/{CPX\quad\#N},-.3/{M+3}/{BNE\quad M}}{\node[anchor=west]at(0,\y){\a};\node[anchor=west]at(2,\y){\ins};}
+\draw[->](-.1,-.3)--(-.85,-.3)--(-.85,1.5)--(-.1,1.5);
+\end{tikzpicture}
+\end{center}
+显然，随程序首地址改变，M 也改变。如果采用相对寻址，将“BNE M”改写为“BNE * $-3$”（* 为相对寻址特征），就可使该程序浮动至任一地址空间都能正常运行。因为从第 $\mathrm M+3$ 条指令转至第 M 条指令，其相对位移量为 $-3$，故当执行第 $\mathrm M+3$ 条指令“BNE * $-3$”时，其有效地址为
+\[
+\mathrm{EA}=(\mathrm{PC})+(-3)=\mathrm M+3-3=\mathrm M
+\]
+直接指向了转移后的目标地址。
+
+相对寻址也可以与间接寻址配合使用。
+\begin{question}{c07.ex.002}{example}\TSExample{c07.ex.002}{7.2} 设相对寻址的转移指令占3个字节，第一字节为操作码，第二、三字节为相对位移量（补码表示），而且数据在存储器中采用以低字节地址为字地址的存放方式。每当 CPU 从存储器取出一个字节时，即自动完成 $(\mathrm{PC})+1\to\mathrm{PC}$。
+
+（1）若 PC 当前值为240（十进制），要求转移到290（十进制），则转移指令的第二、三字节的机器代码是什么？
+
+（2）若 PC 当前值为240（十进制），要求转移到200（十进制），则转移指令的第二、三字节的机器代码是什么？
+\end{question}
+\begin{answer}{c07.ex.002}{example}\TSAnswer{}（1）PC 当前值为240，该指令取出后 PC 值为243，要求转移到290，即相对位移量为 $290-243=47$，转换成补码为2FH。由于数据在存储器中采用以低字节地址为字地址的存放方

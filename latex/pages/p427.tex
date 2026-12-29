@@ -1,0 +1,60 @@
+% Source printed 427; native visual transcription only.
+\TSPage{427}{10}{控制单元的设计}
+\begin{center}
+\begin{tikzpicture}[x=8.2mm,y=7.8mm,>=stealth,font=\small,rg/.style={draw,align=center,minimum width=14mm,minimum height=12mm}]
+\draw[thick](-.5,-.5)rectangle(12.1,13.95);
+\node[above left]at(12.1,-.5){主板};
+\draw (5.2,10.8)rectangle(8.14,12.7);\node[draw,minimum width=19mm,minimum height=12mm,align=center](cpu)at(6.67,11.75){Pentium\\CPU};
+\draw[->](5.2,12.35)to[bend right=25](3.65,11.9);\node[anchor=east]at(5.08,11.67){Socket 7 插座};
+\node[rg](mc)at(1.85,8.6){主存与\\Cache\\控制器};
+\node[rg](cache)at(4.05,8.6){L2 Cache\\（256～\\512 KB）};
+\node[rg,minimum width=20mm](dram)at(6.65,8.6){主存(DRAM)\\（4～128 MB）};
+\node[rg,minimum width=25mm](north)at(10.2,8.6){CPU 总线\\-PCI 总线\\桥芯片};
+\fill[gray!22](8.67,7.85)rectangle(9.1,9.35);\fill[gray!22](11.3,7.85)rectangle(11.72,9.35);
+\draw(8.67,7.85)rectangle(11.72,9.35);\node[above right]at(10.5,9.35){北桥};
+\draw(6.67,10.8)--(6.67,10.05)--(1.85,10.05)--(1.85,9.38);
+\draw(6.67,10.05)--(10.2,10.05)--(north.north);
+\node[above]at(9.45,10.05){CPU 总线};
+\draw(2.15,9.38)--(2.15,9.8)--(6.65,9.8);
+\draw[->](4.05,9.8)--(cache.north);\draw[->](6.65,9.8)--(dram.north);
+\draw(mc.east)--(cache.west);\draw(cache.east)--(dram.west);\draw(dram.east)--(north.west);
+\draw(10.2,7.83)--(10.2,6.45)--(.9,6.45);
+\node[below]at(8.65,6.45){PCI 总线};
+\foreach \x in {1.25,1.95,2.65}{\draw(\x-.10,5.5)rectangle(\x+.10,7.35);\draw(\x,5.6)--(\x,7.20);}
+\node[left,align=center]at(.98,6.4){120\\引脚};\node[below]at(1.95,5.5){PCI 扩展槽};
+\foreach \x in {4.05,5.72,7.4}{\draw(\x-.66,6.72)rectangle(\x+.66,7.36);\draw(\x,6.72)--(\x,6.45);}
+\node[right,align=center]at(8.06,7.04){芯片\\可选};
+\node[rg,minimum width=16mm,minimum height=31mm](south)at(4.7,3.75){PCI 总线\\-ISA 总线\\桥芯片\\及 DMA、\\中断\\控制逻辑};
+\draw(4.7,6.45)--(south.north);\node[above]at(5.18,5.95){南桥};
+\fill[gray!22](3.73,5.5)rectangle(5.67,5.72);\fill[gray!22](3.73,1.77)rectangle(5.67,1.99);
+\node[rg,minimum width=24mm,minimum height=11mm](rom)at(7.4,4.95){ROM BIOS\\（64～128 KB）};
+\node[rg,minimum width=24mm,minimum height=11mm](rtc)at(7.4,2.67){实时时钟/日历\\CMOS RAM};
+\node[rg,minimum width=18mm,minimum height=25mm](mpu)at(10.46,3.81){8042 MPU\\[4pt]键盘、\\鼠标\\控制器};
+\draw(south.east)--(mpu.west);\draw(7.4,4.25)--(7.4,3.37);
+\draw(6.75,2.0)--(6.75,1.55)--(7.34,1.55);\draw(8.05,2.0)--(8.05,1.55)--(7.58,1.55);
+\draw[thick](7.34,1.36)--(7.34,1.74)(7.58,1.17)--(7.58,1.93);\node[below]at(7.46,1.14){电池};
+\draw(south.south)--(4.7,1.45)--(1.22,1.45);\node[below]at(4.15,1.45){ISA 总线};
+\foreach \x in {1.25,1.95,2.65}{\draw(\x-.10,.18)rectangle(\x+.10,3.48);\draw(\x,1.57)--(\x,3.33)(\x,.33)--(\x,1.22);}
+\node[left,align=center]at(1.1,2.43){62 引脚\\（长槽）};\node[left,align=center]at(1.1,.75){36 引脚\\（短槽）};\node[below]at(1.95,.18){ISA 扩展槽};
+\draw(mpu.east)--(12.35,3.81)to[out=10,in=180](13.15,5.1);
+\draw(mpu.east)--(12.35,3.81)to[out=-5,in=90](13.6,2.85);
+\draw(13.13,4.87)rectangle(14.0,5.98);
+\draw(13.58,5.16) ellipse(.20 and .30);\draw(13.39,5.25)--(13.73,5.25) (13.57,5.25)--(13.57,5.42);
+\draw(13.38,5.42)to[out=100,in=0](13.15,5.77);
+\node[above]at(13.56,5.98){鼠标};
+\draw(13.16,2.22)rectangle(15.35,2.96);
+\foreach \x in {13.35,13.84,14.33,14.82,15.1}{\foreach \y in {2.43,2.67,2.82}{\draw(\x,\y)--(\x+.13,\y);}}
+\node[below]at(14.26,2.22){键盘};
+\end{tikzpicture}
+\end{center}
+\TSCaption{10.19}{Pentium 主板结构示意图}
+
+\noindent 了 Pentium II CPU、AGP、100 MHz SDRAM 和 PCI 总线间的速度和带宽，使在 MPEG-2 视频解码及 DVD-ROM 等应用领域的性能得到提高。
+
+\TSRef{fig.10.20}{图 10.20}是采用 440 BX 芯片组的主板结构示意图。
+
+440 BX 芯片组由 82443 BX 主桥（Host Bridge）芯片和 82371 AB/EB 多功能 I/O 芯片组成。它基本保持了 430 芯片组由北桥芯片和南桥芯片组成的结构。北桥集成了存储器控制器和 PCI 控制器，南桥集成了 ISA 控制器和 IDE（Integrated Drive Electronics）控制器（硬盘驱动器接口）。
+
+82443 BX 芯片采用了四端口加速技术，它把 CPU（支持单/双 Pentium 处理器）、AGP 端口、主存和 PCI 总线相互连接起来并控制四者的数据传输。它支持 1 GB 的扩展数据输出 EDO（Extended Data Output）DRAM 和 SDRAM 的主存，但不允许 EDO 和 SDRAM 混合使用，它也支持 Ultra DMA/33。
+
+82371 EB（Pentium II×4E）芯片是一个高度集成的多功能 I/O 芯片，它包括 PCI-ISA 桥接器，提供两个硬盘驱动器接口 IDE，支持 Ultra DMA/33 接口标准，具有 USB 控制器，支持两个 USB 端

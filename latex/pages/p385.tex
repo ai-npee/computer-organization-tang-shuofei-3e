@@ -1,0 +1,35 @@
+% Source printed 385; native visual transcription only.
+\TSPage{385}{9}{控制单元的功能}
+\begin{center}
+\begin{tikzpicture}[x=10mm,y=7mm,font=\small,>=stealth]
+\foreach \i/\op/\sig in {
+0/{PC$\to$Bus$\to$MAR}/{$\mathrm{PC_o,MAR_i}$},
+1/{M(MAR)$\to$MDR}/{$\mathrm{MAR_o,R}/\overline{\mathrm W}=\mathrm R,\mathrm{MDR_i}$},
+2/{MDR$\to$Bus$\to$IR}/{$\mathrm{MDR_o,IR_i}$},
+3/{(PC)+1$\to$PC}/{$+1$},
+4/{(PC)+Ad(IR)$\to$EAR}/{$\mathrm{PC_o,Ad(IR)_o},+,\mathrm{EAR_i}$},
+5/{EAR$\to$Bus$\to$MAR}/{$\mathrm{EAR_o,MAR_i}$},
+6/{ACC$\to$Bus$\to$MDR}/{$\mathrm{ACC_o,MDR_i}$},
+7/{MDR$\to$M(MAR)}/{$\mathrm{MDR_o,MAR_o,R}/\overline{\mathrm W}=\overline{\mathrm W}$}}
+{\node[draw,minimum width=31mm,minimum height=5mm] (n\i) at (0,-\i){\op};
+\node[anchor=west]at(1.78,-\i){\sig};
+\ifnum\i>0 \pgfmathtruncatemacro\pr{\i-1}\draw[->](n\pr)--(n\i);\fi}
+\draw(-2.2,.36)--(-1.67,.36) (-2.2,-3.36)--(-1.67,-3.36);
+\draw[<->](-1.83,.36)--node[left,align=center]{取\\指}(-1.83,-3.36);
+\draw(-2.2,-3.64)--(-1.67,-3.64) (-2.2,-7.36)--(-1.67,-7.36);
+\draw[<->](-1.83,-3.64)--(-1.83,-7.36);\node[rotate=270,font=\scriptsize]at(-2.18,-5.5){“STA * D”指令执行周期};
+\end{tikzpicture}
+\end{center}
+\TSCaption{9.7}{“STA * D”指令周期的信息流程及相应的控制信号}
+\end{answer}
+
+\TSSub{9.2.3}{多级时序系统}{385}
+1. 机器周期
+
+机器周期可看作所有指令执行过程中的一个基准时间，机器周期取决于指令的功能及器件的速度。确定机器周期时，通常要分析机器指令的执行步骤及每一步骤所需的时间。例如，取数、存数指令能反映存储器的速度及其与 CPU 的配合情况；加法指令能反映 ALU 的速度；条件转移指令因为要根据上一条指令的执行结果，经测试后才能决定是否转移，所需的时间较长。总之，通过对机器指令执行步骤的分析，会找到一个基准时间，在这个基准时间内，所有指令的操作都能结束。若以这个基准时间定为机器周期，显然不是最合理的。因为只有以完成复杂指令功能所需的时间（最长时间）作为基准，才能保证所有指令在此时间内完成全部操作，这对简单指令来说，显然是一种浪费。
+
+进一步分析发现，机器内的各种操作大致可归属为对 CPU 内部的操作和对主存的操作两大类，由于 CPU 内部的操作速度较快，CPU 访存的操作时间较长，因此通常以访问一次存储器的时间定为基准时间较为合理，这个基准时间就是机器周期。又由于不论执行什么指令，都需要访问存储器取出指令，因此在存储字长等于指令字长的前提下，取指周期也可看作机器周期。
+
+2. 时钟周期（节拍、状态）
+
+在一个机器周期里可完成若干个微操作，每个微操作都需要一定的时间，可用时钟信号来控制产生每一个微操作命令（如\TSRef{fig.9.3}{图 9.3}中的 $C_i$）。时钟就好比计算机的心脏，只要接通电源，计算

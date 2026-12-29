@@ -1,0 +1,6 @@
+\begin{tikzpicture}[x=.72cm,y=.67cm,every node/.style={font=\small,inner sep=1pt}]
+\draw(-.5,2.4)--(3.35,2.4);\draw(4.4,2.4)--(12.5,2.4);\node at(3.88,2.4){$\cdots$};
+\foreach \x/\t/\a in {0/{W/R}/{},1/REF/0,2/{W/R}/{},5.0/{W/R}/{},6.0/REF/126,7.0/{W/R}/{},8.0/REF/127,9.0/{W/R}/{},10.0/{W/R}/{},11.0/REF/{}}{\draw(\x,.9)--(\x,3.95);\node at(\x+.5,3.6){\t};\node at(\x+.5,2.67){\a};}
+\draw(3,.9)--(3,3.95);\draw(12,.9)--(12,3.95);
+\draw(0,2.4)--(0,-1);\draw(9,2.4)--(9,-1);\draw[<->](0,1.26)--(1,1.26)node[above,midway]{$t_{\rm M}$};\draw[<->](1,1.26)--(2,1.26)node[above,midway]{$t_{\rm R}$};\draw[<->](0,.15)--(2,.15)node[above,midway]{$t_{\rm C}$};\draw[<->](0,-.73)--(9,-.73)node[midway,above]{刷新间隔 128 个存取周期};
+\end{tikzpicture}

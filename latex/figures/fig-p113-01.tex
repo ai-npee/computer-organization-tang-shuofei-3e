@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=.84cm,y=.80cm,every node/.style={font=\small,inner sep=2pt},box/.style={draw,align=center},decision/.style={draw,diamond,aspect=2.2,inner sep=0pt,minimum width=2.4cm,align=center}]
+\node[box](st)at(3.2,6.45){开始};
+\node[box](cpu)at(3.2,5.4){CPU 发出访问地址};
+\node[decision](hit)at(3.2,4.03){命中?};
+\node[decision,minimum width=3.3cm](full)at(8.75,2.82){Cache 满?};
+\draw[->](st.south)--(cpu.north);\draw[->](cpu.south)--(hit.north);
+\node[box,minimum width=2.46cm](c)at(1.35,1.16){访问 Cache\\取出信息送 CPU};
+\node[box,minimum width=2.46cm](m)at(5.2,1.16){访问主存取出\\信息送 CPU};
+\node[box,minimum width=2.46cm](l)at(8.75,1.16){将新的主存块\\调入 Cache 中};
+\node[box,minimum width=2.46cm](r)at(12.35,1.16){执行替换算法\\腾出空位};
+\draw[->](hit.west)-| (c.north);\node[above]at(1.75,4.03){Y};
+\draw(hit.east)--(8.75,4.03);\draw[->](8.75,4.03)--(full.north);\draw[->](5.2,4.03)--(m.north);\node[above]at(4.7,4.03){N};
+\draw[->](full.south)--(l.north)node[left,midway]{N};\draw[->](full.east)-|(r.north);\node[above]at(11,2.82){Y};
+\draw[->](r.south)--(12.35,-.38)--(10.65,-.38)--(10.65,1.16)--(l.east);
+\draw(c.south)--(1.35,-.40)--(8.75,-.40)--(l.south);\draw(m.south)--(5.2,-.40);
+\node[box](fin)at(3.2,-1.34){结束};\draw[->](3.2,-.40)--(fin.north);
+\end{tikzpicture}

@@ -1,0 +1,47 @@
+\TSPage{212}{5}{输入输出系统}
+\begin{question}{c05.hw.033}{exercise}\TSQuestion{c05.hw.033}{5.33}
+试从下面7个方面比较程序查询、程序中断和 DMA 三种方式的综合性能。
+\begin{enumerate}[label=（\arabic*）,leftmargin=2em]
+\item 数据传送依赖软件还是硬件。
+\item 传送数据的基本单位。
+\item 并行性。
+\item 主动性。
+\item 传输速度。
+\item 经济性。
+\item 应用对象。
+\end{enumerate}
+\end{question}
+\begin{question}{c05.hw.034}{exercise}\TSQuestion{c05.hw.034}{5.34}
+解释周期挪用，分析周期挪用可能会出现的几种情况。
+\end{question}
+\begin{question}{c05.hw.035}{exercise}\TSQuestion{c05.hw.035}{5.35}
+试从5个方面比较程序中断方式和 DMA 方式的区别。
+\end{question}
+
+\TSAppendix{5A}{ASCII码}{212}
+
+\TSRef{tab.5.2}{表5.2}列出的 ASCII 码（American Standard Code for Information Interchange，美国信息交换标准码）是美国信息交换标准委员会制定的7位二进制码，共有128种字符，其中包括32个通用控制字符、10个十进制数码、52个英文大写与小写字母、34个专用符号（如\$、\%、+、=等）。除了32个控制字符不打印外，其余96个字符全部可以打印。
+
+ASCII 码由 $\mathrm b_7\mathrm b_6\mathrm b_5\mathrm b_4\mathrm b_3\mathrm b_2\mathrm b_1$ 这7个二进制位组成，书写上可用两位十六进制数表示，如“A”可用41H表示，“7”可用37H表示。为了提高信息传输的可靠性，通常增加一位 $\mathrm b_8$ 做校验位，这样一个字符就可用8位二进制代码表示。
+
+\begin{center}
+\TSTableCaption{5.2}{ASCII 码 $\mathrm b_7\mathrm b_6\mathrm b_5\mathrm b_4\mathrm b_3\mathrm b_2\mathrm b_1$}
+\setlength{\tabcolsep}{8.5pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{c|*{8}{c|}}
+\hline
+\rowcolor{gray!20}&\multicolumn{8}{c}{$\mathrm b_7\mathrm b_6\mathrm b_5$}\\\cline{2-9}
+\rowcolor{gray!20}\multirow{-2}{*}{$\mathrm b_4\mathrm b_3\mathrm b_2\mathrm b_1$}&000&001&010&011&100&101&110&111\\\hline
+0\,0\,0\,0 &NUL&DLE&SP&0&@&P&\textasciigrave&P\\\hline
+0\,0\,0\,1 &SOH&DC1&!&1&A&Q&a&q\\\hline
+0\,0\,1\,0 &STX&DC2&"&2&B&R&b&r\\\hline
+0\,0\,1\,1 &ETX&DC3&\#&3&C&S&c&s\\\hline
+0\,1\,0\,0 &EOT&DC4&\$&4&D&T&d&t\\\hline
+0\,1\,0\,1 &ENQ&NAK&\%&5&E&U&e&u\\\hline
+0\,1\,1\,0 &ACK&SYN&\&&6&F&V&f&v\\\hline
+0\,1\,1\,1 &BEL&ETB&'&7&G&W&g&w\\\hline
+1\,0\,0\,0 &BS&CAN&(&8&H&X&h&x\\\hline
+1\,0\,0\,1 &HT&EM&)&9&I&Y&i&y\\\hline
+1\,0\,1\,0 &LF&SUB&*&:&J&Z&j&z\\\hline
+1\,0\,1\,1 &VT&ESC&+&;&K&[&k&\{\\\hline
+\end{tabular}
+\end{center}

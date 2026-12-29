@@ -1,0 +1,42 @@
+{
+  "physical_pages": 437,
+  "printed_slots": 430,
+  "printed_nonblank": 424,
+  "true_blank_slots": [
+    2,
+    40,
+    216,
+    218,
+    374,
+    430
+  ],
+  "question_keys": 311,
+  "answer_keys": 79,
+  "questionfigure_blocks": 2,
+  "answerfigure_blocks": 1,
+  "cross_page_environments": 51,
+  "bookmarks": 229,
+  "named_destinations": 2146,
+  "links": 1162,
+  "external_links": [
+    [
+      2,
+      "https://github.com/ai-npee/computer-organization-tang-shuofei-3e"
+    ],
+    [
+      2,
+      "https://qm.qq.com/q/saxNRxmHaC"
+    ],
+    [
+      2,
+      "https://qm.qq.com/q/saxNRxmHaC"
+    ]
+  ],
+  "bitmap_pages": [],
+  "out_of_page_text": [],
+  "omission_pages": [
+    29
+  ],
+  "issues": [],
+  "sha256": "820de0b496f54335b75f203f9f79be3b7e12b48193268d27d920f83d9394e9d2"
+}

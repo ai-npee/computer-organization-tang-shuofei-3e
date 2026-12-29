@@ -1,0 +1,31 @@
+\TSPage{335}{7}{指令系统}
+试问还可安排多少条一地址指令？
+\end{question}
+\begin{question}{c07.hw.008}{exercise}\TSQuestion{c07.hw.008}{7.8} 某机指令字长16位，每个操作数的地址码为6位，设操作码长度固定，指令分为零地址、一地址和二地址三种格式。若零地址指令有 $M$ 种、一地址指令有 $N$ 种，则二地址指令最多有几种？若操作码位数可变，则二地址指令最多允许有几种？\end{question}
+\begin{question}{c07.hw.009}{exercise}\TSQuestion{c07.hw.009}{7.9} 试比较间接寻址和寄存器间接寻址。\end{question}
+\begin{question}{c07.hw.010}{exercise}\TSQuestion{c07.hw.010}{7.10} 试比较基址寻址和变址寻址。\end{question}
+\begin{question}{c07.hw.011}{exercise}\TSQuestion{c07.hw.011}{7.11} 画出先变址再间址及先间址再变址的寻址过程示意图。\end{question}
+\begin{question}{c07.hw.012}{exercise}\TSQuestion{c07.hw.012}{7.12} 画出“SUB @ R1”指令对操作数的寻址及减法过程的流程图。设被减数和结果存于 ACC 中，@ 表示间接寻址，R1 寄存器的内容为2074H。\end{question}
+\begin{question}{c07.hw.013}{exercise}\TSQuestion{c07.hw.013}{7.13} 画出执行“ADD * $-5$”指令（* 为相对寻址特征）的信息流程图。设另一个操作数和结果存于 ACC 中，并假设 $\mathrm{(PC)}=4000\mathrm H$。\end{question}
+\begin{question}{c07.hw.014}{exercise}\TSQuestion{c07.hw.014}{7.14} 设相对寻址的转移指令占两个字节，第一个字节是操作码，第二个字节是相对位移量，用补码表示。假设当前转移指令第一字节所在的地址为2000H，且 CPU 每取出一个字节便自动完成 $(\mathrm{PC})+1\to\mathrm{PC}$ 的操作。试问当执行“JMP * $+8$”和“JMP * $-9$”指令时，转移指令第二字节的内容各为多少？\end{question}
+\begin{question}{c07.hw.015}{exercise}\TSQuestion{c07.hw.015}{7.15} 一相对寻址的转移指令占3个字节，第一字节为操作码，第二、三字节为相对位移量，而且数据在存储器中采用以高字节地址为字地址的存放方式。假设 PC 当前值是4000H。试问当结果为0，执行“JZ * $+35$”和“JZ * $-17$”指令时，该指令的第二、第三字节的机器代码各为多少？\end{question}
+\begin{question}{c07.hw.016}{exercise}\TSQuestion{c07.hw.016}{7.16} 某机主存容量为 $4\ \mathrm M\times16$ 位，且存储字长等于指令字长，若该机指令系统可完成108种操作，操作码位数固定，且具有直接、间接、变址、基址、相对、立即等六种寻址方式，试回答以下问题。
+
+（1）画出一地址指令格式并指出各字段的作用。
+
+（2）该指令直接寻址的最大范围。
+
+（3）一次间接寻址和多次间接寻址的寻址范围。
+
+（4）立即数的范围（十进制表示）。
+
+（5）相对寻址的位移量（十进制表示）。
+
+（6）上述六种寻址方式的指令中哪一种执行时间最短，哪一种最长，为什么？哪一种便于程序浮动，哪一种最适合处理数组问题？
+
+（7）如何修改指令格式，使指令的寻址范围可扩大到4 M？
+
+（8）为使一条转移指令能转移到主存的任一位置，可采取什么措施？简要说明之。\end{question}
+\begin{question}{c07.hw.017}{exercise}\TSQuestion{c07.hw.017}{7.17} 举例说明哪几种寻址方式在指令的执行阶段不访问存储器，哪几种寻址方式在指令的执行阶段只需访问一次存储器？完成什么样的指令，包括取指令在内共访问存储器4次？\end{question}
+\begin{question}{c07.hw.018}{exercise}\TSQuestion{c07.hw.018}{7.18} 某机器共能完成78种操作，若指令字长为16位，试问一地址格式的指令地址码可取几位？若想使指令寻址范围扩大到 $2^{16}$，可采用什么方法？举出三种不同例子并加以说明。\end{question}
+\begin{question}{c07.hw.019}{exercise}\TSQuestion{c07.hw.019}{7.19} CPU 内有32个32位的通用寄存器，设计一种能容纳64种操作的指令系统。假设指令字长等于机器字长，试回答以下问题。

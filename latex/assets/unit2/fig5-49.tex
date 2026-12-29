@@ -1,0 +1,43 @@
+\begin{tikzpicture}[x=.76cm,y=.76cm,font=\small,>=stealth,blk/.style={draw,align=center,minimum width=1.3cm,minimum height=1.5cm}]
+\begin{scope}
+\node[blk](mem)at(.75,1.5){主存};
+\node[blk](cpu)at(3.2,1.5){CPU};
+\foreach \x/\id/\lbl in {5.4/1/1,7.8/2/2,11.4/3/$n$}{
+\node[blk](dma\id)at(\x,1.5){DMA\\接口 \lbl};
+\draw({\x+.34},2.5)--({\x+.34},4.78);\fill({\x+.34},4.78)circle(.05);
+\draw({\x-.26},2.5)--({\x-.26},4.05);\fill({\x-.26},4.05)circle(.05);
+\draw[->](\x,2.5)--(\x,3.32);
+\draw[dashed]({\x-.58},.51)arc(180:0:.42 and .37);
+}
+\node at(9.6,1.5){$\cdots$};
+\draw(.41,2.5)--(.41,4.78)--(12,4.78)--(12,2.5);\node[above left]at(12,4.78){数据线};
+\draw(1.08,2.5)--(1.08,4.05)--(11.77,4.05)--(11.77,2.5);\node[above left]at(11.77,4.05){地址线};
+\draw(3.74,2.5)--(3.74,4.78);\fill(3.74,4.78)circle(.05);
+\draw(3.03,2.5)--(3.03,4.05);\fill(3.03,4.05)circle(.05);
+\draw[->](11.4,3.32)--(2.65,3.32)--(2.65,2.5);
+\node[above left]at(11.35,3.32){DMA请求};
+\draw[->](2.65,.5)--(2.65,-.22)--(4.82,-.22)--(4.82,.5);
+\node[below]at(3.75,-.22){DMA响应};
+\draw[->](5.69,.5)--(5.69,-.22)--(7.22,-.22)--(7.22,.5);
+\draw[->](8.09,.5)--(8.09,-.22)--(10.82,-.22)--(10.82,.5);
+\draw(11.69,.5)--(11.69,-.22)--(12.38,-.22);
+\node[above]at(1.8,4.05){I/O总线};\node at(6.3,-1.07){（a）具有公共请求线的 DMA 请求};
+\end{scope}
+\begin{scope}[shift={(0,-9.25)}]
+\draw(0,.25)rectangle(1.35,8.05);
+\node at(.675,4.15){CPU};
+\foreach \x/\id in {4.6/1,7.55/2,10.5/3}{
+\node[blk,minimum width=1.72cm](dma\id)at(\x,1){DMA\\接口 \id};
+\draw({\x+.55},2)--({\x+.55},7.42);\fill({\x+.55},7.42)circle(.05);
+\draw({\x+.13},2)--({\x+.13},6.7);\fill({\x+.13},6.7)circle(.05);
+\pgfmathsetmacro{\yr}{2.64+1.45*\id}
+\draw[->]({\x-.34},2)--({\x-.34},\yr)--(1.35,\yr);\node[above right,inner sep=1pt]at(1.35,\yr){DMA请求 \id};
+\draw[->](1.35,{\yr-.66})--({\x-.85},{\yr-.66})--({\x-.85},2);\node[above right,inner sep=1pt]at(1.35,{\yr-.66}){DMA响应 \id};
+}
+\node[blk,minimum width=1.72cm](mem)at(13.4,1){主存};
+\draw(1.35,7.42)--(14.0,7.42)--(14,2);\node[above left]at(14,7.42){数据线};
+\draw(1.35,6.7)--(12.88,6.7)--(12.88,2);\node[above left]at(12.88,6.7){地址线};
+\node[above,inner sep=1pt]at(6.4,7.42){I/O总线};
+\node at(7,-.6){（b）独立的 DMA 请求};
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=.78cm,y=.85cm,font=\small,>=stealth]
+\draw(0,5.55)--(2.4,5.55)--(2.4,3.55)--(2.84,3.55)--(2.84,5.55)--(5.8,5.55)--(5.8,3.55)--(6.97,3.55)--(6.97,5.55)--(10.13,5.55)--(10.13,3.55)--(11.22,3.55)--(11.22,5.55)--(12.7,5.55);
+\node[left]at(.15,5.1){CPU};
+\node[above]at(1.2,5.55){执行主程序};
+\node[above]at(4.32,5.55){继续执行主程序};
+\node[above]at(8.55,5.55){继续执行主程序};
+\node[below,align=center]at(2.62,3.55){启动\\打印机};
+\foreach \x in {5.8,10.13}{
+\draw[->](\x,4.25)--(\x,3.55);
+\node[align=center,left,inner sep=1pt]at(\x,4.55){响\\应\\中\\断};
+\node[below,align=center]at({\x+.5},3.55){传送\\数据};
+}
+\draw[->](2.4,4.15)--(2.4,3.55); \draw[->](2.84,4.9)--(2.84,5.55);
+\foreach \x in {6.97,11.22}{\draw[->](\x,4.9)--(\x,5.55); \node[align=center,right,inner sep=1pt]at(\x,4.52){中\\断\\返\\回};}
+\draw (0,.0)--(2.4,.0)--(2.4,2.0)--(5.8,2.0)--(5.8,0)--(6.97,0)--(6.97,2)--(10.13,2)--(10.13,0)--(11.22,0)--(11.22,2)--(12.7,2);
+\node[left]at(.15,.3){打印机};\node[below]at(1.4,0){空闲};\node[below]at(4.0,2){准备};\node[below]at(8.3,2){打印};\node[below]at(12,2){打印};
+\foreach \x in {5.8,10.13}{\draw[->](\x,.6)--(\x,0);\node[left,align=center,inner sep=1pt]at(\x,1.05){发\\中\\断\\请\\求};\node[below,align=center]at({\x+.5},0){接收\\数据};}
+\foreach \x in {2.4,6.97,11.22}{\draw[->](\x,1.45)--(\x,2);}
+\end{tikzpicture}

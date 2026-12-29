@@ -1,0 +1,24 @@
+\TSPage{77}{4}{存储器}
+\begin{center}
+\input{figures/fig-p077-01.tex}
+\TSCaption{4.11}{静态 RAM 的基本单元电路}
+\end{center}
+\noindent 与 A$'$点置成完全相反的电平。这样，就把欲写入的信息写入该基本单元电路中。如欲写入“1”，即 $\mathrm D_{\rm IN}=1$，经两个写放大器使位线 A 为高电平，位线 A$'$为低电平，结果使 A 点为高，A$'$点为低，即写入了“1”信息。
+
+（2）静态 RAM 芯片举例
+
+Intel 2114 芯片的基本单元电路由 6 个 MOS 管组成，\TSRef{fig.4.12}{图 4.12} 是一个容量为 1 K$\times$4 位的 2114 外特性示意图。
+
+\par\noindent\begin{minipage}[t]{.55\linewidth}\vspace{0pt}
+图中，$A_9\sim A_0$ 为地址输入端；$\mathrm{I/O}_1\sim\mathrm{I/O}_4$ 为数据输入输出端；$\overline{\mathrm{CS}}$ 为片选信号（低电平有效）；$\overline{\mathrm{WE}}$ 为写允许信号（低电平为写，高电平为读）；$V_{\rm CC}$ 为电源端；GND 为接地端。
+
+2114 RAM 芯片的结构示意图如 \TSRef{fig.4.13}{图 4.13} 所示。图中存储矩阵由 $64\times64$ 个基本单元电路组成，列 I/O 电路即读/写电路。10 根地址线分为行地址 $A_8\sim A_3$ 和列地址 $A_9$、$A_2$、$A_1$、$A_0$，4 根数据线为
+\end{minipage}\hfill
+\begin{minipage}[t]{.41\linewidth}\vspace{0pt}\centering
+\input{figures/fig-p077-02.tex}
+\TSCaption{4.12}{Intel 2114 外特性示意图}
+\end{minipage}
+
+\noindent $\mathrm{I/O}_4\sim\mathrm{I/O}_1$，它们是受输入输出三态门控制的双向总线。当 $\overline{\mathrm{CS}}$ 和 $\overline{\mathrm{WE}}$ 均为低电平时，输入三态门打开，$\mathrm{I/O}_4\sim\mathrm{I/O}_1$ 上的数据即写入指定地址单元中。当 $\overline{\mathrm{CS}}$ 为低电平、$\overline{\mathrm{WE}}$ 为高电平时，输出三态门打开，列 I/O 电路的输出经片内总线输出至数据线 $\mathrm{I/O}_4\sim\mathrm{I/O}_1$ 上。
+
+2114 RAM 芯片内的存储矩阵结构如 \TSRef{fig.4.14}{图 4.14} 所示。其中每一个小方块均为一个由 6 个 MOS 管组成的基本单元电路，排列成 $64\times64$ 矩阵，64 列对应 64 对 $\mathrm T_7$、$\mathrm T_8$ 管。又将 64 列分成 4 组，每组包含 16 列，并与一个读/写电路相连，读/写电路受 $\overline{\mathrm{WE}}$ 和 $\overline{\mathrm{CS}}$ 控制，4 个读/写电路对应 4 根数

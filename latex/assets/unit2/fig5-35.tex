@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=.77cm,y=.77cm,font=\small,>=stealth]
+\draw[dash dot](1.4,.2)rectangle(9.1,6.18);
+\node[draw,minimum width=3.25cm,minimum height=.65cm](db)at(6.16,5.15){数据缓冲寄存器};
+\node[draw,minimum width=3.25cm,minimum height=.65cm](sel)at(6.16,1.04){设备选择电路};
+\draw[<-,double,thick](-.12,5.15)--(db.west);\node[left]at(-.12,5.15){数据线};\node[above]at(1.11,5.15){\TSCircle{8}};
+\draw[->,double,thick](10.25,5.15)--(db.east);\node[right]at(10.25,5.15){输入数据};\node[above]at(9.35,5.15){\TSCircle{5}};
+\draw[->,double,thick](-.12,1.04)--(sel.west);\node[left]at(-.12,1.04){地址线};\node[above]at(1.11,1.04){\TSCircle{1}};
+\draw(4.45,2.99)rectangle(5.95,3.82);\node[below right,inner sep=1pt]at(4.45,3.82){Q};\node at(5.2,3.2){D};
+\draw(6.96,2.99)rectangle(8.46,3.82);\node[below right,inner sep=1pt]at(6.96,3.82){Q};\node at(7.71,3.2){B};
+\foreach \x in {4.37,6.03,6.88,8.54}{\draw(\x,3.4)circle(.08);}
+\draw(6.11,3.4)--(6.8,3.4);\fill(6.43,3.4)circle(.055);
+\draw(2.63,2.24)rectangle(3.12,3.06);\node at(2.875,2.65){\&};\draw(3.2,2.65)circle(.08);
+\draw[->](-.12,2.76)--(2.63,2.76);\node[left]at(-.12,2.76){启动命令};\node[above]at(1.11,2.76){\TSCircle{3}};
+\draw(3.28,2.65)--(6.43,2.65)--(6.43,3.4);
+\draw(5.1,1.46)--(5.1,1.95)--(2.04,1.95)--(2.04,2.43)--(2.63,2.43);\node[right]at(5.1,1.8){SEL};\node at(3.5,2.18){\TSCircle{2}};
+\draw(4.71,3.82)--(4.71,4.27)--(-.12,4.27);\draw[->](.5,4.27)--(-.12,4.27);
+\node[left]at(-.12,4.27){准备就绪};\node[above]at(1.11,4.27){\TSCircle{7}};
+\draw[->](7.24,3.82)--(7.24,4.27)--(10.25,4.27);\node[right]at(10.25,4.27){启动设备};\node[above]at(9.35,4.27){\TSCircle{4}};
+\draw[->](10.25,2.2)--(9.04,2.2)--(4.04,2.2)--(4.04,3.4)--(4.29,3.4);
+\draw(8.62,3.4)--(8.94,3.4)--(8.94,2.2);\fill(8.94,2.2)circle(.05);
+\node[right]at(10.25,2.2){设备工作结束};\node[above]at(9.35,2.2){\TSCircle{6}};
+\end{tikzpicture}

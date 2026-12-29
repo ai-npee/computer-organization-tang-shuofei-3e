@@ -1,0 +1,43 @@
+\TSPage{111}{4}{存储器}
+上述第一种情况为 CPU 访问 Cache 命中，第二种情况为 CPU 访问 Cache 不命中。由于缓存的块数 $C$ 远小于主存的块数 $M$，因此，一个缓存块不能唯一地、永久地只对应一个主存块，故每个缓存块需设一个标记（参见 \TSRef{fig.4.49}{图 4.49}），用来表示当前存放的是哪一个主存块，该标记的内容相当于主存块的编号。CPU 读信息时，要将主存地址的高 $m$ 位（或 $m$ 位中的一部分）与缓存块的标记进行比较，以判断所读的信息是否已在缓存中（参见 \TSRef{fig.4.54}{图 4.54}）。
+
+Cache 的容量与块长是影响 Cache 效率的重要因素，通常用“命中率”来衡量 Cache 的效率。命中率是指 CPU 要访问的信息已在 Cache 内的比率。
+
+在一个程序执行期间，设 $N_{\mathrm c}$ 为访问 Cache 的总命中次数，$N_{\mathrm m}$ 为访问主存的总次数，则命中率 $h$ 为
+\[
+h=\frac{N_{\mathrm c}}{N_{\mathrm c}+N_{\mathrm m}}
+\]
+设 $t_{\mathrm c}$ 为命中时的 Cache 访问时间，$t_{\mathrm m}$ 为未命中时的主存访问时间，$1-h$ 表示未命中率，则 Cache-主存系统的平均访问时间 $t_{\mathrm a}$ 为
+\[
+t_{\mathrm a}=ht_{\mathrm c}+(1-h)t_{\mathrm m}
+\]
+当然，以较小的硬件代价使 Cache-主存系统的平均访问时间 $t_{\mathrm a}$ 越接近于 $t_{\mathrm c}$ 越好。用 $e$ 表示访问效率，则有
+\[
+e=\frac{t_{\mathrm c}}{t_{\mathrm a}}\times100\%=\frac{t_{\mathrm c}}{ht_{\mathrm c}+(1-h)t_{\mathrm m}}\times100\%
+\]
+可见，为提高访问效率，命中率 $h$ 越接近 1 越好。
+
+\begin{question}{c04.ex.007}{example}
+\TSExample{c04.ex.007}{4.7} 假设 CPU 执行某段程序时，共访问 Cache 命中 2 000 次，访问主存 50 次。已知 Cache 的存取周期为 50 ns，主存的存取周期为 200 ns。求 Cache-主存系统的命中率、效率和平均访问时间。
+\end{question}
+\begin{answer}{c04.ex.007}{example}
+\TSAnswer{（1）Cache 的命中率为}
+\[
+2000/(2000+50)=0.97
+\]
+（2）由题可知，访问主存的时间是访问 Cache 时间的 4 倍（$200/50=4$）。
+
+设访问 Cache 的时间为 $t$，访问主存的时间为 $4t$，Cache-主存系统的访问效率为 $e$，则
+\[
+\begin{aligned}
+e&=\frac{\text{访问 Cache 的时间}}{\text{平均访问时间}}\times100\%\\
+&=\frac{t}{0.97\times t+(1-0.97)\times4t}\times100\%=91.7\%
+\end{aligned}
+\]
+（3）平均访问时间为
+\[
+50\,\mathrm{ns}\times0.97+200\,\mathrm{ns}\times(1-0.97)=54.5\,\mathrm{ns}
+\]
+\end{answer}
+
+一般而言，Cache 容量越大，其 CPU 的命中率就越高。当然容量也没必要太大，太大会增加成本，而且当 Cache 容量达到一定值时，命中率已不因容量的增大而有明显的提高。因此，Cache 容量是总成本价与命中率的折中值。例如，80386 的主存最大容量为 4 GB，与其配套的 Cache 容

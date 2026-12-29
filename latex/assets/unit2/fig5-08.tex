@@ -1,0 +1,6 @@
+\begin{tikzpicture}[x=.52cm,y=.52cm,font=\scriptsize,>=stealth]
+\node[draw,align=center,minimum height=1.75cm,minimum width=.8cm](m)at(0,0){主\\[2pt]机};
+\foreach \n/\yy in {1/1.5,2/0,3/-1.5}{
+\node[draw,minimum width=1.65cm,minimum height=.49cm](d\n)at(4.3,\yy){I/O设备 \n};
+\draw[<->,double,thick]([yshift={\yy*3mm}]m.east)--(d\n.west);}
+\end{tikzpicture}

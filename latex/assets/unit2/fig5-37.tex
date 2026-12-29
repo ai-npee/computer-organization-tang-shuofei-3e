@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=.65cm,y=.65cm,font=\small,>=stealth]
+\draw (1,3.95)rectangle(2.83,5.36);
+\node at(1.915,4.95){INTR};\node at(1.38,4.18){D};\draw(2.32,3.95)--(2.49,4.2)--(2.66,3.95);
+\draw(4.7,3.5)rectangle(6.55,4.76);\node at(5.625,3.9){MASK};\node at(6.0,4.54){$\overline{\mathrm Q}$};
+\draw(6,4.85)circle(.09);
+\draw(1.15,2.82)rectangle(2.25,3.4);\node at(1.7,3.11){1};
+\draw(1.7,3.49)circle(.09);
+\draw(1.15,1.72)rectangle(2.25,2.32);\node at(1.7,2.02){\&};
+\draw(1.7,2.41)circle(.09);
+\draw(.82,-.3)rectangle(2.58,.68);\node at(1.2,.45){Q};\node at(1.97,.02){D};
+\draw(1.2,.68)--(1.2,1.4)--(1.46,1.4)--(1.46,1.72);
+\draw(1.95,1.72)--(1.95,1.09)--(3.65,1.09)--(3.65,5.5)--(6,5.5)--(6,4.94);
+\draw(1.7,2.5)--(1.7,2.82);\draw(1.7,3.58)--(1.7,3.95);
+\draw(-.48,3.62)--(2.49,3.62)--(2.49,3.95);
+\node[align=center,left,font=\scriptsize]at(-.48,3.62){来自CPU的\\中断查询信号};
+\end{tikzpicture}

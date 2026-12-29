@@ -1,0 +1,17 @@
+\TSPage{197}{5}{输入输出系统}
+\begin{answer}{c05.ex.002}{example}\TSAnswer{}链式排队线路和设备编码器如\TSRef{fig.5.42}{图5.42}所示。图中 $\mathrm{INTR}_i(i=\mathrm{A,B,C})$ 为中断请求信号，有请求时 $\mathrm{INTR}_i=1$（即 $\overline{\mathrm{INTR}_i}=0$），$\mathrm{INTP}_i(i=\mathrm{A,B,C})$ 为排队器输出，INTA 为中断响应信号。点画线框内为设备编码器。当中断响应信号 INTA 有效时，被选中的排队信号 $\mathrm{INTP}_i$ 通过设备编码器形成的向量地址可通过数据总线送至 CPU。
+
+\begin{center}\input{assets/unit2/fig5-42.tex}\TSCaption{5.42}{例5.2电路图}\end{center}
+\end{answer}
+
+\TSSub{5.5.4}{I/O中断处理过程}{197}
+
+\noindent 1. CPU 响应中断的条件和时间
+
+CPU 响应 I/O 设备提出中断请求的条件是必须满足 CPU 中的允许中断触发器 EINT 为“1”。该触发器可用开中断指令置位（称为开中断）；也可用关中断指令或硬件自动使其复位（称为关中断）。
+
+由图5.37分析可知，I/O 设备准备就绪的时间（即 $\mathrm D=1$）是随机的，而 CPU 是在统一的时刻（每条指令执行阶段结束前）向接口发中断查询信号，以获取 I/O 的中断请求。因此，CPU 响应中断的时间一定是在每条指令执行阶段的结束时刻。
+
+\noindent 2. I/O中断处理过程
+
+下面以输入设备为例，结合图5.41，说明 I/O 中断处理的全过程。当 CPU 通过 I/O 指令的

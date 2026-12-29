@@ -1,0 +1,39 @@
+\TSPage{338}{8}{CPU 的结构和功能}
+印机请求打印一行字符），即处理中断的能力。
+
+总之，CPU 必须具有控制程序的顺序执行（称指令控制）、产生完成每条指令所需的控制命令（称操作控制）、对各种操作加以时间上的控制（称时间控制）、对数据进行算术运算和逻辑运算（数据加工）以及处理中断等功能。
+\TSSub{8.1.2}{CPU 结构框图}{338}
+根据 CPU 的功能不难设想，要取指令，必须有一个寄存器专用于存放当前指令的地址；要分析指令，必须有存放当前指令的寄存器和对指令操作码进行译码的部件；要执行指令，必须有一个能发出各种操作命令序列的控制部件 CU；要完成算术运算和逻辑运算，必须有存放操作数的寄存器和实现算逻运算的部件 ALU；为了处理异常情况和特殊请求，还必须有中断系统。可见，CPU 可由四大部分组成，如图8.1所示。将图8.1细化，又可得图8.2。图中 ALU 部件实际上只对 CPU 内部寄存器的数据进行操作，有关 ALU 的内容已在第6章中有所介绍。
+
+\noindent\begin{minipage}[t]{.48\linewidth}\centering\vspace{0pt}\vspace{13mm}
+\begin{tikzpicture}[font=\small,>=stealth,x=.76cm,y=.64cm]
+\draw(0,0)rectangle(4.15,4.55);\node at(.5,4.12){CPU};
+\foreach \x/\y/\t in {.62/2.35/ALU,2.23/2.35/寄存器,.62/.5/{中断\\系统},2.23/.5/CU}{\draw(\x,\y)rectangle(\x+1.35,\y+1.45);\node[align=center]at(\x+.675,\y+.725){\t};}
+\foreach \x/\t in {5.15/{控制\\总线},6.25/{数据\\总线},7.35/{地址\\总线}}{\draw(\x,0)--(\x,4.55);\draw(\x+.26,0)--(\x+.26,4.55);\node[font=\small,align=center]at(\x-.28,.83){\t};}
+\draw[<->,line width=1pt](4.15,3.8)--(5.15,3.8);\draw[<->,line width=1pt](4.15,2.95)--(6.25,2.95);\draw[->,line width=1pt](4.15,2.1)--(7.35,2.1);
+\draw[decorate,decoration={brace,mirror,amplitude=4pt}](5.15,-.18)--(7.61,-.18)node[midway,below=4pt]{系统总线};
+\end{tikzpicture}
+\TSCaption{8.1}{使用系统总线的 CPU}
+\end{minipage}\hfill\begin{minipage}[t]{.50\linewidth}\centering\vspace{0pt}
+\begin{tikzpicture}[font=\small,>=stealth,x=.78cm,y=.64cm]
+\draw[dash dot](0,0)rectangle(4.0,5.6);\node at(2,5.2){ALU};
+\foreach \y/\t in {3.9/状态标志,2.9/移位,1.9/取反}{\draw(1.1,\y)rectangle(3.25,\y+.66);\node[align=center]at(2.175,\y+.33){\t};\draw[<->](.25,\y+.33)--(1.1,\y+.33);\draw[<->](3.25,\y+.33)--(4.8,\y+.33);}
+\draw(1.1,.28)rectangle(3.25,1.38);\node[align=center]at(2.175,.83){算术和\\布尔逻辑};\draw[<->](.25,.83)--(1.1,.83);\draw[<->](3.25,.83)--(4.8,.83);\draw(.25,.83)--(.25,4.23);
+\draw(4.8,0)rectangle(5.65,5.6);\node[rotate=90]at(5.225,2.8){内部 CPU 数据总线};
+\draw(7.05,1.7)rectangle(8.5,5.6);\node[align=center]at(7.775,3.65){寄存器};\node at(6.37,3.55){$\vdots$};
+\foreach \y in {5.15,4.65,2.15}{\draw[<->](5.65,\y)--(7.05,\y);}
+\draw(7.05,0)rectangle(8.5,.95);\node at(7.775,.475){CU};
+\draw(7.05,-1.7)rectangle(8.5,-.65);\node[align=center]at(7.775,-1.175){中断\\系统};
+\draw[<->](7.775,.95)--(7.775,1.7);\draw[->](7.775,-.65)--(7.775,0);
+\draw[<->,line width=.8pt](5.65,.48)--(7.05,.48);
+\draw[->,line width=.8pt](6.35,.48)--(6.35,2.15);
+\draw[->,line width=.8pt](7.05,-1.17)--(6.65,-1.17)--(6.65,-1.5)--(2.1,-1.5)--(2.1,0);\node at(4.2,-1.18){控制信号};
+\end{tikzpicture}
+\TSCaption{8.2}{CPU 的内部结构}
+\end{minipage}
+\TSSub{8.1.3}{CPU 的寄存器}{338}
+第4章图4.2示出了存储器速度、容量和位价的关系，最上层的寄存器速度最快，容量最小，位价最贵，它们通常设在 CPU 内部。CPU 中的寄存器大致可分两类：一类属于用户可见寄存器，用户可对这类寄存器编程，以及通过优化使 CPU 因使用这类寄存器而减少对主存的访问次数；另一类属于控制和状态寄存器，用户不可对这类寄存器编程，它们被控制部件使用，以控制 CPU 的操作，也可被带有特权的操作系统程序使用，从而控制程序的执行。
+
+1. 用户可见寄存器
+
+通常 CPU 执行机器语言访问的寄存器为用户可见寄存器，按其特征又可分为以下几类。

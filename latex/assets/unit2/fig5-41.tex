@@ -1,0 +1,39 @@
+\begin{tikzpicture}[x=.64cm,y=.64cm,font=\small,>=stealth,blk/.style={draw,align=center,minimum height=.65cm,inner sep=2pt}]
+\draw[dash dot](1.2,.2)rectangle(10,12.84);
+\node[blk,minimum width=1.95cm](enc)at(7.1,11.05){设备编码器};
+\node[blk,minimum width=1.95cm](prio)at(7.1,9.66){排队器};
+\draw[->](prio)--(enc);
+\draw[->,double,thick](enc.north)--(7.1,12.0)--(.1,12.0);\node[left]at(.1,12.0){向量地址};\node[above]at(.9,12.0){\TSCircle{8}};
+\draw[->](.1,10.48)--(6.4,10.48)--(6.4,10.6);\node[left,align=center]at(.1,10.48){中断响应\\INTA};\node[above]at(.9,10.48){\TSCircle{7}};
+\draw[->](prio.east)--(10.78,9.66);\node[right,align=left,anchor=south west,inner sep=1pt]at(10.78,9.66){至低一级\\的排队器};
+\draw[->](10.78,8.94)--(7.9,8.94)--(7.9,9.15);\node[right,align=left,anchor=north west,inner sep=1pt]at(10.78,8.94){来自高一级\\的排队器};
+\draw(5.04,7.38)rectangle(6.62,8.78);
+\node[above right,inner sep=1pt]at(5.04,8.18){Q};\node[left,inner sep=1pt]at(6.62,8.52){$\overline Q$};
+\node at(5.83,8.05){INTR};\node at(5.31,7.62){D};\draw(6.2,7.38)--(6.35,7.62)--(6.5,7.38);
+\draw (6.38,8.88)circle(.085);\draw[->](6.38,8.965)--(6.38,9.15);
+\draw[->](5.27,8.78)--(5.27,8.96)--(.1,8.96);\node[left]at(.1,8.96){中断请求};\node[above]at(.9,8.96){\TSCircle{6}};
+\draw(7.43,6.93)rectangle(9.15,8.12);\node at(8.29,7.29){MASK};\node at(8.92,7.86){$\overline Q$};\draw(8.92,8.21)circle(.09);
+\draw(4.95,6.53)rectangle(5.7,7.07);\node at(5.325,6.8){1};\draw(5.325,7.15)circle(.08);
+\draw(4.95,5.56)rectangle(5.7,6.1);\node at(5.325,5.83){\&};\draw(5.325,6.18)circle(.08);
+\draw(5.325,7.23)--(5.325,7.38) (5.325,6.26)--(5.325,6.53);
+\draw(5.54,5.56)--(5.54,5.16)--(7.12,5.16)--(7.12,8.44)--(8.92,8.44)--(8.92,8.3);
+\draw(6.35,7.38)--(6.35,6.86)--(10.78,6.86);\node[right]at(10.78,6.86){中断查询};\node[above]at(10.27,6.86){\TSCircle{5}};
+\draw(5.04,3.9)rectangle(6.62,4.82); \node at(5.82,4.32){D};\node[above right,inner sep=1pt]at(5.04,4.11){Q};
+\draw(7.56,3.9)rectangle(9.14,4.82); \node at(8.35,4.32){B};\node[above right,inner sep=1pt]at(7.56,4.11){Q};
+\foreach \xx in {4.96,6.70,7.48,9.22}{\draw(\xx,4.33)circle(.08);}
+\draw(5.21,4.82)--(5.21,5.56);
+\draw[->](7.85,4.82)--(7.85,5.18)--(10.78,5.18);\node[right]at(10.78,5.18){启动设备};\node[above]at(10.27,5.18){\TSCircle{2}};
+\draw(6.78,4.33)--(7.4,4.33); \fill(7.04,4.33)circle(.05);
+\draw(1.65,3.08)rectangle(4.25,4.85);\node[above]at(2.95,4.12){命令译码};
+\draw(3.45,3.82)rectangle(3.94,4.35);\node at(3.695,4.085){\&};\draw(4.02,4.085)circle(.08);
+\draw[->](.1,4.17)--(3.45,4.17);\node[left]at(.1,4.17){启动命令};\node[above]at(.9,4.17){\TSCircle{1}};
+\draw(4.1,4.085)--(7.04,4.085)--(7.04,4.33);
+\node[blk,minimum width=2.7cm](sel)at(6.56,2.38){设备选择电路};
+\draw[->,double,thick](.1,2.38)--(sel.west);\node[left]at(.1,2.38){地址线};
+\draw(6.0,2.89)--(6.0,3.43)--(3.12,3.43)--(3.12,3.98)--(3.45,3.98);\node[right]at(6.0,3.19){SEL};
+\draw[->](10.78,3.58)--(5.0,3.58)--(4.64,3.58)--(4.64,4.33)--(4.88,4.33);
+\draw(9.3,4.33)--(9.75,4.33)--(9.75,3.58);\fill(9.75,3.58)circle(.05);\node[right]at(10.78,3.58){设备工作结束};\node[above]at(10.27,3.58){\TSCircle{4}};
+\node[blk,minimum width=3.3cm](buf)at(6.87,.98){数据缓冲寄存器};
+\draw[->,double,thick](buf.west)--(.1,.98);\node[left]at(.1,.98){数据线};\node[above]at(.9,.98){\TSCircle{9}};
+\draw[->,double,thick](10.78,.98)--(buf.east);\node[right]at(10.78,.98){输入数据};\node[above]at(10.27,.98){\TSCircle{3}};
+\end{tikzpicture}

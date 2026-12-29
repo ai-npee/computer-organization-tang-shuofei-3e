@@ -1,0 +1,28 @@
+\begin{tikzpicture}[x=.66cm,y=.66cm,font=\small,>=stealth,blk/.style={draw,minimum width=1.1cm,minimum height=1.66cm,align=center}]
+\foreach \dy/\cap/\kind in {5.2/链式多路型DMA接口/a,0/独立请求多路型DMA接口/b}{
+\begin{scope}[shift={(0,\dy)}]
+\draw[<->,double,thick](-.7,4.3)--(13.6,4.3);
+\node[blk](mem)at(.15,1.97){主存};
+\node[blk](cpu)at(2.5,1.97){CPU};
+\node[blk,minimum width=1.8cm](dma)at(5.3,1.97){DMA\\接口};
+\foreach \x in {.15,2.5,5.3}{\draw[<->,double,thick](\x,3.24)--(\x,4.3);}
+\draw[->](dma.west |- 0,2.56)--(cpu.east |- 0,2.56);
+\draw[<-](dma.west |- 0,1.8)--(cpu.east |- 0,1.8);
+\foreach \x/\idx in {8.05/1,10.27/2,12.8/3}{
+\node[draw,minimum width=1.1cm,minimum height=1.1cm](dev\idx)at(\x,2.4){设备};
+\draw[<->,double,thick](\x,3.24)--(\x,4.3);
+}
+\node at(11.53,2.4){$\cdots$};
+\if a\kind
+\draw[->](dma.east |- 0,1.15)--(7.63,1.15)--(7.63,1.57);
+\draw[->](8.3,1.57)--(8.3,1.15)--(9.85,1.15)--(9.85,1.57);
+\draw[->](10.52,1.57)--(10.52,1.15)--(12.38,1.15)--(12.38,1.57);
+\draw(13.06,1.57)--(13.06,1.15)--(14,1.15);
+\draw[->](14,.8)--(dma.east |- 0,.8);
+\foreach \x in {8.45,10.66,13.2}{\draw(\x,1.57)--(\x,.8);\fill(\x,.8)circle(.045);}
+\else
+\foreach \x/\y in {8.05/1.44,10.27/1.12,12.8/.80}{\draw[<->](dma.east |- 0,\y)--(\x,\y)--(\x,1.57);}
+\fi
+\node at(6.6,-.05){（\kind）\cap};
+\end{scope}}
+\end{tikzpicture}

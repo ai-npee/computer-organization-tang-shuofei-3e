@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=.72cm,y=.63cm,every node/.style={font=\small,inner sep=1pt}]
+\draw(0,3.9)rectangle(1.8,4.9);\node at(.9,4.4){控制逻辑};
+\draw(2.2,4)rectangle(6.3,4.85);\node at(4.25,4.42){数据缓冲区};
+\draw(2.2,2.48)rectangle(6.3,3.52);\node at(4.25,3){Y 控制};
+\draw(2.2,.3)rectangle(6.3,1.79);\node[align=center]at(4.25,1.04){$128\times128$\\存储矩阵};
+\draw(.25,2.37)rectangle(1.6,3.61);\node at(.925,2.99){Y 译码};
+\draw(.25,-.07)rectangle(1.6,1.96);\node[align=center]at(.925,.9){X\\译\\码};
+\draw(-.62,4.65)--(0,4.65)node[left,pos=0]{$\overline{\mathrm{PD}}$/Progr};
+\draw(-.6,4.19)--(0,4.19)node[left,pos=0]{$\overline{\mathrm{CS}}$};
+\draw(-.55,3.46)--(.25,3.46)node[left,pos=0]{$A_{10}$};\draw(-.55,2.64)--(.25,2.64)node[left,pos=0]{$A_7$};\node at(-.3,3.05){$\vdots$};
+\draw(-.55,1.78)--(.25,1.78)node[left,pos=0]{$A_6$};\draw(-.55,.18)--(.25,.18)node[left,pos=0]{$A_0$};\node at(-.3,.98){$\vdots$};
+\foreach \y in{3.31,2.71,1.65,.58}{\draw(1.6,\y)--(2.2,\y);}\node at(1.9,3){$\vdots$};\node at(1.9,1.08){$\vdots$};\draw(1.8,4.42)--(2.2,4.42);
+\foreach \x in{2.8,3.4,4,5.2,5.75}{\draw(\x,1.79)--(\x,2.48);}\foreach \x in{2.8,3.4,5.75}{\draw(\x,3.52)--(\x,4);}
+\node at(4.57,2.16){$\cdots$};\node at(4.56,3.76){$\cdots$};\draw(2.8,4.85)--++(0,.55)node[above]{$\mathrm{DO}_0$};\draw(5.8,4.85)--++(0,.55)node[above]{$\mathrm{DO}_7$};\node at(4.3,5.53){$\cdots$};
+\node at(3.03,-.72){（a）逻辑图};
+\draw(8.35,-.07)rectangle(10.8,6.0); \node at(9.57,3){2716};
+\foreach \y/\t in{5.45/{A_7},3.03/{A_1},2.5/{A_0},2/{\mathrm{DO}_0},1.47/{\mathrm{DO}_1},.94/{\mathrm{DO}_2},.42/{V_{\rm SS}}}{\draw(7.83,\y)--(8.35,\y)node[left,pos=0]{$\t$};}
+\node at(8,4.28){$\vdots$};\node at(8.66,3){$\vdots$};\node at(8.56,5.45){1};\node at(8.6,.42){12};
+\foreach \y/\t in{5.45/{V_{\rm CC}},4.96/{A_8},4.47/{A_9},3.98/{V_{\rm PP}},3.49/{\overline{\rm CS}},3.00/{A_{10}},2.51/{\overline{\rm PD}/\text{Progr}},2.02/{\mathrm{DO}_7},.42/{\mathrm{DO}_3}}{\draw(10.8,\y)--(11.33,\y)node[right]{$\t$};}
+\node at(10.57,5.45){24};\node at(10.57,.42){13};\node at(10.51,3){$\vdots$};\node at(11.73,1.21){$\vdots$};\node at(9.6,-.72){（b）引脚图};
+\end{tikzpicture}

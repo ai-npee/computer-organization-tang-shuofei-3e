@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=.68cm,y=.79cm,font=\small,>=stealth]
+\draw[double,thick](0,.1)--(0,5.65);
+\node[left,align=center]at(-.12,2.9){设\\备\\选\\择\\线};
+\foreach \y/\n in {4.5/1,1.75/2}{
+\draw[dash dot](2.35,{\y-1.5})rectangle(7.12,{\y+.74});
+\node[draw,minimum width=2.5cm,minimum height=.48cm](sel\n)at(4.72,\y){设备选择电路 \n};
+\draw[->,double,thick](0,\y)--(sel\n.west);
+\draw[->](sel\n.south)--++(0,-.81);
+\node[left]at(4.7,{\y-.86}){SEL$_\n$};\node[right]at(5.45,{\y-1.03}){接口\n};
+}
+\end{tikzpicture}

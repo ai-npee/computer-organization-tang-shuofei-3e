@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=.89cm,y=.75cm,every node/.style={font=\small,inner sep=1pt},b/.style={draw,align=center}]
+\node[b](rd)at(0,3.2){读放\\大器};\node[b](wr)at(0,1.1){写放\\大器};
+\node[b](clk)at(2.4,3.2){读时钟\\产生器};\node[b](code)at(3.15,1.1){数据编码器};
+\node[b](dec)at(4.65,3.2){数据\\译码};
+\node[b](s1)at(6.6,3.2){串/并\\转换};\node[b](s2)at(6.6,1.1){串/并\\转换};
+\node[b,minimum height=3.35cm,minimum width=.72cm,align=center](f)at(8.35,1.85){格\\式\\控\\制};
+\node[b](dma)at(9.94,3.2){DMA\\控制};\node[b,minimum width=.76cm,minimum height=2.4cm,align=center](buf)at(9.94,.91){数\\据\\缓\\冲};
+\foreach \a/\b in{rd/clk,clk/dec,dec/s1,s1/f}{\draw[->](\a.east)--(\b.west|-0,3.2);}
+\draw[->](f.east|-0,3.2)--(dma.west);\draw[->](dma.east)--++(1.13,0);
+\foreach \a/\b in{f/s2,s2/code,code/wr}{\draw[->](\a.west|-0,1.1)--(\b.east);}
+\draw[<->](f.east|-0,1.1)--(buf.west|-0,1.1);\draw[<->](buf.east|-0,1.1)--++(1.28,0);
+\draw[->](-1.25,3.2)--(rd.west);\draw[->](wr.west)--++(-.7,0);
+\foreach \x/\txt/\letter in{.95/{ST506 接口}/A,5.63/{ESDI 接口\\SMD 接口}/B,11.7/{SCSI 接口}/C}{\draw[dashed](\x,-.55)--(\x,4.38);\node[align=center,above]at(\x,4.38){\txt};\node[draw,circle,minimum size=.65cm]at(\x,-.97){\letter};}
+\node at(0,-.55){驱动器};\node at(3.5,-.55){数据分离器};\node at(9.02,-1.02){磁盘数据控制器};\node[right]at(11.7,2.01){主机};
+\end{tikzpicture}

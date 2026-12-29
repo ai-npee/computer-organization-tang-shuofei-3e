@@ -1,0 +1,34 @@
+\begin{tikzpicture}[x=.92cm,y=.78cm,every node/.style={font=\small,inner sep=1pt}]
+% Four representative word lines, three sense-amplifier rows.
+\foreach \x/\n in {0/0,2.1/63,6.55/64,8.6/127}{\draw(\x,1.7)--(\x,10.3);\node[below]at(\x,1.7){\n};}
+\foreach \x in {.99,7.59}{\node at(\x,1.46){$\cdots$};}
+\foreach \y/\i in {10.3/0,7.81/1,4.12/127}{
+ \node[draw,minimum width=2.0cm,minimum height=.66cm](amp)at(4.3,\y){读放大器};
+ \draw(.72,\y)--(amp.west);\draw(amp.east)--(9.48,\y);
+ \foreach \x/\sgn in {0/1,2.1/1,6.55/-1,8.6/-1}{
+  \draw(\x,\y-.95)--(\x+.29*\sgn,\y-.95);\fill(\x,\y-.95)circle(1.65pt);
+  \draw(\x+.29*\sgn,\y-1.18)--(\x+.29*\sgn,\y-.72);\draw(\x+.47*\sgn,\y-1.28)--(\x+.47*\sgn,\y-.6);
+  \draw(\x+.47*\sgn,\y-.78)--(\x+.71*\sgn,\y-.78)--(\x+.71*\sgn,\y);
+  \draw(\x+.47*\sgn,\y-1.13)--(\x+.71*\sgn,\y-1.13)--(\x+.71*\sgn,\y-1.48);
+  \draw(\x+.71*\sgn-.22,\y-1.48)--(\x+.71*\sgn+.22,\y-1.48);
+  \draw(\x+.71*\sgn-.22,\y-1.65)--(\x+.71*\sgn+.22,\y-1.65);
+  \draw(\x+.71*\sgn,\y-1.65)--(\x+.71*\sgn,\y-1.97);
+  \draw(\x+.71*\sgn-.14,\y-1.97)--(\x+.71*\sgn+.14,\y-1.97);
+  \ifnum\i=0\node[right]at(\x+.71*\sgn+.21,\y-1.57){$C_{\rm s}$};\fi
+  \fill(\x+.71*\sgn,\y)circle(1.7pt);
+ }
+ \draw(9.60,\y+.35)--(9.60,\y-.35);\draw(9.79,\y+.35)--(9.79,\y-.35);\draw(9.6,\y+.25)--(9.79,\y+.25);
+ \draw(9.48,\y)--(9.60,\y);\draw(9.79,\y)--(10.44,\y);
+ \draw(9.70,\y+.35)--(9.70,\y+.77)--(11.35,\y+.77)node[right]{\i};
+ \fill(10.44,\y)circle(1.7pt);
+}
+\node at(4.3,6.02){$\vdots$};\foreach \x in {.7,2.82,5.84,7.89}{\node at(\x,5.11){$\vdots$};}
+\node at(9.9,11.45){列地址选择管};
+\draw[decorate,decoration={brace,amplitude=6pt}](11.84,11.1)--(11.84,4.8)node[midway,right=9pt,align=center]{128\\列选择};
+\draw(10.44,10.3)--(10.44,-.17)--(8.4,-.17)--(8.4,-1.02);\node[right]at(10.44,3.4){读/写线};
+\draw[decorate,decoration={brace,mirror,amplitude=5pt}](0,1.02)--(8.6,1.02)node[midway,below=8pt]{128 根行线};
+\node[draw,minimum width=1.6cm,minimum height=.72cm,align=center](din)at(5.7,-1.43){数据\\输入器};
+\node[draw,minimum width=1.6cm,minimum height=.72cm](io)at(8.4,-1.43){I/O 缓冲器};
+\node[draw,minimum width=1.6cm,minimum height=.72cm,align=center](dout)at(11.1,-1.43){输出\\驱动器};
+\draw[->](3.9,-1.43)--(din.west)node[midway,above]{$\mathrm D_{\mathrm{IN}}$};\draw[->](din.east)--(io.west);\draw[->](io.east)--(dout.west);\draw[->](dout.east)--++(.9,0)node[midway,above]{$\mathrm D_{\mathrm{OUT}}$};
+\end{tikzpicture}

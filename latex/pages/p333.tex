@@ -1,0 +1,42 @@
+\TSPage{333}{7}{指令系统}
+随着半导体工艺技术的提高，集成度可达100万至几百万个晶体管，此时无论是 CISC 还是 RISC 都将多个功能部件集成在一个芯片内。但此时 RISC 已占领了市场，尤其是在工作站领域占有明显的优势。
+
+2. 提高计算机运算速度
+
+RISC 机能提高运算速度，主要反映在以下5个方面。
+
+\TSCircle{1} RISC 机的指令数、寻址方式和指令格式种类较少，而且指令的编码很有规律，因此 RISC 的指令译码比 CISC 的指令译码快。
+
+\TSCircle{2} RISC 机内通用寄存器多，减少了访存次数，可加快运行速度。
+
+\TSCircle{3} RISC 机采用寄存器窗口重叠技术，程序嵌套时不必将寄存器内容保存到存储器中，故又提高了执行速度。
+
+\TSCircle{4} RISC 机采用组合逻辑控制，比采用微程序控制的 CISC 机的延迟小，缩短了 CPU 的周期。
+
+\TSCircle{5} RISC 机选用精简指令系统，适合于流水线工作，大多数指令在一个时钟周期内完成。
+
+3. 便于设计，可降低成本，提高可靠性
+
+RISC 机指令系统简单，故机器设计周期短，如美国加州大学伯克利分校的 RISC I 机从设计到芯片试制成功只用了十几个月，而 Intel 80386 处理器（CISC）的开发花了三年半时间。
+
+RISC 机逻辑简单，设计出错可能性小，有错时也容易发现，可靠性高。
+
+4. 有效支持高级语言程序
+
+RISC 机靠优化编译来更有效地支持高级语言程序。由于 RISC 指令少，寻址方式少，使编译程序容易选择更有效的指令和寻址方式，而且由于 RISC 机的通用寄存器多，可尽量安排寄存器的操作，使编译程序的代码优化效率提高。例如，IBM 的研究人员发现，IBM 801（RISC 机）产生的代码大小是 IBM S/370（CISC 机）的90\%。
+
+有些 RISC 机（如 Sun 公司的 SPARC）采用寄存器窗口重叠技术，使过程间的参数传送加快，且不必保存与恢复现场，能直接支持调用子程序和过程的高级语言程序。表7.8列出了一些 CISC 与 RISC 微处理器的特征。
+\TSTableCaption{7.8}{一些 CISC 与 RISC 微处理器的特征}
+\begin{center}\begingroup\fontsize{9bp}{12bp}\selectfont\setlength{\tabcolsep}{2.8pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.25\linewidth}|*{4}{>{\centering\arraybackslash}X|}>{\centering\arraybackslash}X}
+\hline
+特\quad 征&\multicolumn{3}{c|}{CISC}&\multicolumn{2}{c}{RISC}\\\cline{2-6}
+&IBM 370/168&VAX11/780&Intel 80486&Motorola 88000&MIPS R4000\\\hline
+开发年份&1973&1978&1989&1988&1991\\\hline
+指令数&208&303&235&51&94\\\hline
+指令字长/B&2～6&2～57&1～11&4&32\\\hline
+寻址方式&4&22&11&3&1\\\hline
+通用寄存器数&16&16&8&32&32\\\hline
+控制存储器容量/Kb&420&480&246&—&—\\\hline
+Cache 容量/Kb&64&64&8&16&128\\\hline
+\end{tabularx}\endgroup\end{center}

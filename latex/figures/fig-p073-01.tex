@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=.84cm,y=.85cm,every node/.style={font=\small}]
+\draw (0,0) rectangle (1.9,3.05);\draw[line width=.4pt] (3.65,0)rectangle(5.25,3.05);\node at (4.45,1.5){主存};\node at (.95,1.5){CPU};\node[draw,minimum width=1.16cm,minimum height=.37cm](d)at(.95,2.47){MDR};\node[draw,minimum width=1.16cm,minimum height=.37cm](a)at(.95,.57){MAR};
+\draw[<->,double,double distance=2pt] (d.east)--(3.65,2.47) node[above,midway]{数据总线};
+\draw[->](1.9,1.86)--(3.65,1.86)node[midway,above]{读};
+\draw[->](1.9,1.42)--(3.65,1.42)node[midway,above]{写};
+\draw[->,double,double distance=2pt](a.east)--(3.65,.57)node[midway,above]{地址总线};
+\end{tikzpicture}

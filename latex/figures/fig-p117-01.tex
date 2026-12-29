@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=.91cm,y=1.11cm,every node/.style={font=\small,inner sep=1pt},d/.style={draw,align=center,diamond,aspect=2.7,minimum width=2.65cm,inner sep=0pt}]
+\node at(8.36,9.0){Cache};\node at(12.2,9.0){主存};
+\draw(6.1,6.03)rectangle(9.27,8.65);\draw(7.35,6.03)--(7.35,8.65);
+\foreach \y in{8.15,7.65,6.55}{\draw(6.1,\y)--(9.27,\y);}
+\node at(6.73,8.40){标记};\node at(6.73,7.90){标记};\node at(6.73,6.29){标记};\node at(8.32,8.40){字块 0};\node at(8.32,7.90){字块 1};\node at(8.32,6.29){字块 $2^c-1$};\node at(8.32,7.05){$\vdots$};
+\foreach \y/\t in{8.40/0,7.90/1,6.29/{2^c-1}}{\node[left]at(6.05,\y){$\t$};}
+\draw(11.0,5.4)rectangle(13.4,8.91);
+\foreach \i/\t in{0/0,1/1,2/{\vdots},3/{2^c-1},4/{2^c},5/{2^c+1},6/{\vdots},7/{2^{c+1}-1},8/{2^{c+1}},9/{\vdots},10/{2^m-1}}{
+ \draw(11.0,8.91-.319*\i)--(13.4,8.91-.319*\i);
+ \node[font=\footnotesize]at(12.2,8.75-.319*\i){\ifnum\i=2$\t$\else\ifnum\i=6$\t$\else\ifnum\i=9$\t$\else 字块 $\t$\fi\fi\fi};
+}
+\foreach \a/\b in{8.40/8.75,8.40/7.474,8.40/6.198,7.90/8.431,7.90/7.155,6.29/7.793,6.29/6.517,6.29/5.56}{\draw(9.27,\a)--(11,\b);}
+\node[align=left,anchor=west]at(.22,8.73){* 假设 Cache 字块地址字段\\的内容为 $00\cdots01$};\draw[->](4.37,7.90)--(5.82,7.90)node[above,pos=.8]{*};
+\draw(5.64,3.95)rectangle(10.13,4.92);\foreach \x in{7.14,8.63}{\draw(\x,3.95)--(\x,4.92);}
+\node[align=center]at(6.39,4.43){主存字块\\标记};\node[align=center]at(7.89,4.43){Cache\\字块地址};\node[align=center]at(9.38,4.43){字块\\内地址};\node[left]at(5.64,4.43){主存地址};
+\draw[decorate,decoration={brace,amplitude=3pt}](6.1,8.75)--(7.35,8.75)node[above=4pt,midway]{$t$ 位};
+\foreach \x/\t in{6.39/t,7.89/c,9.38/b}{\node[below]at(\x,3.95){$\t$ 位};}
+\draw[decorate,decoration={brace,mirror,amplitude=4pt}](5.64,3.42)--(8.63,3.42)node[below=6pt,midway]{$m$ 位};
+\node[draw,minimum width=3.1cm,minimum height=1.38cm](cmp)at(2.7,5.5){比较器（$t$ 位）};\node at(1.53,5.12){$=$};\node at(3.83,5.12){$\ne$};
+\draw[->](6.73,7.65)--(6.73,7.32)--(1.53,7.32)--(1.53,0|-cmp.north);
+\draw[->](6.39,4.92)--(6.39,5.2)--(4.76,5.2)--(4.76,6.52)--(3.27,6.52)--(3.27,0|-cmp.north);
+\draw(7.89,4.92)--(7.89,5.4)--(4.37,5.4)--(4.37,7.9);
+\node[d](valid)at(1.53,3.38){有效位=1?};
+\draw[->](1.53,0|-cmp.south)--(valid.north);\draw[->](valid.south)--++(0,-.55)node[below]{命中}node[left,midway]{Y};
+\draw[->](3.83,0|-cmp.south)--(3.83,1.98)node[below]{不命中};\draw[->](valid.east)--(3.83,3.38)node[above,midway]{N};
+\end{tikzpicture}

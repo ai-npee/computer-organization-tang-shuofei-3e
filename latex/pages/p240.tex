@@ -1,0 +1,44 @@
+\TSPage{240}{6}{计算机的运算方法}
+两操作数符号均为1，结果的符号为0，故为溢出。
+\end{answer}
+\begin{question}{c06.ex.013}{example}
+\TSExample{c06.ex.013}{6.13} 已知$A=-0.1000,B=-0.1000$，求$[A+B]_{\text{补}}$。
+\end{question}
+\begin{answer}{c06.ex.013}{example}
+\TSAnswer{} 由$A=-0.1000,B=-0.1000$
+
+\noindent 得\qquad$[A]_{\text{补}}=1.1000,[B]_{\text{补}}=1.1000$
+
+\noindent 所以
+\[\begin{array}{r@{\;}c@{\,}r}
+[A+B]_{\text{补}}=[A]_{\text{补}}=&&1.1000\\
++[B]_{\text{补}}=&&1.1000\\\hline
+&\underset{\substack{\uparrow\\\text{丢掉}}}{\boxed{1}}&1.0000
+\end{array}\]
+结果的符号同原操作数符号，故未溢出。
+
+由$[A+B]_{\text{补}}=1.0000$，得$A+B=-1$，由此可见，用补码表示定点小数时，它能表示$-1$的值。
+\end{answer}
+计算机中采用1位符号位判断时，为了节省时间，通常用符号位产生的进位与最高有效位产生的进位异或操作后，按其结果进行判断。若异或结果为1，即为溢出；异或结果为0，则无溢出。例6.12中符号位有进位，最高有效位无进位，即$1\oplus0=1$，故溢出。例6.13中符号位有进位，最高有效位也有进位，即$1\oplus1=0$，故无溢出。
+
+（2）用两位符号位判断溢出
+
+在6.1.2节中已提到过2位符号位的补码，即变形补码，它是以4为模的，其定义为
+\[[x]_{\text{补}'}=\begin{cases}x&1>x\geq0\\4+x&0>x\geq-1\end{cases}\quad(\bmod4)\]
+在用变形补码作加法时，2位符号位要连同数值部分一起参加运算，而且高位符号位产生的进位自动丢失，便可得正确结果，即
+\[[x]_{\text{补}'}+[y]_{\text{补}'}=[x+y]_{\text{补}'}\quad(\bmod4)\]
+变形补码判断溢出的原则是：当2位符号位不同时，表示溢出；否则，无溢出。不论是否发生溢出，高位（第1位）符号位永远代表真正的符号。
+
+\begin{question}{c06.ex.014}{example}
+\TSExample{c06.ex.014}{6.14} 设$x=+\dfrac{11}{16},y=+\dfrac{3}{16}$，试用变形补码计算$x+y$。
+\end{question}
+\begin{answer}{c06.ex.014}{example}
+\TSAnswer{} 因为\quad $x=+\dfrac{11}{16}=0.1011,y=+\dfrac3{16}=0.0011$
+
+\noindent 所以\quad $[x]_{\text{补}'}=00.1011,[y]_{\text{补}'}=00.0011$
+
+\noindent 则\qquad $[x]_{\text{补}'}+[y]_{\text{补}'}=\begin{array}[t]{r}00.1011\\+00.0011\\\hline00.1110\end{array}$
+\[\begin{aligned}
+\text{故}\quad [x+y]_{\text{补}'}&=00.1110\\x+y&=0.1110
+\end{aligned}\]
+\end{answer}

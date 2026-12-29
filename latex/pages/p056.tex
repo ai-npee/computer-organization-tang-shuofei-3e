@@ -1,0 +1,32 @@
+\TSPage{56}{3}{系统总线}
+\input{figures/cn5-bus-tools.tex}
+\begin{center}\begin{tikzpicture}[x=.95mm,y=-.89mm,font=\fontsize{9bp}{11bp}\selectfont]
+\draw(9,3)rectangle(26,11)node[midway]{CPU};\draw(109,0)rectangle(136,14);\draw(109,7)--(136,7);\node at(122.5,3.5){主存控制器};\node at(122.5,10.5){存储器};
+\TSBusH{26}{109}{7}\node[above]at(70,5){系统总线};
+\draw(62,9)--(62,36)--(26,36);\draw(65,9)--(65,21)--(105,21)--(105,19)--(109,23)--(105,27)--(105,25)--(66,25)--(66,36);
+\draw(109,15)rectangle(136,30)node[midway,align=center]{局部总线\\控制器};\draw(109,33)rectangle(136,48)node[midway,align=center]{SCSI II\\控制器};
+\draw(0,33)rectangle(23,48)node[midway,align=center]{标准总线\\控制器};\TSBusWideH{23}{109}{40}
+\node[above]at(40,35){VL-BUS};\node at(72,40){33 MHz的32位数据通路};
+\TSBusV{12}{48}{58}\TSBusWideH{-1}{46}{61}
+\node[above]at(23,55){ISA、EISA$\cdots$};\node at(23,61){8 MHz的16位数据通路};
+\foreach \x/\w/\name in {56/17/多媒体,79/23/高速局域网,104/23/高性能图形}{\draw({\x-\w/2},58)rectangle({\x+\w/2},70)node[midway]{\name};\TSBusV{\x}{42}{58}}
+\foreach \x/\w/\name in {10/20/图文传真,34/24/Modem}{\draw({\x-\w/2},77)rectangle({\x+\w/2},85)node[midway]{\name};\TSBusV{\x}{63}{77}}
+\node at(123,64){$\cdots$};\node at(50,81){$\cdots$};
+\end{tikzpicture}\end{center}
+\TSCaption{3.12}{VL-BUS局部总线结构}
+图3.13是 PCI 总线结构的示意图。
+\begin{center}\begin{tikzpicture}[x=.95mm,y=-.89mm,font=\fontsize{9bp}{11bp}\selectfont]
+\draw(16,3)rectangle(33,11)node[midway]{CPU};\draw(115,3)rectangle(133,11)node[midway]{存储器};\TSBusH{33}{115}{7}
+\node[above]at(75,5){系统总线};\TSBusDown{72}{9}{18}
+\draw(63,18)rectangle(81,27)node[midway]{PCI桥};\draw(71,27)--(71,35) (73,27)--(73,35);
+\draw(0,30)rectangle(23,45)node[midway,align=center]{标准总线\\控制器};\draw(116,30)rectangle(139,45)node[midway,align=center]{SCSI II\\控制器};
+\TSBusWideH{23}{116}{37}\node[above]at(89,33){PCI总线};\node at(72,37){33 MHz的32位数据通路};
+\TSBusV{12}{45}{55}\TSBusWideH{-1}{46}{58}
+\node[above]at(23,52){ISA、EISA$\cdots$};\node at(23,58){8 MHz的16位数据通路};
+\foreach \x/\w/\name in {56/17/多媒体,79/23/高速局域网,104/23/高性能图形}{\draw({\x-\w/2},54)rectangle({\x+\w/2},66)node[midway]{\name};\TSBusV{\x}{39}{54}}
+\foreach \x/\w/\name in {10/20/图文传真,34/24/Modem}{\draw({\x-\w/2},73)rectangle({\x+\w/2},81)node[midway]{\name};\TSBusV{\x}{60}{73}}
+\node at(122,60){$\cdots$};\node at(50,77){$\cdots$};
+\end{tikzpicture}\end{center}
+\TSCaption{3.13}{PCI总线结构}
+由图3.13可见，PCI总线是通过 PCI 桥路（包括 PCI 控制器和 PCI 加速器）与 CPU 总线相连。这种结构使 CPU 总线与 PCI 总线互相隔离，具有更高的灵活性，可以支持更多的高速运行设备，而且具有即插即用的特性。当然，挂在 PCI 总线上的设备都要求数据传输速率高的设备，如多媒体卡、高速局域网适配器、高性能图形卡等，与高速 CPU 总线是相匹配的。至于低速的 FAX、Modem、打印机仍然挂在 ISA、EISA 总线上。
+\par 当 PCI 总线驱动能力不足时，可采用多层结构，如\TSRef{fig.3.14}{图3.14}所示。

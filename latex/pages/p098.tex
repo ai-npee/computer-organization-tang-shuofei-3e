@@ -1,0 +1,32 @@
+\TSPage{98}{4}{存储器}
+\noindent 令，$\overline{\mathrm{WR}}$ 为写命令。CPU 可通过 BHE 和 $A_0$ 来控制按字节或字两种形式访存（如 \TSRef{tab.4.1}{表 4.1} 所示）。要求采用 \TSRef{fig.4.39}{图 4.39} 所示的芯片，门电路自定。试回答：
+
+（1）CPU 按字节访问和按字访问的地址范围各是多少？
+
+（2）CPU 按字节访问时需分奇偶体，且最大 64 KB 为系统程序区，与其相邻的 64 KB 为用户程序区。写出每片存储芯片所对应的二进制地址码。
+
+（3）画出对应上述地址范围的 CPU 与存储芯片的连接图。
+\begin{center}
+\TSTableCaption{4.1}{例 4.3 CPU 访问形式与 BHE 和 $A_0$ 的关系}
+\begin{tabular}{>{\centering\arraybackslash}p{.30\linewidth}|>{\centering\arraybackslash}p{.30\linewidth}|>{\centering\arraybackslash}p{.23\linewidth}}\hline
+BHE&$A_0$&访问形式\\\hline
+0&0&字\\\hline
+0&1&奇字节\\\hline
+1&0&偶字节\\\hline
+1&1&不访问\\\hline
+\end{tabular}
+\end{center}
+\begin{questionfigure}{c04.ex.003}
+\begin{center}
+\input{figures/fig-p098-01.tex}
+\TSCaption{4.39}{例 4.3 芯片}
+\end{center}
+\end{questionfigure}
+\end{question}
+\begin{answer}{c04.ex.003}{example}
+\TSAnswer{（1）CPU 按字节访问的地址范围为 1 M，CPU 按字访问的地址范围是 512 K。}
+
+（2）由于 CPU 按字节访存时需区分奇偶体，并且还可以按字访问，因此如果选择 64 K$\times$8 位的芯片，按字节访问时体现不出奇偶分体；如果选择 32 K$\times$16 位的芯片，虽然能按字访问，但不能满足以字节为最小单位。故一律选择 32 K$\times$8 位的存储芯片，其中系统程序区 64 KB 选择 2 片 32 K$\times$8 位 ROM，用户程序区 64 KB 选择 2 片 32 K$\times$8 位 RAM。它们对应的二进制地址范围如下：
+\begin{center}
+\input{figures/fig-p098-02.tex}
+\end{center}

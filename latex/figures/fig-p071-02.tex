@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small},b/.style={draw,minimum width=1.6cm,minimum height=.65cm}]
+\foreach \i/\x/\t in {0/0/CPU,1/2.05/缓存,2/4.10/主存,3/6.15/辅存}{\node[b](n\i) at (\x,0){\t};}
+\foreach \a/\b in {0/1,1/2,2/3}{\draw[->] ([yshift=2mm]n\a.east)--([yshift=2mm]n\b.west);\draw[<-] ([yshift=-2mm]n\a.east)--([yshift=-2mm]n\b.west);}
+\draw[->] (n2.north)--++(0,.65)-|(n0.north);
+\draw[->] (n0.south)--++(0,-.75)-|(n2.south);
+\node[anchor=east] at (4,-.78){缓存-主存层次};\node[anchor=west] at (4.3,-.78){主存-辅存层次};
+\end{tikzpicture}

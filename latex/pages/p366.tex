@@ -1,0 +1,32 @@
+\TSPage{366}{8}{CPU 的结构和功能}
+如果排队器集中设在 CPU 内，加上屏蔽条件，就可组成具有屏蔽功能的排队器，如图8.33所示。
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,>=stealth,x=1.65cm,y=.8cm]
+\foreach \i in {1,2,3,4}{\node[draw,minimum width=.82cm,minimum height=.43cm] (top\i) at(\i,3){1};\draw(top\i.north)circle(1.2pt);\draw[->](\i,3.29)--(\i,3.9)node[above]{$\mathrm{INTP}_{\i}$};
+\node[draw,minimum width=.82cm,minimum height=.43cm] (bot\i) at(\i,1.55){\&};\draw(bot\i.north)circle(1.2pt);\draw(top\i.south)--(\i,1.82);\fill(\i,2.3)circle(1pt);
+\draw(\i-.1,1.28)--(\i-.1,{-0.4-0.5*(1-mod(\i,2))})node[anchor=north east,inner sep=1pt]{$\mathrm{INTR}_{\i}$};\draw(\i+.08,1.28)--(\i+.08,{-0.4-0.5*(1-mod(\i,2))})node[anchor=north west,inner sep=1pt]{$\overline{\mathrm{MASK}}_{\i}$};}
+\foreach \i in {1,2,3}{\draw(\i,2.3)--(\i+.44,2.3)--(\i+.44,.9-.33*\i);
+\foreach \j in {2,3,4}{\ifnum\j>\i\draw(\j-.27+.055*\i,.9-.33*\i)--(\j-.27+.055*\i,1.28);\fi}
+\draw(\i+.44,.9-.33*\i)--(4-.27+.055*\i,.9-.33*\i);}
+\end{tikzpicture}
+\TSCaption{8.33}{具有屏蔽功能的排队器}
+\end{center}
+显然，对应每个中断请求触发器就有一个屏蔽触发器，将所有屏蔽触发器组合在一起，便构成一个屏蔽寄存器，屏蔽寄存器的内容称为屏蔽字。屏蔽字与中断源的优先级别是一一对应的，如表8.7所示。
+\begin{center}
+\TSTableCaption{8.7}{中断优先级与屏蔽字的关系}
+\begin{tabular}{p{.35\linewidth}|p{.58\linewidth}}\hline
+\centering 优先级&\centering\arraybackslash 屏蔽字\\\hline
+\centering 1&\centering\arraybackslash 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1\\
+\centering 2&\centering\arraybackslash 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1\\
+\centering 3&\centering\arraybackslash 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1\\
+\centering 4&\centering\arraybackslash 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1\\
+\centering 5&\centering\arraybackslash 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1\\
+\centering 6&\centering\arraybackslash 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1\\
+\centering $\vdots$&\centering\arraybackslash $\vdots$\\
+\centering 15&\centering\arraybackslash 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1\\
+\centering 16&\centering\arraybackslash 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1\\\hline
+\end{tabular}
+\end{center}
+表8.7是对应16个中断源的屏蔽字，每个屏蔽字由左向右排序为第1，2，3$\cdots$，共16位。不难发现，每个中断源对应的屏蔽字是不同的。1级中断源的屏蔽字是16个1；2级中断源的屏蔽字是从第2位开始共15个1；3级中断源的屏蔽字是从第3位开始共14个1$\cdots\cdots$第16级中断源的屏蔽字只有第16位为1，其余各位为0。
+
+在中断服务程序中设置适当的屏蔽字，能起到对优先级别不同的中断源的屏蔽作用。例如，1级中断源的请求已被 CPU 响应，若在其中断服务程序中（通常在开中断指令前）设置一个全“1”的屏蔽字，便可保证在执行1级中断服务程序过程中，CPU 不再响应任何一个中断源（包括本级在内）的中断请求，即此刻不能实现多重中断。如果在4级中断源的服务程序中设置一个

@@ -1,0 +1,28 @@
+\begin{tikzpicture}[x=.77cm,y=.67cm,font=\small,>=stealth,
+blk/.style={draw,align=center,minimum width=2.65cm,minimum height=.62cm,inner sep=2pt},
+dec/.style={draw,diamond,aspect=2.6,minimum width=2.75cm,minimum height=.9cm,inner sep=0pt}]
+\foreach \x/\id/\cap in {0/a/单重中断,6.1/b/多重中断}{
+\begin{scope}[shift={(\x,0)}]
+\node[blk](fetch)at(0,14.5){取指令};
+\node[blk](exec)at(0,13.13){执行指令};
+\node[dec](int)at(0,11.6){中断否？};
+\node[blk,minimum height=2.08cm](ans)at(0,8.95){中断响应\\程序断点进栈\\关中断\\向量地址$\to$PC};
+\node[blk](protect)at(0,6.1){保护现场};
+\node[blk](service)at(0,3.4){设备服务};
+\node[blk](restore)at(0,2.04){恢复现场};
+\if a\id
+\node[blk,minimum height=1.13cm](ret)at(0,.3){开中断\\中断返回};\draw[->](protect)--(service);
+\else
+\node[blk](open)at(0,4.75){开中断};\node[blk,minimum height=1.13cm](ret)at(0,.3){中断返回};
+\draw[->](protect)--(open);\draw[->](open)--(service);
+\fi
+\foreach \u/\v in {fetch/exec,exec/int,int/ans,ans/protect,service/restore,restore/ret}{\draw[->](\u)--(\v);}
+\node[right]at($(int.south)!.48!(ans.north)$){Y};
+\draw[->](int.east)--(2.2,11.6);\node[above]at(1.87,11.6){N};
+\draw[->](ret.south)--(0,-.92)--(2.2,-.92)--(2.2,15.29)--(0,15.29)--(fetch.north);
+\draw (0,15.68)--(0,15.29);
+\draw[<->](-2.12,7.4)--(-2.12,10.5);\draw(-2.42,7.4)--(-1.82,7.4)(-2.42,10.5)--(-1.82,10.5);\node[align=center,left]at(-2.17,8.95){中\\断\\周\\期};
+\draw[<->](-2.12,-.55)--(-2.12,6.6);\draw(-2.42,-.55)--(-1.82,-.55)(-2.42,6.6)--(-1.82,6.6);\node[align=center,left]at(-2.17,3.03){中\\断\\服\\务\\程\\序};
+\node at(0,-1.65){（\id）\cap};
+\end{scope}}
+\end{tikzpicture}

@@ -1,0 +1,27 @@
+\TSPage{282}{6}{计算机的运算方法}
+\begin{flushright}\small 续表\end{flushright}
+\begin{center}\small\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.19\linewidth}|>{\raggedright\arraybackslash}p{.15\linewidth}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{.15\linewidth}|>{\raggedright\arraybackslash}X}\hline
+\rowcolor{gray!20}\multicolumn{5}{c}{功\qquad 能\qquad 表}\\\hline
+\rowcolor{gray!20}工作方式选择&\multicolumn{2}{c|}{负逻辑输入或输出}&\multicolumn{2}{c}{正逻辑输入或输出}\\\cline{2-5}
+\rowcolor{gray!20}输入$S_3S_2S_1S_0$&\centering 逻辑运算$(M=1)$&\centering 算术运算$(M=0)(C_{-1}=0)$&\centering 逻辑运算$(M=1)$&\centering\arraybackslash 算术运算$(M=0)(C_{-1}=1)$\\\hline
+$0\ 1\ 1\ 1$&$A+\bar B$&$A+\bar B$&$A\bar B$&$A\bar B$减1\\\hline
+$1\ 0\ 0\ 0$&$\bar A B$&$A$加$(A+B)$&$\bar A+B$&$A$加$AB$\\\hline
+$1\ 0\ 0\ 1$&$A\oplus B$&$A$加$B$&$\overline{A\oplus B}$&$A$加$B$\\\hline
+$1\ 0\ 1\ 0$&$B$&$A\bar B$加$(A+B)$&$B$&$(A+\bar B)$加$AB$\\\hline
+$1\ 0\ 1\ 1$&$A+B$&$A+B$&$AB$&$AB$减1\\\hline
+$1\ 1\ 0\ 0$&逻辑0&$A$加$A^*$&逻辑1&$A$加$A^*$\\\hline
+$1\ 1\ 0\ 1$&$A\bar B$&$AB$加$A$&$A+\bar B$&$(A+B)$加$A$\\\hline
+$1\ 1\ 1\ 0$&$AB$&$A\bar B$加$A$&$A+B$&$(A+\bar B)$加$A$\\\hline
+$1\ 1\ 1\ 1$&$A$&$A$&$A$&$A$减1\\\hline
+\end{tabularx}
+\end{center}
+{\small\noindent\TSCircle{1} 1=高电平，0=低电平；\TSCircle{2} $*$表示每一位均移到下一个更高位，即$A^*=2A$。\par}
+
+以正逻辑为例，$B_3\sim B_0$和$A_3\sim A_0$是两个操作数，$F_3\sim F_0$为输出结果。$C_{-1}$表示最低位的外来进位，$C_{n+4}$是74181向高位的进位；P、G可供先行进位使用（有关P、G的具体含义参见6.5.2节）。M用于区别算术运算还是逻辑运算；$S_3\sim S_0$的不同取值可实现不同的运算。例如，当$M=1,S_3\sim S_0=0110$时，74181做逻辑运算$A\oplus B$；当$M=0,S_3\sim S_0=0110$时，74181做算术运算。由表6.32可见，在正逻辑条件下，$M=0,S_3\sim S_0=0110$，且$C_{-1}=1$时，完成A减B减1的操作。若想完成A减B运算，可使$C_{-1}=0$。注意，74181的算术运算是用补码实现的，其中减数的反码是由内部电路形成的，而末位加“1”，则通过$C_{-1}=0$来体现（图6.17(a)中$C_{-1}$输入端处有一个小圈，意味着$C_{-1}=0$反相后为1）。尤其要注意的是，ALU为组合逻辑电路，因此实际应用ALU时，其输入端口A和B必须与锁存器相连，而且在运算的过程中锁存器的内容是不变的。其输出也必须送至寄存器中保存。现在有的芯片将寄存器和ALU电路集成在一个芯片内，如29C101，如图6.18所示（图中ALU的控制端$I_8\sim I_0$未画出）。
+
+该芯片的核心部件是一个容量为16字的双端口RAM和一个高速ALU电路。
+
+RAM可视为由16个寄存器组成的寄存器堆。只要给出$A_i$口或$B_i$口的4位地址，就可以从$A_o$出口或$B_o$出口读出对应于口地址的存储单元内容。写入时，只能写入由$B_i$口指定的那个单元内。参与操作的两个数分别由RAM的$A_o$、$B_o$出口输出至两个锁存器中。
+
+ALU受$I_8\sim I_0$控制，$I_2,I_1,I_0$控制ALU的数据源；$I_5,I_4,I_3$控制ALU所能完成的3种算术运算和5种逻辑运算；$I_8\sim I_6$用来控制RAM和Q移位器，决定是否移位以及Y口输出是来自RAM的A出口还是ALU的F出口。

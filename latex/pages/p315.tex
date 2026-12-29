@@ -1,0 +1,30 @@
+\TSPage{315}{7}{指令系统}
+8. 变址寻址
+
+变址寻址与基址寻址极为相似。其有效地址 EA 等于指令字中的形式地址 A 与变址寄存器 IX 的内容相加之和，即
+\[
+\mathrm{EA}=\mathrm A+(\mathrm{IX})
+\]
+显然只要变址寄存器位数足够，也可扩大操作数的寻址范围，其寻址过程如图7.16所示。
+\begin{center}
+\input{figures/cn4-base-index.tex}
+\CNFourAddress{IX}{$R_2$}{(a) 专用变址寄存器 IX}{(b) 通用寄存器作变址寄存器}{.48}
+\TSCaption{7.16}{变址寻址示意图}
+\end{center}
+图7.16(a)、(b)与图7.15(a)、(b)相比，显见变址寻址与基址寻址的有效地址形成过程极为相似。由于两者的应用场合不同，因此从本质来认识，它们还是有较大的区别。基址寻址主要用于为程序或数据分配存储空间，故基址寄存器的内容通常由操作系统或管理程序确定，在程序的执行过程中其值是不可变的，而指令字中的 A 是可变的。在变址寻址中，变址寄存器的内容是由用户设定的，在程序执行过程中其值可变，而指令字中的 A 是不可变的。变址寻址主要用于处理数组问题，在数组处理过程中，可设定 A 为数组的首地址，不断改变变址寄存器 IX 的内容，便可很容易形成数组中任一数据的地址，特别适合编制循环程序。例如，某数组有 $N$ 个数存放在以 D 为首地址的主存一段空间内。如果求 $N$ 个数的平均值，则用直接寻址方式很容易完成程序的编制。表7.1列出了用直接寻址求 $N$ 个数平均值的程序。
+\TSTableCaption{7.1}{直接寻址求 $N$ 个数的平均值程序}
+\begin{center}
+\begingroup\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.27\linewidth}|X}
+\hline
+程\quad 序&\multicolumn{1}{c}{说\quad 明}\\\hline
+LDA D&$\mathrm{[D]}\to\mathrm{ACC}$\\
+ADD D+1&$\mathrm{[ACC]+[D+1]}\to\mathrm{ACC}$\\
+ADD D+2&$\mathrm{[ACC]+[D+2]}\to\mathrm{ACC}$\\
+$\vdots$&\hspace{2em}$\vdots$\\
+ADD D+($N-1$)&$\mathrm{[ACC]+[D+}(N-1)\mathrm{]}\to\mathrm{ACC}$\\
+DIV \#$N$&$\mathrm{[ACC]}\div N\to\mathrm{ACC}$\\
+STA ANS&$\mathrm{[ACC]}\to\mathrm{ANS}$ 单元（ANS 为主存某单元地址）\\\hline
+\end{tabularx}
+\endgroup
+\end{center}

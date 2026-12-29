@@ -1,0 +1,24 @@
+\TSPage{53}{3}{系统总线}
+\input{figures/cn5-bus-tools.tex}
+\begin{center}\begin{tikzpicture}[x=1mm,y=-1mm,font=\fontsize{9bp}{10.5bp}\selectfont]
+\TSBusBar{0}{100}{0}\node[above] at(80,-1){主存总线};
+\foreach \x/\name in {8/CPU,32/主存,56/通道}{\draw({\x-7.5},9)rectangle({\x+7.5},17)node[midway]{\name};\TSBusV{\x}{.8}{9}}
+\TSBusV{56}{17}{25}\TSBusBar{34}{100}{26}\node[above]at(80,24.5){I/O总线};
+\foreach \x/\n in {56/0,87/$n$}{\draw({\x-7.5},35)rectangle({\x+7.5},43)node[midway]{I/O接口};\draw({\x-8.5},50)rectangle({\x+8.5},58)node[midway]{I/O设备\n};\TSBusV{\x}{26.8}{35}\TSBusV{\x}{43}{50}}
+\node at(72,39){$\cdots$};\node at(72,54){$\cdots$};
+\end{tikzpicture}\end{center}
+\TSCaption{3.7}{双总线结构}
+力可以相当大。这种结构大多用于大、中型计算机系统。
+\par 如果将速率不同的 I/O设备进行分类，然后将它们连接在不同的通道上，那么计算机系统的工作效率将会更高，由此发展成多总线结构。
+\par 图3.8是三总线结构的示意图。
+\begin{center}\begin{tikzpicture}[x=1mm,y=-1mm,font=\fontsize{9bp}{10.5bp}\selectfont]
+\draw(0,0)rectangle(14,8)node[midway]{CPU};\draw(0,15)rectangle(14,23)node[midway]{主存};\TSBusV{7}{8}{15}\node[anchor=east]at(5,11.5){主存总线};
+\draw[fill=white](14,4)--(18,2)--(18,3.2)--(110,3.2)--(110,4.8)--(18,4.8)--(18,6)--cycle;\node[above]at(59,3){I/O总线};
+\TSBusH{14}{27}{19}\node[below]at(21,23){DMA总线};
+\foreach \x/\n in {37/{高速I/O设备},65/{I/O设备1},99/{I/O设备$n$}}{\draw({\x-10},15)rectangle({\x+10},23)node[midway]{I/O接口};\draw({\x-11.5},32)rectangle({\x+11.5},40)node[midway]{\n};\TSBusV{\x}{5}{15}\TSBusV{\x}{23}{32}}
+\node at(82,19){$\cdots$};\node at(82,36){$\cdots$};
+\end{tikzpicture}\end{center}
+\TSCaption{3.8}{三总线结构}
+图3.8中主存总线用于 CPU 与主存之间的传输；I/O总线供 CPU 与各类 I/O设备之间传递信息；DMA总线用于高速 I/O设备（磁盘、磁带等）与主存之间直接交换信息。在三总线结构中，任一时刻只能使用一种总线。主存总线与 DMA 总线不能同时对主存进行存取，I/O总线只有在 CPU 执行 I/O指令时才能用到。
+\par 图3.9是另一种三总线结构的示意图。
+\par 由图可见，处理器与 Cache（详见4.3节）之间有一条局部总线，它将 CPU 与 Cache 或与更多的局部设备连接。Cache 的控制机构不仅将 Cache 连到局部总线上，而且还直接连到系统总线上，这样 Cache 就可通过系统总线与主存传输信息，而且 I/O设备与主存之间的传输也不必通过 CPU。还有一条扩展总线，它将局域网、小型计算机接口（SCSI）、调制解调器（Modem）以及串行

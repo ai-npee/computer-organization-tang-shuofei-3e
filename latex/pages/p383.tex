@@ -1,0 +1,60 @@
+% Source printed 383; native visual transcription only.
+\TSPage{383}{9}{控制单元的功能}
+\noindent\hspace*{2em}\begin{tabular}{@{}p{.32\textwidth}l@{}}
+$\mathrm{OP(IR)}\to\mathrm{CU}$&指令的操作码$\to\mathrm{CU}$ 译码\\
+$\mathrm{(PC)}+1\to\mathrm{PC}$&形成下一条指令的地址
+\end{tabular}
+
+（2）\ding{172} 取数指令“LDA M”执行阶段所需的全部微操作如下：
+
+\noindent\hspace*{2em}\begin{tabular}{@{}p{.32\textwidth}l@{}}
+$\mathrm{Ad(IR)}\to\mathrm{MAR}$&指令的地址码字段$\to\mathrm{MAR}$\\
+$1\to\mathrm R$&命令存储器读\\
+$\mathrm{M(MAR)}\to\mathrm{MDR}$&操作数从存储器中读至 MDR\\
+$\mathrm{MDR}\to\mathrm{ACC}$&操作数$\to\mathrm{ACC}$
+\end{tabular}
+
+\hspace*{2em}\ding{173} 存数指令“STA M”执行阶段所需的全部微操作如下：
+
+\noindent\hspace*{2em}\begin{tabular}{@{}p{.32\textwidth}l@{}}
+$\mathrm{Ad(IR)}\to\mathrm{MAR}$&指令的地址码字段$\to\mathrm{MAR}$\\
+$1\to\mathrm W$&命令存储器写\\
+$\mathrm{ACC}\to\mathrm{MDR}$&欲写入的数据$\to\mathrm{MDR}$\\
+$\mathrm{MDR}\to\mathrm{M(MAR)}$&数据写至存储器中
+\end{tabular}
+
+\hspace*{2em}\ding{174} 加法指令“ADD M”执行阶段所需的全部微操作如下：
+
+\noindent\hspace*{2em}\begin{tabular}{@{}p{.32\textwidth}l@{}}
+$\mathrm{Ad(IR)}\to\mathrm{MAR}$&指令的地址码字段$\to\mathrm{MAR}$\\
+$1\to\mathrm R$&命令存储器读\\
+$\mathrm{M(MAR)}\to\mathrm{MDR}$&操作数从存储器中读至 MDR\\
+$\mathrm{(ACC)+(MDR)}\to\mathrm{ACC}$&两数相加结果送 ACC
+\end{tabular}
+
+（3）当上述指令为间接寻址时，需增加间址周期的微操作。这 3 条指令在间址周期的微操作是相同的，即
+
+\noindent\hspace*{2em}\begin{tabular}{@{}p{.32\textwidth}l@{}}
+$\mathrm{Ad(IR)}\to\mathrm{MAR}$&指令的地址码字段$\to\mathrm{MAR}$\\
+$1\to\mathrm R$&命令存储器读\\
+$\mathrm{M(MAR)}\to\mathrm{MDR}$&有效地址从存储器中读至 MDR
+\end{tabular}
+
+进入执行周期，3 条指令的第一个微操作均为 $\mathrm{MDR}\to\mathrm{MAR}$（有效地址送 MAR），其余微操作不变。
+
+（4）\ding{172} 无条件转移指令“JMP Y”执行阶段的微操作如下：
+
+\noindent\hspace*{2em}\begin{tabular}{@{}p{.32\textwidth}l@{}}
+$\mathrm{Ad(IR)}\to\mathrm{PC}$&转移（目标）地址 Y$\to\mathrm{PC}$
+\end{tabular}
+
+\hspace*{2em}\ding{173} 结果为零则转指令“BAZ Y”执行阶段的微操作如下：
+
+\noindent\hspace*{2em}\begin{tabular}{@{}p{.32\textwidth}l@{}}
+$Z\cdot\mathrm{Ad(IR)}\to\mathrm{PC}$&当 $Z=1$ 时，转移（目标）地址 Y$\to\mathrm{PC}$\\
+ &（Z 为标记触发器，结果为 0 时 $Z=1$）
+\end{tabular}
+\end{answer}
+
+\begin{question}{c09.ex.002}{example}
+\TSExample{c09.ex.002}{9.2} 已知单总线计算机结构如\TSRef{fig.9.5}{图 9.5}所示，其中 M 为主存，XR 为变址寄存器，EAR 为有效地址寄存器，LATCH 为锁存器。图中各寄存器的输入和输出均受控制信号控制，例如，$\mathrm{PC_i}$ 表示 PC 的输入控制信号，$\mathrm{MDR_o}$ 表示 MDR 的输出控制信号。假设指令地址已存于 PC 中，画出“ADD X, D”（X 为变址寄存器 XR，D 为形式地址）和“STA * D”（* 表示相对寻址，D 为相对位移量）两条指令的指令周期信息流程图，并列出相应的控制信号序列。

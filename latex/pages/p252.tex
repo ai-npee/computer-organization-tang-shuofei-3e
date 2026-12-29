@@ -1,0 +1,39 @@
+\TSPage{252}{6}{计算机的运算方法}
+\TSTableCaption{6.14}{例6.20的运算过程}
+\begin{center}\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.23\linewidth}|>{\raggedright\arraybackslash\hspace{8mm}}p{.19\linewidth}|X}\hline
+\rowcolor{gray!20}部分积&\multicolumn{1}{c|}{乘数}&\centering\arraybackslash 说\qquad 明\\\hline
+$00.\ 0\ 0\ 0\ 0$&$0\ 1\ 0\ \underline1$&初值$[z_0]_{\text{补}}=0$\\
+$+00.\ 1\ 1\ 0\ 1$&&$y_4=1,+[x]_{\text{补}}$\\\hline
+$00.\ 1\ 1\ 0\ 1$&&\\
+$00.\ 0\ 1\ 1\ 0$&$1\ 0\ 1\ \underline0$&$\to1$位，得$[z_1]_{\text{补}}$，乘数同时$\to1$位\\
+$00.\ 0\ 0\ 1\ 1$&$0\ 1\ 0\ \underline1$&$y_3=0,\to1$位，得$[z_2]_{\text{补}}$\\
+$+00.\ 1\ 1\ 0\ 1$&&$y_2=1,+[x]_{\text{补}}$\\\hline
+$01.\ 0\ 0\ 0\ 0$&$0\ 1$&\\
+$00.\ 1\ 0\ 0\ 0$&$0\ 0\ 1\ \underline0$&$\to1$位，得$[z_3]_{\text{补}}$，乘数同时$\to1$位\\
+$00.\ 0\ 1\ 0\ 0$&$0\ 0\ 0\ 1$&$y_1=0,\to1$位，得$[z_4]_{\text{补}}$\\
+$+11.\ 0\ 0\ 1\ 1$&&$+[-x]_{\text{补}}$进行校正\\\hline
+$11.\ 0\ 1\ 1\ 1$&$0\ 0\ 0\ 1$&得最后结果$[x\cdot y]_{\text{补}}$\\\hline
+\end{tabularx}
+\end{center}
+\noindent 故\quad 乘积$[x\cdot y]_{\text{补}}=1.01110001$
+\end{answer}
+
+由以上两例可见，乘积的符号位在运算过程中自然形成，这是补码乘法和原码乘法的重要区别。
+
+上述校正法与乘数的符号有关，虽然可将乘数和被乘数互换，使乘数保持正，不必校正，但当两数均为负时必须校正。总之，实现校正法的控制线路比较复杂。若不考虑操作数符号，用统一的规则进行运算，就可采用比较法。
+
+3）被乘数$x$和乘数$y$符号均为任意
+
+比较法是Booth夫妇首先提出来的，故又称Booth算法。它的运算规则可由校正法导出。
+
+设$[x]_{\text{补}}=x_0.x_1x_2\cdots x_n$
+
+\hspace{2em}$[y]_{\text{补}}=y_0.y_1y_2\cdots y_n$
+
+按补码乘法校正法规则，其基本算法可用一个统一的公式表示为
+\begin{equation*}[x\cdot y]_{\text{补}}=[x]_{\text{补}}(0.y_1y_2\cdots y_n)-[x]_{\text{补}}\cdot y_0\tag{6.14}\label{eq.6.14}\end{equation*}
+当$y_0=0$时，表示乘数$y$为正，无须校正，即
+\begin{equation*}[x\cdot y]_{\text{补}}=[x]_{\text{补}}(0.y_1y_2\cdots y_n)\tag{6.15}\label{eq.6.15}\end{equation*}
+当$y_0=1$时，表示乘数$y$为负，则
+\begin{equation*}[x\cdot y]_{\text{补}}=[x]_{\text{补}}(0.y_1y_2\cdots y_n)-[x]_{\text{补}}\tag{6.16}\label{eq.6.16}\end{equation*}

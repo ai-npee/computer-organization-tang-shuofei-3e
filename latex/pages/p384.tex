@@ -1,0 +1,64 @@
+% Source printed 384; native visual transcription only.
+\TSPage{384}{9}{控制单元的功能}
+\begin{center}
+\begin{tikzpicture}[x=8.6mm,y=8mm,font=\small,>=stealth,rg/.style={draw,minimum width=7.5mm,minimum height=5mm}]
+\draw[thick](-.65,4.3)--(12.05,4.3) (-.65,4.1)--(12.05,4.1);
+\foreach \n/\x in {ACC/.72,MQ/2.0,X/3.66,IR/5.3,PC/6.5,XR/7.92,MAR/9.3,MDR/10.75}{
+\node[rg] (\n)at(\x,3.2){\n};\draw[->](\x,4.1)--(\n.north);}
+\draw[<->](ACC.east)--(MQ.west);
+\draw[->](.72,2.85)--(.72,2.43)--(1.78,2.43)--(1.78,2.04);
+\draw[->](2.0,2.85)--(2.0,2.43)--(2.7,2.43)--(2.7,4.1);
+\draw[->](3.66,2.85)--(3.66,2.43)--(3.0,2.43)--(3.0,2.04);
+\draw[->](.72,2.43)--(.12,2.43)--(.12,4.1);
+\draw[->](2.96,4.1)--(2.96,2.04);
+\draw (1.47,2.04)--(2.19,2.04)--(2.35,1.75)--(2.51,2.04)--(3.25,2.04)--(2.83,1.0)--(1.91,1.0)--cycle;
+\node at(2.35,1.53){ALU};
+\node[rg,minimum width=13mm] (la)at(2.63,-.28){LATCH};
+\draw[->](2.63,1.0)--(la);
+\node[rg] (stat)at(.9,.5){状态};\draw[->](2.13,1.0)--(2.13,.5)--(stat.east);
+\draw[->](2.63,-.65)--(2.63,-1.03)--(-.17,-1.03)--(-.17,4.1);
+\draw[<-](3.0,1.51)--(3.8,1.51)node[right]{$K_i$};
+\draw[->](5.3,2.85)--(5.3,2.46)--(6.1,2.46)--(6.1,2.04);
+\draw[->](6.5,2.85)--(6.5,2.64)--(7.1,2.64)--(7.1,2.04);
+\draw[->](6.5,2.64)--(5.92,2.64)--(5.92,4.1);
+\fill(6.5,2.64)circle(1.25pt);
+\draw[->](7.92,2.85)--(7.92,2.46)--(7.42,2.46)--(7.42,2.04);
+\draw[->](5.3,2.46)--(4.52,2.46)--(4.52,4.1);
+\draw (5.45,2.04)--(6.43,2.04)--(6.75,1.74)--(7.05,2.04)--(8.08,2.04)--(7.45,.72)--(6.12,.72)--cycle;
+\node[align=center]at(6.78,1.43){地址\\加法器};\draw[<-](7.81,1.35)--(8.51,1.35)node[below left]{$+$};
+\node[rg](ear)at(6.78,-.28){EAR};\draw[->](6.78,.72)--(ear);
+\draw[->](ear.south)--(6.78,-1.03)--(8.55,-1.03)--(8.55,4.1);
+\node[rg](mem)at(9.3,1.68){M};\draw[->](MAR)--(mem);\draw[->](8.55,0.65)--(8.55,1.68)--(mem.west);\node[right]at(8.55,.4){$\mathrm{R}/\overline{\mathrm W}$};
+\draw[->](mem.south)--(9.3,.7)--(10.56,.7)--(10.56,2.85);
+\draw[->](10.96,2.85)--(10.96,2.15)--(11.65,2.15)--(11.65,4.1);
+\end{tikzpicture}
+\end{center}
+\TSCaption{9.5}{单总线计算机结构}
+\end{question}
+\begin{answer}{c09.ex.002}{example}
+\TSAnswer{}（1）“ADD X, D”指令取指周期和执行周期的信息流程及相应的控制信号如\TSRef{fig.9.6}{图 9.6}所示，图中 Ad(IR) 为形式地址。
+\begin{center}
+\begin{tikzpicture}[x=10mm,y=7.0mm,font=\small,>=stealth]
+\foreach \i/\op/\sig in {
+0/{PC$\to$Bus$\to$MAR}/{$\mathrm{PC_o, MAR_i}$},
+1/{M(MAR)$\to$MDR}/{$\mathrm{MAR_o,R}/\overline{\mathrm W}=\mathrm R,\mathrm{MDR_i}$},
+2/{MDR$\to$Bus$\to$IR}/{$\mathrm{MDR_o,IR_i}$},
+3/{(PC)+1$\to$PC}/{$+1$},
+4/{(XR)+Ad(IR)$\to$EAR}/{$\mathrm{XR_o,Ad(IR)_o},+,\mathrm{EAR_i}$},
+5/{EAR$\to$Bus$\to$MAR}/{$\mathrm{EAR_o,MAR_i}$},
+6/{M(MAR)$\to$MDR}/{$\mathrm{MAR_o,R}/\overline{\mathrm W}=\mathrm R,\mathrm{MDR_i}$},
+7/{MDR$\to$Bus$\to$X}/{$\mathrm{MDR_o,X_i}$},
+8/{(ACC)+(X)$\to$LATCH}/{$\mathrm{ACC_o,X_o},K_i=+,\mathrm{LATCH_i}$},
+9/{LATCH$\to$Bus$\to$ACC}/{$\mathrm{LATCH_o,ACC_i}$}}
+{\node[draw,minimum width=31mm,minimum height=5mm] (n\i) at (0,-\i){\op};
+\node[anchor=west]at(1.78,-\i){\sig};
+\ifnum\i>0 \pgfmathtruncatemacro\pr{\i-1}\draw[->](n\pr)--(n\i);\fi}
+\draw(-2.2,.36)--(-1.67,.36) (-2.2,-3.36)--(-1.67,-3.36);
+\draw[<->](-1.83,.36)--node[left,align=center]{取\\指}(-1.83,-3.36);
+\draw(-2.2,-3.64)--(-1.67,-3.64) (-2.2,-9.36)--(-1.67,-9.36);
+\draw[<->](-1.83,-3.64)--(-1.83,-9.36);\node[rotate=270,font=\scriptsize]at(-2.18,-6.5){“ADD X, D”指令执行周期};
+\end{tikzpicture}
+\end{center}
+\TSCaption{9.6}{“ADD X, D”指令周期的信息流程及相应的控制信号}
+
+（2）“STA * D”指令取指周期和执行周期的信息流程及相应的控制信号如\TSRef{fig.9.7}{图 9.7}所示，图中 Ad(IR) 为相对位移量的机器代码。

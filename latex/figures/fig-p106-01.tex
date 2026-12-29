@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=.87cm,y=.57cm,every node/.style={font=\small,inner sep=1pt}]
+\draw[->](0,0)--(7.9,0)node[right]{时间};\draw[->](0,0)--(0,4.55)node[above]{字$\uparrow$体号};
+\foreach \i in{0,...,4}{\draw(\i*.76+1.2,\i*.59+.55)rectangle(\i*.76+4.26,\i*.59+1.14);
+\node[left]at(-.03,\i*.59+.85){$W_{\i}$};\node[right]at(.03,\i*.59+.85){$M_{\pgfmathparse{int(mod(\i,4))}\pgfmathresult}$};
+\ifnum\i=0\fill[pattern=north east lines](1.2,.55)rectangle(4.26,1.14);\fi\ifnum\i=4\fill[pattern=north east lines](4.24,2.91)rectangle(7.30,3.5);\fi
+\ifnum\i<4\draw[dashed](\i*.76+4.26,\i*.59+.55)--(\i*.76+4.26,-.6);\fi}
+\draw[dashed](1.2,.55)--(1.2,-.6);\draw[<->](1.2,-.62)--(4.26,-.62)node[above,midway]{$T$};\foreach \i in{0,1,2}{\draw[<->](4.26+\i*.76,-.25)--(5.02+\i*.76,-.25)node[below=1pt,midway]{$\tau$};}
+\end{tikzpicture}

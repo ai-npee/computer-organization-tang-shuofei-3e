@@ -1,0 +1,69 @@
+% Source printed 380; native visual transcription only.
+\TSPage{380}{9}{控制单元的功能}
+2. 输出信号
+
+（1）CPU 内的控制信号
+
+主要用于 CPU 内的寄存器之间的传送和控制 ALU 实现不同的操作。
+
+（2）送至系统总线（控制总线）的信号
+
+例如，命令主存或 I/O 读/写、中断响应等。
+
+\TSSub{9.2.2}{控制信号举例}{380}
+控制单元的主要功能就是能发出各种不同的控制信号。下面以间接寻址的加法指令“ADD @ X”为例，进一步理解控制信号在完成一条指令的过程中所起的作用。
+
+1. 不采用 CPU 内部总线的方式
+
+\TSRef{fig.9.3}{图 9.3}示意了未采用 CPU 内部总线方式的数据通路和控制信号的关系。图中未画出每个寄存器的输入或输出控制门，但标出了控制这些电路的控制信号 $C_i$。考虑到从存储器取出的指令或有效地址都先送至 MDR 再送至 IR，故这里省去了 IR 送至 MAR 的数据通路，凡是需要从 IR 送至 MAR 的操作均可由 MDR 送至 MAR 代替。
+\begin{center}
+\begin{tikzpicture}[x=10mm,y=9mm,>=stealth,font=\small,reg/.style={draw,minimum width=11mm,minimum height=5.6mm},gate/.style={circle,draw,fill=white,inner sep=1.3pt}]
+\node[reg,minimum height=12mm] (mdr) at (0,3.7){MDR};
+\node[reg,minimum height=12mm] (mar) at (0,.2){MAR};
+\node[reg] (pc) at (2,2.1){PC};\node[reg] (ir) at (3.8,2.1){IR};
+\node[reg] (ac) at (6.6,2.8){AC};\node[reg,minimum height=9mm] (alu) at (6.6,1.1){ALU};
+\node[reg,minimum height=9mm] (cu) at (3.8,.2){CU};\node[reg] (clk) at (2,-1.1){时钟};
+\draw[->](-1.6,4.1)--(-.61,4.1);\node[gate](c2) at (-1.05,4.1){};\draw[->](-1.05,4.7)node[above]{$C_2$}--(c2);
+\draw[<-](-1.6,3.3)--(-.61,3.3);\node[gate] at(-1.05,3.3){};\draw[->](-1.05,2.7)--(-1.05,3.2);
+\draw[<-](-1.6,.2)--(mar);\node[gate](c1) at (-1.05,.2){};\draw[->](-1.05,.8)node[above]{$C_1$}--(c1);
+\draw[->](ac.north)--(6.6,4.1)--(.61,4.1);
+\node[gate](c11) at(6.6,4.1){};\draw[->](7.16,4.1)node[right]{$C_{11}$}--(c11);
+\draw(.61,3.3)--(4.95,3.3)--(4.95,1.1);
+\draw[->](4.95,1.1)--(alu.west);
+\node[gate](c7) at(4.95,1.5){};\draw[->](4.44,1.5)--(c7);\node[above,inner sep=1pt]at(4.48,1.5){$C_7$};
+\draw[->](1,3.3)--(1,.55)--(.61,.55);
+\node[gate](c5) at(1,2.77){};\draw[->](.45,2.77)node[left]{$C_5$}--(c5);
+\draw[->](pc.south)--(2,-.12)--(.61,-.12);
+\node[gate](c0) at(2,1.1){};\draw[->](2.55,1.1)node[right]{$C_0$}--(c0);
+\draw[->](2.25,3.3)--(2.25,2.45);\node[gate](c10) at(2.25,2.85){};\draw[->](2.9,2.85)node[right]{$C_{10}$}--(c10);
+\draw[->](1.75,2.45)--(1.75,4.1); \node[gate](c9) at(1.75,2.98){};\draw[->](1.35,2.98)--(c9);\node[above,inner sep=1pt]at(1.35,2.98){$C_9$};
+\draw[->](3.8,3.3)--(ir.north);\node[gate](c3) at(3.8,2.85){};\draw[->](4.35,2.85)--(c3);\node[above,inner sep=1pt]at(4.12,2.85){$C_3$};
+\draw[->](ir.south)--(cu.north);\node[gate](c4) at(3.8,1.05){};\draw[->](4.35,1.05)node[right]{$C_4$}--(c4);
+\draw[->](4.95,2.8)--(ac.west);\node[gate](c12) at(5.4,2.8){};\draw[->](5.4,3.45)node[above]{$C_{12}$}--(c12);
+\draw[->](6.26,2.45)--(6.26,1.55);\node[gate](c6) at(6.26,2.06){};\draw[->](5.8,2.06)node[left]{$C_6$}--(c6);
+\draw[->](6.94,1.55)--(6.94,2.45);\node[gate](c8) at(6.94,2.06){};\draw[->](7.44,2.06)node[right]{$C_8$}--(c8);
+\foreach \y in {.85,1.1,1.36}{\draw[<-](7.22,\y)--(7.78,\y);}
+\node[align=center,anchor=west] at(7.8,1.1){控制\\信号};
+\foreach \y in {-.12,.2,.52}{\draw[<-](4.42,\y)--(4.96,\y);}
+\node[anchor=west]at(5,.2){标志};
+\draw[->](clk.east)-|(2.9,.2)--(cu.west);
+\foreach \x in {3.45,3.8,4.15}{\draw[->](\x,-.25)--(\x,-.65);}
+\node[below]at(3.8,-.57){控制信号};
+\foreach \x/\y in {1/3.3,1.75/3.3,2.25/3.3,3.8/3.3,4.95/2.8}{\fill(\x,\y)circle(1.15pt);}
+\end{tikzpicture}
+\end{center}
+\TSCaption{9.3}{未采用 CPU 内部总线方式的数据通路和控制信号}
+
+（1）取指周期
+
+\ding{172} 控制信号 $C_0$ 有效，打开 PC 送往 MAR 的控制门。
+
+\ding{173} 控制信号 $C_1$ 有效，打开 MAR 送往地址总线的输出门。
+
+\ding{174} 通过控制总线向主存发送读命令。
+
+\ding{175} $C_2$ 有效，打开数据总线送至 MDR 的输入门。
+
+\ding{176} $C_3$ 有效，打开 MDR 和 IR 之间的控制门，至此指令送至 IR。
+
+\ding{177} $C_4$ 有效，打开指令操作码送至 CU 的输出门。CU 在操作码和时钟的控制下，可产生各种

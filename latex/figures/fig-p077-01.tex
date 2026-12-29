@@ -1,0 +1,49 @@
+\begin{tikzpicture}[x=.020cm,y=-.020cm,every node/.style={font=\small,inner sep=1pt}]
+\draw[dash dot] (298,124) rectangle (615,304);
+\draw (384,198)--(384,169)--(533,169)--(533,198);
+\draw (384,255)--(384,269)--(533,269)--(533,255);
+\draw (458,124)--(458,201) node[above,pos=.12,anchor=west]{$V_{\rm CC}$};
+\fill (458,201) circle (2.25);
+\fill (458,269) circle (2.25);\draw (458,269)--(458,279);\draw (451,279)--(465,279);
+% MOS channels and insulated gates
+\foreach \x/\sign/\t in {384/1/3,533/-1/4}{
+ \draw (\x,197)--(\x,220);
+ \draw (\x+\sign*12,187)--(\x+\sign*12,215);
+ \draw (\x+\sign*20,194)--(\x+\sign*20,209);
+ \draw (\x+\sign*20,201)--(458,201);
+ \draw (\x,219)--(\x,231); \node at(\x-\sign*15,201){$\mathrm T_\t$};
+}
+\foreach \x/\sign/\t/\other in {384/1/1/533,533/-1/2/384}{
+ \draw (\x,231)--(\x,243); \draw (\x,248)--(\x,269);
+ \draw (\x+\sign*12,233)--(\x+\sign*12,261);
+ \draw (\x+\sign*20,239)--(\x+\sign*20,255);
+ \draw (\x+\sign*20,246)--(458,238.5)--(\other-\sign*16,231)--(\other,231);
+ \node at(\x-\sign*14,250){$\mathrm T_\t$};
+}
+\foreach \x/\t/\xx/\lbl in {339/5/384/{A'},574/6/533/A}{
+ \draw (\xx,231)--(\x+9,231); \fill (\xx,231)circle(2.25);
+ \node[above]at(\xx,229){$\mathrm{\lbl}$};
+ \draw(\x-10,240)--(\x+11,240);\draw(\x-7,247)--(\x+7,247);\draw(\x,247)--(\x,295);
+ \fill(\x,295)circle(2.25); \node[above]at(\x,229){$\mathrm T_\t$};
+}
+\draw (339,231)--(320,231)--(320,320)--(337,320);
+\draw (574,231)--(592,231)--(592,320)--(577,320);
+\draw (268,295)--(662,295);\node[left]at(298,282){行地址选择};
+\draw (262,214)--(320,263);\node[left]at(278,207){位线 A$'$};
+\draw (650,216)--(592,248);\node[right]at(651,214){位线 A};
+\foreach \x/\sgn/\t in {338/1/7,577/-1/8}{
+ \draw(\x,307)--(\x,340);
+ \draw(\x+\sgn*8,314)--(\x+\sgn*8,333);
+ \draw(\x+\sgn*8,326)--(458,326);
+ \node[above]at(\x+\sgn*14,321){$\mathrm T_\t$};
+}
+\draw(268,349)--(458,349)--(458,326);\fill(458,326)circle(2.2);\node[left]at(298,335){列地址选择};
+\draw(338,332)--(320,332)--(320,385)--(397,385);
+\draw(577,332)--(592,332)--(592,385)--(649,385);\fill(592,385)circle(2.2);
+\draw(400,385)circle(2.8);\draw(403,385)--(438,375)--(438,396)--cycle;
+\draw(438,385)--(480,385);\draw(480,375)--(480,396)--(516,385)--cycle;\draw(516,385)--(592,385);
+\draw(460,385)--(460,420);\fill(460,385)circle(2.2);\node[below]at(460,420){写入 $\mathrm D_{\rm IN}$};
+\draw(421,391)--(421,409)--(499,409)--(499,391);\node[right]at(500,409){写选择};
+\node[above]at(405,375){写放大器};\node[above]at(510,375){写放大器};
+\draw(649,375)--(649,395)--(680,385)--cycle;\draw[->](680,385)--(744,385);\draw(665,391)--(665,410);\node[below]at(665,410){读选择};\node[below]at(716,387){输出 $\mathrm D_{\rm OUT}$};\node[above]at(669,371){读出放大器};
+\end{tikzpicture}

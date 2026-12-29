@@ -1,0 +1,19 @@
+\TSPage{93}{4}{存储器}
+\begin{center}
+\input{figures/fig-p093-01.tex}
+\TSCaption{4.34}{由 2 片 1 K$\times$8 位的芯片组成 2 K$\times$8 位的存储器}
+\end{center}
+\begin{center}
+\input{figures/fig-p093-02.tex}
+\TSCaption{4.35}{由 8 片 1 K$\times$4 位的芯片组成 4 K$\times$8 位的存储器}
+\end{center}
+
+由图中可见，每 2 片构成一组 1 K$\times$8 位的存储器，4 组便构成 4 K$\times$8 位的存储器。地址线 $A_{11}$、$A_{10}$ 经片选译码器得到 4 个片选信号 $\overline{\mathrm{CS}}_0$、$\overline{\mathrm{CS}}_1$、$\overline{\mathrm{CS}}_2$、$\overline{\mathrm{CS}}_3$，分别选择其中 1 K$\times$8 位的存储芯片。$\overline{\mathrm{WE}}$ 为读/写控制信号。
+
+2. 存储器与 CPU 的连接
+
+存储芯片与 CPU 芯片相连时，特别要注意片与片之间的地址线、数据线和控制线的连接。
+
+（1）地址线的连接
+
+存储芯片的容量不同，其地址线数也不同，CPU 的地址线数往往比存储芯片的地址线数多。

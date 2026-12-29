@@ -1,0 +1,38 @@
+\TSPage{311}{7}{指令系统}
+征标记。
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\draw (0,0) rectangle(5.1,.62);\draw(1.55,0)--(1.55,.62);\draw(3.2,0)--(3.2,.62);
+\node at(.78,.31){OP};\node at(2.38,.31){\#};\node at(4.15,.31){A};
+\draw[decorate,decoration={brace,amplitude=3pt}](1.55,.68)--(3.2,.68)node[midway,above=3pt]{立即寻址特征};\draw[decorate,decoration={brace,mirror,amplitude=3pt}](3.2,-.06)--(5.1,-.06)node[midway,below=3pt]{立即数};
+\end{tikzpicture}
+\TSCaption{7.8}{立即寻址示意图}
+\end{center}
+可见，它的优点在于只要取出指令，便可立即获得操作数，这种指令在执行阶段不必再访问存储器。显然 A 的位数限制了这类指令所能表达的立即数的范围。
+
+2. 直接寻址
+
+直接寻址的特点是，指令字中的形式地址 A 就是操作数的真实地址 EA，即
+\[ \mathrm{EA}=\mathrm A \]
+图7.9示意了直接寻址。
+\begin{center}
+\begin{tikzpicture}[font=\small,>=stealth]
+\draw(0,0)rectangle(2.5,.6);\draw(.86,0)--(.86,.6);\draw[fill=gray!15](.86,0)rectangle(1.52,.6);\node at(.43,.3){OP};\node at(2.01,.3){A};
+\node at(1.2,1){寻址特征};\draw[decorate,decoration={brace,amplitude=2pt}](.86,.64)--(1.52,.64);
+\draw(3.7,.42)rectangle(5.5,-1.28);\draw(3.7,-.15)--(5.5,-.15);\draw(3.7,-.72)--(5.5,-.72);\node at(4.6,.7){主存};\node at(4.6,-.435){操作数};\node[anchor=east,inner sep=1pt](atag)at(3.7,-.435){A};\draw[->,shorten >=2pt](2.01,0)--(2.01,-.435)--(atag.west);
+\end{tikzpicture}
+\TSCaption{7.9}{直接寻址示意图}
+\end{center}
+它的优点是寻找操作数比较简单，也不需要专门计算操作数的地址，在指令执行阶段对主存只访问一次。它的缺点在于 A 的位数限制了操作数的寻址范围，而且必须修改 A 的值，才能修改操作数的地址。
+
+3. 隐含寻址
+
+隐含寻址是指指令字中不明显地给出操作数的地址，其操作数的地址隐含在操作码或某个寄存器中。例如，一地址格式的加法指令只给出一个操作数的地址，另一个操作数隐含在累加器 ACC 中，这样累加器 ACC 成了另一个数的地址。图7.10示意了隐含寻址。
+
+又如 IBM PC（Intel 8086）中的乘法指令，被乘数隐含在寄存器 AX（16位）或寄存器 AL（8位）中，可见 AX（或 AL）就是被乘数的地址。又如字符串传送指令 MOVS，其源操作数的地址隐含在 SI 寄存器中（即操作数在 SI 指明的存储单元中），目的操作数的地址隐含在 DI 寄存器中。
+
+由于隐含寻址在指令字中少了一个地址，因此，这种寻址方式的指令有利于缩短指令字长。
+
+4. 间接寻址
+
+倘若指令字中的形式地址不直接指出操作数的地址，而是指出操作数有效地址所在的存储单元地址，也就是说，有效地址是由形式地址间接提供的，即为间接寻址，即 $\mathrm{EA}=(\mathrm A)$，如图7.11所示。

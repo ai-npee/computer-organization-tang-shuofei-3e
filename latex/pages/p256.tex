@@ -1,0 +1,46 @@
+\TSPage{256}{6}{计算机的运算方法}
+\noindent 计数器C用于控制逐位相乘的次数，$G_M$为乘法标记。
+
+（3）补码比较法（Booth算法）控制流程
+
+补码一位乘比较法的控制流程图如图6.10所示。乘法运算前A寄存器被清零，作为初始部分积。Q寄存器末位清零，作为附加位的初态。被乘数的补码存在X中（双符号位），乘数的补码在Q高$n+1$位中，计数器C存放乘数的位数$n$。乘法开始后，根据Q寄存器末两位$Q_n$、$Q_{n+1}$的状态决定部分积与被乘数相加还是相减，或是不加也不减，然后按补码规则进行算术移位，这样重复$n$次。最后，根据Q的末两位状态决定部分积是否与被乘数相加（或相减），或不加也不减，但不必移位，这样便可得到最后结果。补码乘法乘积的符号位在运算中自然形成。
+
+需要说明的是，图中(A)$-$(X)$\to$A实际是用加法器实现的，即(A)$+(\overline{\mathrm X}+1)\to$A。同理，Booth运算规则也适用于整数补码。
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,process/.style={draw,align=center,minimum width=25mm,minimum height=6mm},decision/.style={draw,diamond,aspect=1.8,inner sep=1pt,minimum width=19mm,minimum height=10mm},term/.style={draw,rounded corners=3mm,minimum width=13mm,minimum height=5mm}]
+\node[term](s)at(0,0){开始};
+\node[process,minimum width=33mm](p)at(0,-16){$0\to$A,$0\to Q_{n+1}$\\被乘数（补码）$\to$X\\乘数（补码）$\to$Q\\$n\to$C};
+\node[decision](d)at(0,-36){$Q_nQ_{n+1}$};
+\node[process](minus)at(-26,-46){(A)$-$(X)$\to$A};
+\node[process](plus)at(26,-46){(A)$+$(X)$\to$A};
+\node[process,minimum width=42mm](shift)at(0,-60){A、Q同时算术右移一位};
+\node[process,minimum width=22mm](count)at(0,-72){(C)$-1\to$C};
+\node[decision](t)at(0,-86){C=0？};
+\node[decision](f)at(21,-99){$Q_nQ_{n+1}$};
+\node[process](fm)at(-5,-109){(A)$-$(X)$\to$A};
+\node[process](fp)at(47,-109){(A)$+$(X)$\to$A};
+\node[term](e)at(21,-124){结束};
+\draw[->](s)--(p);\draw[->](p)--(d);
+\draw[->](d.west)--node[above]{10}(-26,-36)--(minus.north);
+\draw[->](d.east)--node[above]{01}(26,-36)--(plus.north);
+\draw[->](d.south)--node[right,align=center]{00\\11}(shift.north);
+\draw[->](minus.south)--++(0,-4)--(-12,-53)--(-12,-57);
+\draw[->](plus.south)--++(0,-4)--(12,-53)--(12,-57);
+\draw[->](shift)--(count);\draw[->](count)--(t);
+\draw[->](t.west)--node[above]{N}(-41,-86)--(-41,-27)--(0,-27);
+\draw[->](t.east)--node[above]{Y}(21,-86)--(f.north);
+\draw[->](f.west)--node[above]{10}(-5,-99)--(fm.north);
+\draw[->](f.east)--node[above]{01}(47,-99)--(fp.north);
+\draw[->](f.south)--node[right,align=center,pos=.3]{00\\11}(e.north);
+\draw[->](fm.south)--(-5,-119)--(18,-119)--(18,-121.5);
+\draw[->](fp.south)--(47,-119)--(24,-119)--(24,-121.5);
+\draw[decorate,decoration={brace,mirror,amplitude=2mm}](-49,-7)--(-49,-25)node[midway,left=3mm]{准备};
+\draw[decorate,decoration={brace,mirror,amplitude=2mm}](-49,-30)--(-49,-115)node[midway,left=3mm]{相乘};
+\end{tikzpicture}
+\TSCaption{6.10}{补码一位乘比较法控制流程图}
+\end{center}
+为了提高乘法的运算速度，可采用补码两位乘。
+
+（4）补码两位乘
+
+补码两位乘运算规则是根据补码一位乘的规则，把比较$y_ny_{n+1}$的状态应执行的操作和比较

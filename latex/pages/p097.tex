@@ -1,0 +1,21 @@
+\TSPage{97}{4}{存储器}
+\begin{center}
+\input{figures/fig-p097-01.tex}
+\end{center}
+
+第二步，根据地址范围的容量及其在计算机系统中的作用，确定最小 8 KB 系统程序区选择 1 片 8 K$\times$8 位 ROM；与其相邻的 16 KB 用户程序区选择 2 片 8 K$\times$8 位 RAM；最大 4 KB 系统程序工作区选择 1 片 4 K$\times$8 位 RAM。
+
+第三步，分配 CPU 地址线。
+
+将 CPU 的低 13 位地址线 $A_{12}\sim A_0$ 与 1 片 8 K$\times$8 位 ROM 和 2 片 8 K$\times$8 位 RAM 的地址线相连；将 CPU 的低 12 位地址线 $A_{11}\sim A_0$ 与 1 片 4 K$\times$8 位 RAM 的地址线相连。
+
+第四步，形成片选信号。
+
+将 74138 译码器的控制端 $G_1$ 接 $+5$ V，$\overline G_{2A}$ 和 $\overline G_{2B}$ 接 $\overline{\mathrm{MREQ}}$，以保证译码器正常工作。CPU 的 $A_{15}A_{14}A_{13}$ 分别接在译码器的 C、B、A 端，作为变量输入，则其输出 $\overline Y_0$、$\overline Y_1$、$\overline Y_2$ 分别作为 ROM、$\mathrm{RAM}_1$ 和 $\mathrm{RAM}_2$ 的片选信号。此外，根据题意，最大 4 K 地址范围的 $A_{12}$ 为高电平，故经反相后再与 $\overline Y_7$ 相“与”，其输出作为 4 K$\times$8 位 RAM 的片选信号，如 \TSRef{fig.4.38}{图 4.38} 所示。
+\begin{center}
+\input{figures/fig-p097-02.tex}
+\TSCaption{4.38}{例 4.2 CPU 与存储芯片的连接图}
+\end{center}
+\end{answer}
+\begin{question}{c04.ex.003}{example}
+\TSExample{c04.ex.003}{4.3} 设 CPU 有 20 根地址线和 16 根数据线，并用 $\mathrm{IO}/\overline{\mathrm M}$ 作为访存控制信号，$\overline{\mathrm{RD}}$ 为读命

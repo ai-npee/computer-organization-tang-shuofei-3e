@@ -1,0 +1,91 @@
+\TSPage{297}{6}{计算机的运算方法}
+\noindent 于用超大规模集成电路实现。
+
+图6.29是一个完成$X(X=X_1X_2X_3X_4X_5X_6)\div Y(Y=Y_1Y_2Y_3)$绝对值相除的不恢复余数除法器原理图。图中的每一个方框为一个可控加法/减法（CAS）单元，当输入控制$P=0$时，CAS做加法运算；当$P=1$时，CAS做减法运算。被除数$X_1\sim X_6$由顶部一行和最右边对角线（斜列）上各CAS的垂直输入端提供；除数$Y_1\sim Y_3$则沿对角线方向进入阵列，其作用是使余数固定（不左移）而除数右移，类似笔算除法；商$Q_1Q_2Q_3$由阵列每一行最左边的CAS的进位输出$C_{i+1}$产生；余数$R_3\sim R_6$在阵列的最下行产生。由于绝对值除和6.3.4节所述的原码除中数值部分的运算完全相同，故运算过程中需作$X+Y$和$X-Y$操作，而减法均用$[|X|]_{\text{补}}+[-|Y|]_{\text{补}}$实现，因此阵列除法器中必有一些CAS单元用于对应符号位的运算，例如图6.29中每行最左边的小方框（共4个CAS）。
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,scale=.91,transform shape,font=\small]
+% (a) 每行4个CAS，相邻各行错开一个单元。
+\foreach \r in {0,...,3}{
+\pgfmathsetmacro{\y}{-15*\r}
+\pgfmathsetmacro{\f}{14*\r}
+\foreach \c in {0,...,3}{
+\pgfmathsetmacro{\x}{\f+14*\c}
+\draw(\x-3.5,\y-3.5)rectangle(\x+3.5,\y+3.5);
+\ifnum\c=3 \node at(\x,\y){CAS};\fi
+\ifnum\r=0
+\pgfmathtruncatemacro{\i}{\c}
+\ifnum\c=0
+\draw[->](\x-5,9)node[above]{0}--(\x-2,3.5);
+\draw[->](\x,9)node[above]{0}--(\x,3.5);
+\else
+\draw[->](\x-5,9)node[above]{$Y_\i$}--(\x-2,3.5);
+\draw[->](\x,9)node[above]{$X_\i$}--(\x,3.5);
+\fi
+\else
+\ifnum\c=3
+\pgfmathtruncatemacro{\i}{\r+3}
+\draw[->](\x,\y+8)node[above]{$X_\i$}--(\x,\y+3.5);
+\fi\fi
+\ifnum\c<3
+\draw[->](\x+10.5,\y+1.4)--(\x+3.5,\y+1.4);
+\draw[<-](\x+10.5,\y-1.4)--(\x+3.5,\y-1.4);
+\fi
+\ifnum\r<3
+\draw[->](\x+2.5,\y-3.5)--(\x+11.5,\y-11.5);
+\draw[->](\x,\y-3.5)--(\x,\y-11.5);
+\else
+\pgfmathtruncatemacro{\i}{3+\c}
+\draw[->](\x,\y-3.5)--(\x,\y-12)node[below]{$R_\i$};
+\fi
+}
+\pgfmathsetmacro{\endx}{\f+42+3.5}
+\draw[->](\endx,\y+1.4)--++(7,0)--++(0,-2.8)--++(-7,0);
+\ifnum\r=0
+\draw[->](-12,1.4)node[left]{1}--(-3.5,1.4);\draw[->](-3.5,-1.4)--(-12,-1.4)node[left]{0};
+\else
+\draw[->](\f-3.5,\y-1.4)--(-12,\y-1.4)node[left]{$Q_\r$};
+\pgfmathsetmacro{\prev}{\f-14}
+\draw(-3.5+\prev,\y+13.6)--(-6+\prev,\y+13.6)--(-6+\prev,\y+1.4)--(\f-3.5,\y+1.4);
+\fi}
+\node[below left]at(42,-57){余数$R=$};
+\node[below,align=center]at(42,-65){(a) 4位不恢复余数阵列除法器};
+% (b) 可控加法/减法单元：异或控制与标准全加器逻辑。
+\begin{scope}[shift={(81,27)}]
+\draw[dashed](-4,3)rectangle(37,-36);
+\draw[->](-8,0)node[left]{$P$}--(40,0)node[right]{$P$};
+\draw[->](-8,7)node[left]{$Y_i$}--(1,2)--(1,-3);
+\draw[->](29,9)node[above]{$X_i$}--(29,-8);
+\draw(8,-8)rectangle(16,-3);\node at(12,-5.5){=1};
+\draw (12,0)--(12,-3); \fill(12,0)circle(.7pt);
+\draw (1,2)--(1,-1)--(10,-1)--(10,-3);
+\draw[->](12,-8)--(12,-11)--(24,-11) node[below,inner sep=0pt]{};
+\draw(25,-13)rectangle(33,-8);\node at(29,-10.5){=1};
+\draw[->](24,-11)--(25,-11);
+\draw(25,-30)rectangle(33,-25); \node at(29,-27.5){=1};
+\draw[->](29,-13)--(29,-25);\fill(29,-18)circle(.7pt);
+\draw[->](40,-18)node[right]{$C_i$}--(34,-18)--(34,-24)--(31,-24)--(31,-25);
+\draw[->](29,-30)--(29,-40)node[below]{$\Sigma_i$};
+\draw(2,-16)rectangle(8,-10);\node at(5,-13){\&};
+\draw(15,-23)rectangle(21,-17);\node at(18,-20){\&};
+\draw(2,-27)rectangle(9,-22);\node at(5.5,-24.5){$\ge1$};
+\draw[->](9,-24.5)--(-10,-24.5)node[left]{$C_{i+1}$};
+\draw[->](29,-18)--(18,-18)--(18,-17);
+\draw[->](34,-18)--(20,-18)--(20,-17);
+\draw[->](12,-11)--(8,-12); \fill(12,-11)circle(.7pt);
+\draw[->](29,-8)--(29,-1)--(5,-1)--(5,-10);
+\draw[->](5,-16)--(5,-22);\draw[->](18,-23)--(18,-26)--(9,-26);
+\draw[dash dot](1,2)--(37,2)--(37,-34);
+\draw[->](37,-34)--(41,-39)node[right]{$Y_i$};
+\node[below,align=center]at(16,-43){(b) 可控加法/减法（CAS）单元};
+\end{scope}
+\draw[dashed](45,2)--(77,23);
+\end{tikzpicture}
+\end{center}
+\noindent\hspace{2em}被除数$X=0.X_1X_2X_3X_4X_5X_6$
+
+\hspace{2em}除\quad 数$Y=0.Y_1Y_2Y_3$
+
+\hspace{2em}商\qquad $Q=0.Q_1Q_2Q_3$
+
+\hspace{2em}余\quad 数$R=0.00R_3R_4R_5R_6$
+\TSCaption{6.29}{绝对值相除的阵列除法器}

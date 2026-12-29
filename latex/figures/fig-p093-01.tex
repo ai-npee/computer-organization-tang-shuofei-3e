@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=.96cm,y=.65cm,every node/.style={font=\small,inner sep=1pt}]
+\foreach \y/\t in{7.4/{A_{10}},7.03/{A_9},6.77/{},5.64/{},5.38/{A_0},2.55/{D_7},2.27/{},1.99/{},.98/{D_0},.55/{\overline{\mathrm{WE}}}}{\draw(0,\y)--(10.2,\y);\node[left]at(0,\y){$\t$};}\node[left]at(0,6.31){$\vdots$};\node[left]at(0,1.51){$\vdots$};
+\foreach \x/\n in{2.9/0,7.1/1}{
+ \node[draw,minimum width=2.1cm,minimum height=1.1cm]at(\x,4.12){1 K$\times$8 位};
+ \foreach \dx/\y in{-.88/7.03,-.59/6.77,.37/5.64,.68/5.38}{\draw(\x+\dx,4.98)--(\x+\dx,\y);\fill(\x+\dx,\y)circle(1.55pt);}
+ \node at(\x,5.11){$\cdots$};
+ \foreach \dx/\y in{-.88/2.55,-.59/2.27,-.18/1.99,.68/.98}{\draw(\x+\dx,3.26)--(\x+\dx,\y);\fill(\x+\dx,\y)circle(1.55pt);}
+ \node at(\x,2.86){$\cdots$};
+ \draw(\x+1.10,3.81)--(\x+1.61,3.81)--(\x+1.61,.55);\fill(\x+1.61,.55)circle(1.55pt);
+ \draw(\x+1.09,4.53)--(\x+2.10,4.53)--(\x+2.10,7.4);\node[above]at(\x+1.55,4.53){$\overline{\mathrm{CS}}_\n$};\fill(\x+2.10,7.4)circle(1.55pt);
+}
+\node[draw,fill=white,minimum height=.48cm,minimum width=.36cm]at(7.08,7.4){1};\draw[fill=white](7.30,7.4)circle(1.3pt);
+\end{tikzpicture}

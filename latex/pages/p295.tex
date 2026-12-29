@@ -1,0 +1,52 @@
+\TSPage{295}{6}{计算机的运算方法}
+故小数部分$(0.6875)_{\text{十}}=(0.1011)_{\text{二}}$。
+
+\noindent 所以\quad $(123.6875)_{\text{十}}=(1111011.1011)_{\text{二}}$
+\end{answer}
+
+（2）减权定位法
+
+当十进制数较大时，采用减权定位法可减少重复除法（或乘法）的次数。
+
+\begin{question}{c06.app6A.ex.002}{example}
+\TSAnchor{q.c06.app6A.ex.002}\TSBold{例}\quad 将十进制数5148转换成二进制数，可按下列步骤进行。
+\end{question}
+\begin{answer}{c06.app6A.ex.002}{example}
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,font=\small]
+\node at(0,6){十进制数};\node at(20,6){位权};\node at(80,6){转换后的结果};
+\foreach \i/\bit in {0/0,1/0,2/1,3/1,4/1,5/0,6/0,7/0,8/0,9/0,10/1,11/0,12/1}{
+\pgfmathsetmacro{\xx}{35+7*(12-\i)}
+\node at(\xx,-1){$2^{\i}$};\node at(\xx,-8){\bit};}
+\foreach \i/\v in {0/5148,1/{-4096},2/1052,3/{-1024},4/28,5/{-16},6/12,7/{-8},8/4,9/{-4},10/0}{
+\pgfmathsetmacro{\yy}{-1-7*\i}
+\node[anchor=east]at(7,\yy){$\v$};\ifodd\i\draw(-8,\yy-3)--(8,\yy-3);\fi}
+\foreach \n/\i in {1/12,3/10,5/4,7/3,9/2}{
+\pgfmathsetmacro{\yy}{-1-7*\n}
+\pgfmathsetmacro{\xx}{35+7*(12-\i)}
+\node at(20,\yy){$2^{\i}$};\draw[->](25,\yy)--(\xx,\yy)--(\xx,-11);
+}
+\end{tikzpicture}
+\end{center}
+\noindent 即\qquad $(5148)_{\text{十}}=(1010000011100)_{\text{二}}$。
+
+可见，只要从5148中减去所含的最大的2的方幂4096，根据$2^{12}=4096$，确定该权值对应的二进制数的位置（即数位），然后再从减得的1052中减去所含的最大的2的方幂1024，又得该权值对应的数位，这样依次继续，直到差为0。最后在有权值的对应数位上添1，无权值的数位上添0，便得转换结果。
+\end{answer}
+
+\noindent 3. 二进制数与八、十六进制数之间的转换
+
+由于$2^3=8,2^4=16$，故3位二进制数正好对应一位八进制数，4位二进制数正好对应一位十六进制数，因此可按下述方法将二进制数转换成八、十六进制数。
+
+例如：
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth]
+\node[anchor=west] at(0,0){$1111000010.01101$};
+\draw[<-](23,-3)--(23,-9)node[below]{分组起点};
+\foreach \x/\b/\o in {0/001/1,11/111/7,22/000/0,33/010/2,47/011/3,58/010/2}{
+\node at(\x,-33){$\b$};\draw(\x-3,-35)--(\x+3,-35);\node at(\x,-38){\o};
+}
+\node at(40,-33){.};\node at(40,-38){.};
+\draw[->](-2.2,-27)--(-2.2,-22)node[above]{高位补0，凑足3位};
+\draw[->](60.2,-27)--(60.2,-22)node[above]{低位补0，凑足3位};
+\end{tikzpicture}
+\end{center}

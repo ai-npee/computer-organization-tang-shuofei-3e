@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=.69cm,y=.69cm,font=\small]
+\draw(0,0)rectangle(3.54,9.1);\node[above]at(1.77,9.1){主存};
+\foreach \y in {1.4,2.3,4.0,4.9,5.9,6.7,7.5,8.3}{\draw(0,\y)--(3.54,\y);}
+\foreach \y in {.7,3.12,5.4,8.7}{\node at(1.77,\y){$\vdots$};}
+\foreach \y/\addr/\text in {7.9/12H/{JMP\quad200},7.1/13H/{JMP\quad300},6.3/14H/{JMP\quad400},4.45/200/打印机服务程序,1.85/300/显示器服务程序}{\node[left,inner sep=1pt]at(0,\y){\addr};\node at(1.77,\y){\text};}
+\draw[decorate,decoration={brace,mirror,amplitude=4pt}](-1.05,5.9)--(-1.05,8.3)node[midway,left=5pt]{向量地址};
+\node[left]at(-1.45,4.45){入口地址};\node[left]at(-1.45,1.85){入口地址};
+\end{tikzpicture}

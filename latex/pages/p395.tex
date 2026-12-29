@@ -1,0 +1,28 @@
+% Source printed 395; native visual transcription only.
+\TSChapterPage{395}{10}{控制单元的设计}
+本章以 10 条机器指令为例，介绍控制单元的两种设计方法，旨在使读者初步掌握设计控制单元的思路，为今后设计计算机打下初步基础。
+
+\TSSection{10.1}{组合逻辑设计}{395}
+\TSSub{10.1.1}{组合逻辑控制单元框图}{395}
+\TSRef{fig.9.2}{图 9.2}示出了控制单元的外特性，其中指令的操作码是决定控制单元发出不同控制信号的关键。为了简化控制单元的逻辑，将存放在 IR 的 $n$ 位操作码经过一个译码电路产生 $2^n$ 个输出，这样，每对应一种操作码便有一个输出送至 CU。当然，若指令的操作码长度可变，指令译码线路将更复杂。
+
+控制单元的时钟输入实际上是一个脉冲序列，其频率即为机器的主频，它使 CU 能按一定的节拍（$T$）发出各种控制信号。节拍的宽度应满足数据信息通过数据总线从源到目的所需的时间。以时钟为计数脉冲，通过一个计数器，又称节拍发生器，便可产生一个与时钟周期等宽的节拍序列。如果将指令译码和节拍发生器从 CU 中分离出来，便可得简化的控制单元框图，如\TSRef{fig.10.1}{图 10.1}所示。
+\begin{center}
+\begin{tikzpicture}[x=10mm,y=8mm,>=stealth,font=\small]
+\node[draw,minimum width=22mm,minimum height=5mm](ir)at(0,4.2){IR};
+\node[draw,minimum width=22mm,minimum height=6mm](dec)at(0,3.05){操作码译码器};
+\draw[->,double](ir)--(dec)node[midway,right]{\ $n$ 位操作码};
+\node[draw,minimum width=28mm,minimum height=21mm](cu)at(0,.95){CU};
+\foreach \x/\l in {-1.05/0,-.42/1,1.02/{$2^n-1$}}{\draw[->](\x,2.675)--(\x,2.27); \node[anchor=south east,inner sep=.4pt,font=\scriptsize]at(\x,2.27){\l};}
+\node at(.1,2.45){$\cdots$};
+\node[draw,minimum width=9mm,minimum height=21mm,align=center](clock)at(-3,1){节\\拍\\发\\生\\器};
+\draw[->](-5.4,1)node[above right]{CLK}node[below right]{（机器主频）}--(clock.west);
+\foreach \y/\l in {1.82/{$T_0$},1.36/{$T_1$},.28/{$T_n$}}{\draw[->](-2.55,\y)--(-1.4,\y)node[midway,above,inner sep=1pt]{\l};}
+\node at(-2,1.0){$\vdots$};
+\draw[<-](1.4,1.75)--(2.45,1.75);\draw[<-](1.4,.3)--(2.45,.3);\node[right]at(1.84,1.03){$\vdots$ 标志};
+\foreach \x/\l in {-1.05/{$C_0$},-.35/{$C_1$},.96/{$C_n$}}{\draw[->](\x,-.36)--(\x,-.95)node[below,inner sep=1pt]{\l};}
+\node at(.08,-.6){$\cdots$};
+\node at(0,-1.55){发至 CPU 内部及系统总线的控制信号};
+\end{tikzpicture}
+\end{center}
+\TSCaption{10.1}{带译码和节拍输入的控制单元框图}

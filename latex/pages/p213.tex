@@ -1,0 +1,51 @@
+\TSPage{213}{5}{输入输出系统}
+\begin{flushright}\small 续表\end{flushright}
+\begin{center}
+\setlength{\tabcolsep}{8.5pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{c|*{8}{c|}}
+\hline
+\rowcolor{gray!20}&\multicolumn{8}{c}{$\mathrm b_7\mathrm b_6\mathrm b_5$}\\\cline{2-9}
+\rowcolor{gray!20}\multirow{-2}{*}{$\mathrm b_4\mathrm b_3\mathrm b_2\mathrm b_1$}&000&001&010&011&100&101&110&111\\\hline
+1\,1\,0\,0 &FF&FS&,&$<$&L&/&l&\textbar\\\hline
+1\,1\,0\,1 &CR&GS&-&=&M&]&m&\}\\\hline
+1\,1\,1\,0 &SO&RS&.&$>$&N&$\uparrow$&n&\textasciitilde\\\hline
+1\,1\,1\,1 &SI&VS&/&?&O&$-$&o&DEL\\\hline
+\end{tabular}
+\end{center}
+\noindent 注：
+
+\begin{center}\small
+\begin{tabular}{ll@{\qquad}ll@{\qquad}ll}
+NUL&空行&VT&纵向制表&SYN&同步空转\\
+SOH&标题开始&FF&改换格式&ETB&信息组传送结束\\
+STX&文件开始&CR&回车&CAN&作废\\
+ETX&文件结束&SO&移出&EM&记录媒体结束\\
+EOT&传送结束&SI&移入&SUB&代替\\
+ENQ&询问&DEL&删除&ESC&脱离\\
+ACK&回答&DC1&设备控制1&FS&字段分隔\\
+BEL&报警&DC2&设备控制2&GS&字组分隔\\
+LF&换行&NAK&否定回答&&\\
+\end{tabular}
+\end{center}
+
+用 ASCII 码可方便地表示十进制数串。十进制数串在计算机内主要有两种表示形式：非压缩型和压缩型。
+
+\noindent （1）非压缩型
+
+非压缩型的十进制数每一个字符占一个字节，又根据符号位的不同位置，将其分为前分隔式和后嵌入式两种。
+
+前分隔式的符号位占一个字节，并且放在数字位之前，用2B（即字符“+”的 ASCII 码）表示正号，用2D（即字符“-”的 ASCII 码）表示负号。每个十进制位均用对应的 ASCII 码表示，例如：
+
+\hspace*{2em}+427\quad 表示为\qquad 2B\quad34\quad32\quad37
+
+\hspace*{2em}$-427$\quad 表示为\qquad 2D\quad34\quad32\quad37
+
+后嵌入式的符号位不占一个字节，而是将符号嵌入最低一位数字中，其规则是：如果是负数，就将最低位十进制数的 ASCII 码加上40H；如果是正数则不变。例如：
+
+\hspace*{2em}+427\quad 表示为\qquad34\quad32\quad37
+
+\hspace*{2em}$-427$\quad 表示为\qquad34\quad32\quad77
+
+可见最低一个字节既表示数值，又表示符号。
+
+用非压缩型表示的十进制数进行算术运算很不方便，因为每个字节占8位，只有其低4位的值才表示数值，高4位值在算术运算时无数值意义，这种表示主要用于非数值计算的有关领域中。

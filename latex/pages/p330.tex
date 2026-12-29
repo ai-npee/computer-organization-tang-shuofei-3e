@@ -1,0 +1,45 @@
+\TSPage{330}{7}{指令系统}
+器中并存入主存原来地址中”的指令，就可以编出通用程序。又有人提出，只要用一条“条件传送（CMOVE）”指令就可以做出一台计算机；并且在1982年某大学做出了一台8位的 CMOVE 系统结构样机，称为 SIC（单指令计算机）。而且，指令系统所精简的部分可以通过其他部件以及软件（编译程序）的功能来替代，因此，实现 RISC 技术是完全可能的。
+
+1. RISC 的主要特点
+
+通过对 RISC 各种产品的分析，可归纳出 RISC 机应具有如下一些特点。
+
+\TSCircle{1} 选取使用频度较高的一些简单指令以及一些很有用但又不复杂的指令，让复杂指令的功能由频度高的简单指令的组合来实现。
+
+\TSCircle{2} 指令长度固定，指令格式种类少，寻址方式种类少。
+
+\TSCircle{3} 只有取数/存数（LOAD/STORE）指令访问存储器，其余指令的操作都在寄存器内完成。
+
+\TSCircle{4} CPU 中有多个通用寄存器。
+
+\TSCircle{5} 采用流水线技术，大部分指令在一个时钟周期内完成。采用超标量和超流水线技术，可使每条指令的平均执行时间小于一个时钟周期。
+
+\TSCircle{6} 控制器采用组合逻辑控制，不用微程序控制。
+
+\TSCircle{7} 采用优化的编译程序。
+
+值得注意的是，商品化的 RISC 机通常不会是纯 RISC 机，故上述这些特点不是所有 RISC 机全部具备的。
+
+相比之下，CISC 的指令系统复杂庞大，各种指令使用频度相差很大；指令字长不固定，指令格式多，寻址方式多；可以访存的指令不受限制；CPU 中设有专用寄存器；绝大多数指令需要多个时钟周期方可执行完毕；采用微程序控制器；难以用优化编译生成高效的目标代码。
+
+表7.7列出了一些 RISC 机指令系统的指令条数。
+\TSTableCaption{7.7}{一些 RISC 机的指令条数}
+\begin{center}\begingroup\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}X|>{\centering\arraybackslash}X||>{\centering\arraybackslash}X|>{\centering\arraybackslash}X}\hline
+机器名&指令数&机器名&指令数\\\hline
+RISC II&39&ACORN&44\\\hline
+MIPS&31&INMOS&111\\\hline
+IBM 801&120&IBM RT&118\\\hline
+MIRIS&64&HPPA&140\\\hline
+PYRAMID&128&CLIPPER&101\\\hline
+RIDGE&128&SPARC&89\\\hline
+\end{tabularx}
+\endgroup\end{center}
+下面以 RISC II 为例，着重分析其指令种类和指令格式。
+
+2. RISC II 指令系统举例
+
+（1）指令种类
+
+RISC II 共有39条指令，分为以下4类。

@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=.53cm,y=.53cm,font=\scriptsize,>=stealth]
+\draw (0,0) rectangle(2.5,1.72);
+\node at(1.2,.88){RAM};
+\draw(.6,1.72)--(.6,2.45) node[above]{$\mathrm A_i$};
+\draw(1.9,1.72)--(1.9,2.45) node[above]{$\mathrm A_0$};\node at(1.25,2.12){$\cdots$};
+\draw(.6,0)--(.6,-.6) node[below]{$\mathrm D_n$};
+\draw(1.9,0)--(1.9,-.6) node[below]{$\mathrm D_0$};\node at(1.25,-.25){$\cdots$};
+\draw(-.8,.47)--(-.1,.47);\draw(-.08,.47) circle(.08); \node[right] at(.02,.47){$\overline{\mathrm{OE}}$};
+\draw(2.58,1.22) circle(.08); \draw(2.66,1.22)--(3.3,1.22); \node[left] at(2.5,1.22){$\overline{\mathrm{CE}}$};
+\draw(2.58,.47) circle(.08); \draw(2.66,.47)--(3.3,.47); \node[left] at(2.5,.47){$\overline{\mathrm{WE}}$};
+\node[right] at(3.65,1.9){$\overline{\mathrm{OE}}$ 允许读};
+\node[right] at(3.65,1.15){$\overline{\mathrm{WE}}$ 允许写};
+\node[right] at(3.65,.4){$\overline{\mathrm{CE}}$ 片选};
+\end{tikzpicture}

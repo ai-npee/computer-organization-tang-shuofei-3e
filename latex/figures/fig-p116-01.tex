@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=.94cm,y=.79cm,every node/.style={font=\small,inner sep=1pt},b/.style={draw,align=center}]
+\node[b,minimum width=2.1cm,minimum height=1.02cm](ooo)at(3.31,7.16){无序执行逻辑};\node[b,minimum width=2.8cm,minimum height=1.02cm](ic)at(7.1,7.16){L1 指令 Cache\\（12 KB $\mu$ops）};\node[b,minimum width=2.05cm,minimum height=1.02cm](dec)at(10.59,7.16){指令取/\\译码单元};
+\node[b,minimum width=7.55cm,minimum height=.57cm](ireg)at(3.8,4.8){整数寄存器组};\node[b,minimum width=3.0cm,minimum height=.57cm](freg)at(10.59,4.8){浮点寄存器组};
+\node[b,minimum width=10.9cm,minimum height=1.0cm](dc)at(5.54,.56){L1 数据 Cache（8 KB）};
+\node[b,minimum width=2.05cm,minimum height=1.5cm](l2)at(13.85,3.61){L2 Cache\\（256 KB）};
+\draw[->](ic.west)--(ooo.east);\draw[->](dec.west)--(ic.east);\draw[->](l2.north)|-(dec.east);
+\draw[->](ooo.south)--(3.31,4.8);\draw[->]([xshift=.6cm]ooo.south)--++(0,-.64)-|(10.59,5.16);
+\draw[<->](ireg.east)--(freg.west);\draw[->](8.45,3.12)--(8.45,4.8);\draw(8.45,3.12)--(8.45,0|-dc.north);
+\foreach \x/\lbl/\type in{.65/{装入\\地址\\单元}/0,2.25/{存储\\地址\\单元}/0,3.85/{简单\\整数\\ALU}/1,5.45/{简单\\整数\\ALU}/1,7.05/{复杂\\整数\\ALU}/1,9.3/{FP/\\MMX\\单元}/2,10.93/{FP\\传送\\单元}/2}{
+ \node[b,minimum width=1.08cm,minimum height=1.70cm](op)at(\x,2.91){\lbl};
+ \draw[->](\x,4.5)--(op.north);
+ \ifnum\type=0 \draw[->](op.south)--(\x,0|-dc.north);\else
+ \draw[->](op.south)--(\x,1.48)--(\x+.8,1.48)--(\x+.8,4.5);\fi
+}
+\draw[->](10.93,1.48)--(10.93,0|-dc.north);\draw[->](l2.south)--(13.85,.56)--(dc.east);\draw[->](dc.east)--(13.85,.56)--(l2.south);
+\node[below]at(12.9,.56){256 位};\draw(12.55,.30)--(12.93,.83);\node[left]at(13.46,5.9){64 位};\draw(13.21,5.57)--(13.62,6.13);
+\draw[<->] (14.35,4.60)--(14.35,7.25)node[above]{系统总线};
+\end{tikzpicture}

@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=.92cm,y=.67cm,every node/.style={font=\small,inner sep=1pt}]
+\node[align=center]at(1,6.9){Cache\\$m=t+c$};\draw(2.05,1.2)rectangle(4.0,6.32);
+\foreach \y in{5.15,4,2.36}{\draw(2.05,\y)--(4,\y);}
+\foreach \y/\z/\t in{6.32/5.48/0,5.15/4.31/1,2.36/1.52/{2^c-1}}{\draw(0,\y)rectangle(2.05,\z);\node at(1.02,{(\y+\z)/2}){标记};\node at(3.03,\y-.59){字块 $\t$};}
+\node at(3.03,3.22){$\vdots$};\node at(7.66,7.12){主存};
+\draw(6.55,-.4)rectangle(8.76,6.88);\foreach \y in{5.7,4.52,3.2,2.02,.79}{\draw(6.55,\y)--(8.76,\y);}
+\foreach \y/\t in{6.29/0,5.11/1,3.86/{\vdots},2.61/{2^c-1},1.40/{\vdots},.2/{2^m-1}}{\node at(7.66,\y){\ifdim\y pt=3.86pt$\t$\else\ifdim\y pt=1.4pt$\t$\else 字块 $\t$\fi\fi};}
+\foreach \a in{5.73,4.56,1.77}{\foreach \b in{6.29,5.11,2.61,.2}{\draw(4,\a)--(6.55,\b);}}
+\node[above right]at(0,.12){主存地址};\draw(0,.12)rectangle(4.62,-.64);\draw(2.58,.12)--(2.58,-.64); \node at(1.29,-.26){主存字块标记};\node at(3.6,-.26){字块内地址};\node[below]at(1.29,-.64){$m=t+c$ 位};\node[below]at(3.6,-.64){$b$ 位};
+\end{tikzpicture}

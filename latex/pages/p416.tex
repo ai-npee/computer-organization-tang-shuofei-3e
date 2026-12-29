@@ -1,0 +1,63 @@
+% Source printed 416; native visual transcription only.
+\TSPage{416}{10}{控制单元的设计}
+4）CSL 指令
+
+\noindent\hspace*{3em}\begin{tabular}{@{}ll@{}}
+$T_0$&$\mathrm{R(AC)}\to\mathrm{L(AC)},\mathrm{AC}_0\to\mathrm{AC}_n$\quad （即 $\rho^{-1}(\mathrm{AC})$）\\
+$T_1$&$\mathrm{Ad(CMDR)}\to\mathrm{CMAR}$\quad 取指微程序入口地址$\to$CMAR
+\end{tabular}
+
+5）STP 指令
+
+\noindent\hspace*{3em}\begin{tabular}{@{}ll@{}}
+$T_0$&$0\to\mathrm G$\\
+$T_1$&$\mathrm{Ad(CMDR)}\to\mathrm{CMAR}$\quad 取指微程序入口地址$\to$CMAR
+\end{tabular}
+
+这里由于安排了 $\mathrm{Ad(CMDR)}\to\mathrm{CMAR}$，使再次启动机器时，可直接用已存入 CMAR 中的取指微程序的入口地址。
+
+6）ADD 指令
+
+\noindent\hspace*{3em}\begin{tabular}{@{}ll@{}}
+$T_0$&$\mathrm{Ad(IR)}\to\mathrm{MAR},1\to\mathrm R$\\
+$T_1$&$\mathrm{Ad(CMDR)}\to\mathrm{CMAR}$\\
+$T_2$&$\mathrm{M(MAR)}\to\mathrm{MDR}$\\
+$T_3$&$\mathrm{Ad(CMDR)}\to\mathrm{CMAR}$\\
+$T_4$&$\mathrm{(AC)+(MDR)}\to\mathrm{AC}$\\
+$T_5$&$\mathrm{Ad(CMDR)}\to\mathrm{CMAR}$\quad 取指微程序入口地址$\to$CMAR
+\end{tabular}
+
+7）STA 指令
+
+\noindent\hspace*{3em}\begin{tabular}{@{}ll@{}}
+$T_0$&$\mathrm{Ad(IR)}\to\mathrm{MAR},1\to\mathrm W$\\
+$T_1$&$\mathrm{Ad(CMDR)}\to\mathrm{CMAR}$\\
+$T_2$&$\mathrm{AC}\to\mathrm{MDR}$\\
+$T_3$&$\mathrm{Ad(CMDR)}\to\mathrm{CMAR}$\\
+$T_4$&$\mathrm{MDR}\to\mathrm{M(MAR)}$\\
+$T_5$&$\mathrm{Ad(CMDR)}\to\mathrm{CMAR}$\quad 取指微程序入口地址$\to$CMAR
+\end{tabular}
+
+8）LDA 指令
+
+\noindent\hspace*{3em}\begin{tabular}{@{}ll@{}}
+$T_0$&$\mathrm{Ad(IR)}\to\mathrm{MAR},1\to\mathrm R$\\
+$T_1$&$\mathrm{Ad(CMDR)}\to\mathrm{CMAR}$\\
+$T_2$&$\mathrm{M(MAR)}\to\mathrm{MDR}$\\
+$T_3$&$\mathrm{Ad(CMDR)}\to\mathrm{CMAR}$\\
+$T_4$&$\mathrm{MDR}\to\mathrm{AC}$\\
+$T_5$&$\mathrm{Ad(CMDR)}\to\mathrm{CMAR}$\quad 取指微程序入口地址$\to$CMAR
+\end{tabular}
+
+9）JMP 指令
+
+\noindent\hspace*{3em}\begin{tabular}{@{}ll@{}}
+$T_0$&$\mathrm{Ad(IR)}\to\mathrm{PC}$\\
+$T_1$&$\mathrm{Ad(CMDR)}\to\mathrm{CMAR}$\quad 取指微程序入口地址$\to$CMAR
+\end{tabular}
+
+10）BAN 指令
+
+\noindent\hspace*{3em}\begin{tabular}{@{}ll@{}}
+$T_0$&$A_0\cdot\mathrm{Ad(IR)}+\overline A_0\cdot\mathrm{(PC)}\to\mathrm{PC}$
+\end{tabular}

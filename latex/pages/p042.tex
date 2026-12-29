@@ -1,0 +1,28 @@
+\TSPage{42}{3}{系统总线}
+\begingroup
+\newcommand\mybusv[3]{\draw[fill=white](#1,{#2})--({#1-1.8},{#2+2.6})--({#1-.72},{#2+2.6})--({#1-.72},{#3-2.6})--({#1-1.8},{#3-2.6})--(#1,#3)--({#1+1.8},{#3-2.6})--({#1+.72},{#3-2.6})--({#1+.72},{#2+2.6})--({#1+1.8},{#2+2.6})--cycle;}
+\newcommand\mybush[3]{\draw[fill=white](#1,{#3})--({#1+2.6},{#3-1.8})--({#1+2.6},{#3-.72})--({#2-2.6},{#3-.72})--({#2-2.6},{#3-1.8})--(#2,#3)--({#2-2.6},{#3+1.8})--({#2-2.6},{#3+.72})--({#1+2.6},{#3+.72})--({#1+2.6},{#3+1.8})--cycle;}
+\begin{center}\begin{tikzpicture}[x=1mm,y=-1mm,font=\fontsize{9bp}{10.5bp}\selectfont]
+\draw(0,0)rectangle(24,12)node[midway,align=center]{中央处理器\\CPU};\draw(0,41)rectangle(24,53)node[midway]{主存};\mybusv{12}{12}{41}\node[align=center]at(7.7,26){M\\总\\线};
+\draw[fill=white](24,5.3)--(106.5,5.3)--(106.5,4.1)--(110,6)--(106.5,7.9)--(106.5,6.7)--(24,6.7)--cycle;\node at(72,2.7){I/O总线};
+\foreach \x/\n in {38/1,64/2,98/{$n$}}{\draw({\x-9.5},20)rectangle({\x+9.5},28)node[midway]{I/O接口};\draw({\x-9.5},41)rectangle({\x+9.5},53)node[midway,align=center]{I/O\\设备 \n};\mybusv{\x}{7}{20}\mybusv{\x}{28}{41}}
+\node at(81,24){$\cdots$};\node at(81,47){$\cdots$};
+\end{tikzpicture}\end{center}
+\TSCaption{3.1}{面向CPU的双总线结构框图}
+\begin{center}\begin{tikzpicture}[x=1mm,y=-1mm,font=\fontsize{9bp}{10.5bp}\selectfont]
+\mybush{-2}{109}{0}\node[above]at(54,-1.9){单总线（系统总线）};
+\draw(0,13)rectangle(13,40)node[midway]{CPU};\draw(18,13)rectangle(31,40)node[midway]{主存};\mybusv{6.5}{1}{13}\mybusv{24.5}{1}{13}
+\foreach \x/\n in {48/1,73/2,99/{$n$}}{\draw({\x-9.5},13)rectangle({\x+9.5},21)node[midway]{I/O接口};\draw({\x-9.5},33)rectangle({\x+9.5},45)node[midway,align=center]{I/O\\设备 \n};\mybusv{\x}{1}{13}\mybusv{\x}{21}{33}}
+\node at(86,17){$\cdots$};\node at(86,39){$\cdots$};
+\end{tikzpicture}\end{center}
+\TSCaption{3.2}{单总线结构框图}
+工作，CPU仍可继续处理不访问主存或 I/O设备的操作，这就使 CPU 工作效率有所提高。但是，因只有一组总线，当某一时刻各部件都要占用总线时，就会发生冲突。为此，必须设置总线判优逻辑，让各部件按优先级高低来占用总线，这也会影响整机的工作速度。PDP-11和国产 DJS183 机均采用这种结构。
+\par 还有一种以存储器为中心的双总线结构，如\TSRef{fig.3.3}{图3.3}所示。
+\begin{center}\begin{tikzpicture}[x=1mm,y=-1mm,font=\fontsize{9bp}{10.5bp}\selectfont]
+\mybush{-3}{114}{0}\node[above]at(56,-1.9){系统总线};
+\draw(0,12)rectangle(13,39)node[midway]{CPU};\draw(27,12)rectangle(40,39)node[midway]{主存};\mybusv{6.5}{1}{12}\mybusv{33.5}{1}{12}\mybush{13}{27}{25}\node[above,font=\scriptsize]at(20,23){存储总线};
+\foreach \x/\n in {56/1,80/2,105/{$n$}}{\draw({\x-9.5},12)rectangle({\x+9.5},20)node[midway]{I/O接口};\draw({\x-9.5},32)rectangle({\x+9.5},44)node[midway,align=center]{I/O\\设备 \n};\mybusv{\x}{1}{12}\mybusv{\x}{20}{32}}
+\node at(92.5,16){$\cdots$};\node at(92.5,38){$\cdots$};
+\end{tikzpicture}\end{center}
+\TSCaption{3.3}{以存储器为中心的双总线结构框图}
+\endgroup

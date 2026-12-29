@@ -1,0 +1,182 @@
+{
+  "compared_physical_pages": 436,
+  "source_dependencies": 580,
+  "segments": [
+    {
+      "segment": "1",
+      "printed_start": 68,
+      "printed_end": 140,
+      "pixel_differences": [],
+      "normalized_text_differences": [],
+      "sha256": "381fb0a163778e86d05fbf3303ce605043f5ebfd04e86c435d622978180536b6"
+    },
+    {
+      "segment": "2a",
+      "printed_start": 141,
+      "printed_end": 154,
+      "pixel_differences": [],
+      "normalized_text_differences": [],
+      "sha256": "ad2368845e4d62908e24c1e373d9a924595b283ffd8851c257678a06fbd18b68"
+    },
+    {
+      "segment": "2b",
+      "printed_start": 155,
+      "printed_end": 171,
+      "pixel_differences": [],
+      "normalized_text_differences": [],
+      "sha256": "6608225473f56c15a2753e061a3f68d9c3b67889b09c59c25dda604238b0a830"
+    },
+    {
+      "segment": "2c",
+      "printed_start": 172,
+      "printed_end": 190,
+      "pixel_differences": [],
+      "normalized_text_differences": [],
+      "sha256": "790fbc5cbca1d2f1928c10d8c48d5cfee0e6350763501ceb71cc8327cbffa469"
+    },
+    {
+      "segment": "2d",
+      "printed_start": 191,
+      "printed_end": 218,
+      "pixel_differences": [],
+      "normalized_text_differences": [
+        192,
+        207
+      ],
+      "sha256": "6f3a94b66ccba79d53c124940fc1d8a7fa7afa0d0781edd07324e87a1095d398"
+    },
+    {
+      "segment": "3a",
+      "printed_start": 219,
+      "printed_end": 233,
+      "pixel_differences": [],
+      "normalized_text_differences": [],
+      "sha256": "6e613556d395d5a24f5b4a3b1147228bb95c6a79131ce0e69a8a91fa8e25c203"
+    },
+    {
+      "segment": "3b",
+      "printed_start": 234,
+      "printed_end": 249,
+      "pixel_differences": [],
+      "normalized_text_differences": [],
+      "sha256": "89a8d9963d6e4256ee80814db1e27e5513eb7ea310f926ea35dcbd04124c70f0"
+    },
+    {
+      "segment": "3c",
+      "printed_start": 250,
+      "printed_end": 269,
+      "pixel_differences": [],
+      "normalized_text_differences": [
+        250,
+        259,
+        260,
+        261,
+        262,
+        266,
+        267
+      ],
+      "sha256": "8cf95267988ef8ae32ed2a323745a32926054f4096226b6060d76b0f79808af8"
+    },
+    {
+      "segment": "3d",
+      "printed_start": 270,
+      "printed_end": 287,
+      "pixel_differences": [],
+      "normalized_text_differences": [
+        279,
+        280
+      ],
+      "sha256": "c2a514f4d5c4315a3b0e42a90c65b34a9cbc8637168eb9346338dd6e34c993ab"
+    },
+    {
+      "segment": "3e",
+      "printed_start": 288,
+      "printed_end": 299,
+      "pixel_differences": [],
+      "normalized_text_differences": [
+        292,
+        293
+      ],
+      "sha256": "48682d09441f9bec79a162faaea2069db66b72a4ff3190820e96c5e9be50bf0b"
+    },
+    {
+      "segment": "4",
+      "printed_start": 300,
+      "printed_end": 372,
+      "pixel_differences": [],
+      "normalized_text_differences": [],
+      "sha256": "3b304d4c5af2a9f17e8196e10cda000f3c27ca4a5871ce9a499b5c90180b7569"
+    },
+    {
+      "segment": "6",
+      "printed_start": 373,
+      "printed_end": 430,
+      "pixel_differences": [],
+      "normalized_text_differences": [],
+      "sha256": "ac3df74e5432bf3fc3a17530cfc77769d576b8f061b0fd28b1e8203cd44e178b"
+    },
+    {
+      "segment": "5",
+      "printed_start": 1,
+      "printed_end": 67,
+      "pixel_differences": [
+        7,
+        10,
+        20,
+        23,
+        26,
+        27,
+        33,
+        35,
+        36,
+        37,
+        41,
+        49,
+        51,
+        58,
+        61
+      ],
+      "normalized_text_differences": [
+        11,
+        17,
+        19
+      ],
+      "sha256": "9fb14904e879b13888d21ce0cfcb01523b2f8421199fd69d1b2450728afb74ab"
+    }
+  ],
+  "front_pixel_differences": [
+    4,
+    5,
+    6
+  ],
+  "front_text_differences": [],
+  "prior_r2_pixel_differences": [
+    17,
+    60,
+    317,
+    318,
+    320,
+    321,
+    327,
+    370
+  ],
+  "prior_r2_text_differences": [],
+  "prior_r2_links_differences": [],
+  "sha256": "5b22d83303e6a8149ca4f5c4490ac02a4ef818a72267ce45a16e20788cc8a80e",
+  "pixel_identical_pages": 418,
+  "reviewed_pixel_difference_pages": 18,
+  "normalized_text_difference_pages": 16,
+  "all_independent_reviews_passed": true,
+  "all_printed_anchors_valid": true,
+  "final_change_pages_printed": [
+    11,
+    54,
+    311,
+    312,
+    314,
+    315,
+    321,
+    364
+  ],
+  "known_text_mapping_only": true
+}

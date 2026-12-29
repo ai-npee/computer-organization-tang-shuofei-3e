@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=.56cm,y=.51cm,every node/.style={font=\small,inner sep=1pt}]
+\foreach \x/\t in{0/{A_{15}},1/{\cdots},3/{A_{12}},4/{A_{11}},5/{\cdots},7/{A_8},8/{A_7},10/{\cdots},11/{A_4},12/{A_3},13/{\cdots},15/{A_0}}{\node at(\x,0){$\t$};}
+\foreach \y/\bits in {-1/{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},-3/{0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1},-4/{0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0},-6/{0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1},-7/{0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0},-9/{0,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1}}{\foreach \b[count=\x from 0] in\bits{\node at(\x,\y){\b};}}
+\foreach \y in{-2,-5,-8}{\node at(0,\y){$\cdots$};}
+\draw[decorate,decoration={brace,amplitude=4pt}](15.43,-1)--(15.43,-3)node[midway,right=6pt,align=left]{最小 8 K$\times$8 位\\系统程序区};
+\draw[decorate,decoration={brace,amplitude=4pt}](15.43,-4)--(15.43,-9)node[midway,right=6pt,align=left]{相邻 16 K$\times$8 位\\用户程序区};
+\end{tikzpicture}

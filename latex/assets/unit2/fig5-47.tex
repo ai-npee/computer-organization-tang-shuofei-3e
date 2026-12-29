@@ -1,0 +1,27 @@
+\begin{tikzpicture}[x=.75cm,y=.75cm,font=\small,>=stealth]
+\draw[<->,double,very thick](-.15,8.2)--(13.4,8.2);
+\draw (.2,1.6)rectangle(1.77,6.42);\node[align=center]at(.985,4){主\\[9pt]存};
+\draw (2.09,1.6)rectangle(3.66,6.42);\node at(2.875,4){CPU};
+\draw[<->,double,thick](.985,6.42)--(.985,8.2);
+\draw[<->,double,thick](2.875,6.42)--(2.875,8.2);
+\draw[dash dot](4.27,1.6)rectangle(12.33,6.09);
+\draw(4.76,2.67)rectangle(5.96,5.72);\node[align=center]at(5.36,4.195){DMA\\控\\制\\逻\\辑};
+\draw(6.54,2.67)rectangle(7.74,5.72);\node[align=center]at(7.14,4.195){中\\断\\机\\构};
+\draw[->](5.1,8.2)--(5.1,5.72);\node[left]at(5.1,7.1){HLDA};\node[left]at(5.1,6.3){\TSCircle{4}};
+\draw[->](5.64,5.72)--(5.64,8.2);\node[right]at(5.64,7.1){HRQ};\node[right]at(5.64,6.3){\TSCircle{3}};
+\draw[->](7.14,5.72)--(7.14,8.2);\node[align=center,right]at(7.14,7.13){中\\断\\请\\求};
+\draw[<->,double,thick](8.55,8.2)--(8.55,2.42);\node[right]at(8.55,7.2){数据线};\node[right]at(8.55,6.3){\TSCircle{7}};
+\draw[->,double,thick](10.64,5.8)--(10.64,8.2);\node[right]at(10.64,7.2){地址线};\node[right]at(10.64,6.3){\TSCircle{5}};
+\foreach \y/\lab in {5.48/AR,4.11/WC,2.99/DAR}{
+\node[draw,minimum width=1.1cm,minimum height=.49cm](r\lab)at(10.64,\y){\lab};
+\draw[->,double,thick](8.55,\y)--(r\lab.west);
+}
+\node[right]at(rAR.east){+1};\node[right]at(rWC.east){+1};
+\draw[->](rWC.north)--(10.64,4.68)--(7.74,4.68);\node[above]at(9.48,4.68){溢出信号};
+\node[draw,minimum width=1.12cm,minimum height=.5cm](br)at(8.55,2.06){BR};
+\node[draw,minimum width=1.12cm,minimum height=.5cm](dev)at(8.55,.34){设备};
+\draw[<->,double,thick](br)--(dev);\node[right]at(8.62,1.17){\TSCircle{1}};
+\draw[->](dev.west |- 0,.49)--(5.58,.49)--(5.58,2.67);\node[above]at(7.09,.49){DREQ};\node[right]at(5.58,1.34){\TSCircle{2}};
+\draw[->](5.03,2.67)--(5.03,.17)--(dev.west |- 0,.17);\node[left]at(5.03,.3){DACK};\node[left]at(5.03,1.34){\TSCircle{6}};
+\node[right]at(10.0,2.08){DMA接口};
+\end{tikzpicture}

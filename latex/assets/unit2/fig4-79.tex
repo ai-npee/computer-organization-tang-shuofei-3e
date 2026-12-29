@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=.47cm,y=.47cm,font=\scriptsize,>=stealth]
+\foreach \dy/\letter in {9/a,4.4/b,0/c}{
+\begin{scope}[shift={(0,\dy)}]
+\draw (0,0)--(3.6,0)--(4.7,1.1)--(4.7,1.77) (0,0)--(0,.68)--(3.6,.68)--(3.6,0) (0,.68)--(1.1,1.78) (3.6,.68)--(4.7,1.78);
+\foreach \x in {.55,1.25,2.6,3.25}{\draw[->] (\x,.58)--(\x,.1);}
+\if a\letter\draw[->] (1.9,.58)--(1.9,.1);\else\draw[->] (1.9,.1)--(1.9,.58);\fi
+\if c\letter\else
+\draw (1.95,1.53) ellipse(1.16 and .45);
+\draw (1.95,1.8) ellipse(1.16 and .45);
+\draw (0,1.43) circle(.07)--(.35,1.43)--(.88,1.52);
+\draw (.8,2.12) circle(.07)--(1.5,2.1);
+\draw[dashed,->] (.78,.07)..controls(2.2,1.5)and(1.66,2.28)..(.76,2.94);
+\draw[dashed,->] (3.1,.07)..controls(1.7,1.5)and(2.15,2.28)..(3.25,2.94);
+\draw[dashed,->] (1.9,.68)--(1.9,3.04);
+\node at (3.3,2.25){HR};
+\if b\letter
+\draw (1.72,3.05) rectangle(2.08,3.35); \draw (2.08,3.2)--(2.65,3.2); \node[right] at(2.65,3.2){激光光源};
+\fi
+\fi
+\node at(1.9,-.42){(\letter)};
+\end{scope}}
+\end{tikzpicture}

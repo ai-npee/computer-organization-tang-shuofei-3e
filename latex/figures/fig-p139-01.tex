@@ -1,0 +1,32 @@
+\begin{tikzpicture}[x=.80cm,y=.79cm,every node/.style={font=\small,inner sep=1pt}]
+\draw(0,0)--(1.86,0)arc(180:0:.29)--(3.6,0)arc(180:0:.29)--(4.72,0)arc(180:0:.29)--(6.18,0)--(6.18,6.18)--(0,6.18)--cycle;
+\draw(.72,4.99)rectangle(2.47,5.76);\node at(1.595,5.38){永久标签};
+\draw(3.38,4.99)rectangle(5.51,5.76);\node at(4.445,5.38){用户标签};
+\draw(3.09,3.20)circle(1.07);\draw(3.09,3.20)circle(.71);
+\draw(3.95,4.68)circle(.18);\draw(3.95,4.85)--(3.95,6.78);
+\draw(2.86,.59)rectangle(3.4,1.74);
+\draw(3.47,3.15)--(4.31,2.68)node[right]{中心孔};
+\draw(3.03,1.04)--(2.24,1.58)node[left]{腰型读/写孔};
+\draw(5.01,.23)--(4.64,.89)node[above]{写保护缺口};
+\draw[<->](-.37,0)--(-.37,6.18)node[above,midway,rotate=90]{8 英寸（200 mm）};\draw(0,0)--(-.9,0);\draw(0,6.18)--(-.9,6.18);
+\draw(0,0)--(0,-1.08);\draw(6.18,0)--(6.18,-1.08);\draw[<->](0,-.75)--(6.18,-.75)node[midway,above]{8 英寸（200 mm）};
+\draw(6.18,0)--(7.02,0);\draw(3.95,4.68)--(7.02,4.68);\draw[<->](6.78,0)--(6.78,4.68)node[midway,right,rotate=90]{$Y=135.95$ mm};
+\draw(6.18,6.18)--(6.18,6.80);\draw[<->](3.95,6.55)--(6.18,6.55)node[above,midway]{$X=96.5$ mm};
+\node at(3.09,-1.50){（a）8 英寸单面软盘外形};
+\begin{scope}[shift={(10.6,3.00)}]
+\draw(0,0)circle(2.72);\draw[dashed](0,0)circle(2.50);\draw[dashed](0,0)circle(1.63);\draw(0,0)circle(1.13); \draw(.96,.99)circle(.17);\fill(0,0)circle(1.5pt);
+\draw(140:2.50)--(-2.24,2.50)--(-3.34,2.50)node[above,midway]{00 道};
+\draw(211:1.63)--(-2.91,-1.88)--(-3.9,-1.88)node[above,midway]{76 道};
+\draw(.96,.99)--(2.30,2.38)--(3.34,2.38)node[above,midway]{索引孔};
+\draw(0,0)--(1.49,-2.88)--(2.52,-2.88)node[above,midway]{中心};
+\node at(0,-4.50){（b）8 英寸软盘盘片};
+\end{scope}
+\begin{scope}[shift={(3.55,-7.70)}]
+\draw(0,0)--(1.55,0)arc(180:0:.28)--(3.3,0)arc(180:0:.28)--(5.13,0)--(5.13,4.08)--(4.94,4.08)--(4.94,4.65)--(5.13,4.65)--(5.13,5.31)--(0,5.31)--cycle;
+\draw(1.0,4.33)rectangle(4.15,4.89);
+\draw(2.566,2.73)circle(1.1);\draw(2.566,2.73)circle(.61);\draw(3.78,1.82)circle(.17);\draw(2.33,.42)rectangle(2.86,1.50);
+\fill(4.94,4.36)circle(1.55pt);\draw(4.94,4.36)--(6.35,3.92)--(8.10,3.92)node[above,midway]{允许写缺口};
+\draw(0,0)--(0,-.85);\draw(5.13,0)--(5.13,-.85);\draw[<->](0,-.64)--(5.13,-.64)node[midway,above]{5.25 英寸（130 mm）};
+\node at(2.56,-1.28){（c）5.25 英寸软盘外形};
+\end{scope}
+\end{tikzpicture}

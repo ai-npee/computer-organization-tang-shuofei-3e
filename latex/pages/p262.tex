@@ -1,0 +1,45 @@
+\TSPage{262}{6}{计算机的运算方法}
+商的符号位为
+\[x_0\oplus y_0=1\oplus0=1\]
+\noindent 所以
+\[\left[\dfrac xy\right]_{\text{原}}=1.1101\]
+\end{answer}
+分析此例可见，$n$位小数的除法共上商$n+1$次（第一次商用来判断是否溢出），左移（逻辑左移）$n$次，可用移位次数判断除法是否结束。倘若比例因子选择恰当，除法结果不溢出，则第一次商肯定是0。如果省去这位商，只需上商$n$次即可，此时除法运算一开始应将被除数左移一位减去除数，然后再根据余数上商。读者可以自己练习。
+
+需要说明一点，表6.21中操作数也可采用双符号位，此时移位操作可按算术左移处理，最高符号位是真正的符号，次高位符号位在移位时可被第一数值位占用。
+
+（3）原码加减交替法所需的硬件配置
+
+图6.11是实现原码加减交替运算的基本硬件配置框图。
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,box/.style={draw,minimum width=36mm,minimum height=7.5mm,align=center}]
+\node[box](a)at(0,0){A};\node[box](q)at(46,0){Q};
+\node[box](add)at(0,-15){$n+1$位加法器};\node[box](gate)at(0,-30){控制门};\node[box](x)at(0,-45){X};
+\node[box,minimum width=28mm](control)at(50,-15){移位和加控制逻辑};
+\node[box,minimum width=18mm](count)at(29,-45){计数器C};
+\node[box,minimum width=10mm](gd)at(44,-45){$G_D$};
+\node[box,minimum width=10mm](s)at(56,-45){S};
+\node[box,minimum width=10mm](v)at(68,-45){V};
+\foreach \r in {a,x,q}{\node at($(\r.west)+(4,0)$){0};\node at($(\r.east)+(-4,0)$){$n$};}
+\draw ($(q.east)+(-7,-3.75)$)--($(q.east)+(-7,3.75)$);
+\draw[->](q.west)--(a.east);
+\draw[->,double,double distance=1pt]($(a.south)+(-8,0)$)--($(add.north)+(-8,0)$);
+\draw[->,double,double distance=1pt](add.north)--(a.south);
+\draw[->,double,double distance=1pt](gate.north)--(add.south);
+\draw[->,double,double distance=1pt](x.north)--(gate.south);
+\draw[->] ($(control.west)+(0,2)$)--node[above]{加}(18,-13);
+\draw[->] ($(control.west)+(0,-2)$)--node[below]{减}(18,-17);
+\draw[->] (control.south)--(50,-30)--(gate.east);
+\draw (control.north)--(50,-8);\draw[->](50,-8)--(6,-8)--(13,-3.75);
+\draw[->](30,-8)--(36,-3.75);\node[right]at(50,-8){左移};
+\draw[->] ($(q.east)+(-3.5,3.75)$)--++(0,3)--++(12,0)|-(control.east);
+\end{tikzpicture}
+\TSCaption{6.11}{原码加减交替法运算的基本硬件配置}
+\end{center}
+图中A、X、Q均为$n+1$位寄存器，其中A存放被除数的原码，X存放除数的原码。移位和加控制逻辑受Q的末位$Q_n$控制（$Q_n=1$做减法，$Q_n=0$做加法），计数器C用于控制逐位相除的次数$n$，$G_D$为除法标记，V为溢出标记，S为商符。
+
+（4）原码加减交替法控制流程
+
+图6.12为原码加减交替法控制流程图。
+
+除法开始前，Q寄存器被清零，准备接收商，被除数的原码放在A中，除数的原码放在X中，计数器C中存放除数的位数$n$。除法开始后，首先通过异或运算求出商符，并存于S。接着将被除数和除数变为绝对值，然后开始用第一次上商判断是否溢出。若溢出，则置溢出标记V为1，停止运算，进行中断处理，重新选择比例因子；若无溢出，则先上商，接着A、Q同时左移一位，然后再根据上一次商值的状态，决定是加还是减除数，这样重复$n$次后，再上最后一次商（共上商$n+1$次），即得运算结果。

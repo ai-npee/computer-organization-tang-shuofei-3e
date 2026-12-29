@@ -1,0 +1,61 @@
+% Source printed 428; native visual transcription only.
+\TSPage{428}{10}{控制单元的设计}
+\begin{center}
+\begin{tikzpicture}[x=8.5mm,y=8.4mm,>=stealth,font=\small,rg/.style={draw,minimum width=20mm,minimum height=12mm,align=center}]
+\node[rg](cpu1)at(6.15,12.6){Pentium II\\处理器};
+\node[rg](cpu2)at(9.48,12.6){Pentium II\\处理器};\draw(cpu1.east)--(cpu2.west);
+\draw[thick](5.75,10.72)--(10.0,10.72);\node[above]at(7.88,10.72){Host BUS};
+\draw[<->](cpu1.south)--(6.15,10.72);\draw[<->](cpu2.south)--(9.48,10.72);
+\node[rg,minimum height=24mm](nb)at(6.66,8.3){82443 BX\\主桥};\draw[<->](6.66,10.72)--(nb.north);
+\node[rg,minimum height=14mm,minimum width=15mm](mem)at(10.05,8.3){主存};
+\draw[<->](nb.east)--node[above,align=center]{66/100\\MHz}(mem.west);
+\node[below,align=center]at(10.05,7.48){3.3V EDO\&\\SDRAM 支持};
+\node[rg,minimum width=14mm,minimum height=21mm](gpu)at(1.66,8.3){图形\\设备};
+\draw[<->](gpu.east)--node[above]{2$\times$AGP 总线}(nb.west);
+\node[rg,minimum width=17mm,minimum height=10mm](local)at(4.24,6.25){图形局部\\存储器};
+\draw[->](gpu.south east)--(2.50,6.25)--(local.west);
+\node[draw,minimum width=20mm,minimum height=22mm,align=left](vid)at(-2.0,10.72){Video\\—DVD\\—Camera\\—VCR};
+\draw[<-](vid.east)--(0.3,10.72);
+\node[anchor=west,align=left]at(.6,10.72){—VMI\\—视频采集};
+\draw[->](1.66,10.40)--(gpu.north);
+% Monitor and TV are editable schematic icons, not raster crops.
+\draw(-2.4,7.88)rectangle(-1.52,8.8);\fill[gray!18](-2.31,7.98)rectangle(-1.61,8.68);
+\draw(-2.48,7.78)--(-1.45,7.78)--(-1.33,7.55)--(-2.60,7.55)--cycle;
+\foreach \x in {-2.43,-2.18,-1.93,-1.68}{\draw(\x,7.65)--(\x+.12,7.65);}
+\node[below]at(-1.96,7.55){显示器};\draw[->](gpu.west)--(-1.17,8.3);
+\draw(-2.4,6.53)rectangle(-1.67,5.63); \draw(-2.4,6.53)--(-2.28,6.66)--(-1.5,6.49)--(-1.5,5.6)--(-1.67,5.63);\fill[gray!22](-2.33,6.42)rectangle(-1.76,5.75);\node[below]at(-1.95,5.6){TV};
+\node[draw,minimum width=8mm,minimum height=4.5mm](enc)at(-.22,6.07){};\node[below]at(-.22,5.80){编码器};
+\draw[->](gpu.south west)--(.82,6.07)--(enc.east);
+\draw[->](enc.west)--(-1.4,6.07);
+\node[rg,minimum width=18mm,minimum height=7mm](bios)at(-2,4.17){视频 BIOS};
+\draw[<->](1.66,7.0)--(1.66,4.17)--(bios.east);
+\draw[thick](6.08,4.29)--(10.82,4.29);\node[above]at(8.48,4.29){主 PCI 总线};\node[below]at(8.43,4.29){（PCI 总线 \#0）};
+\draw[<->](nb.south)--(6.66,4.29);
+\foreach \x in {9.65,9.98,10.31,10.64}{\draw(\x-.09,4.75)rectangle(\x+.09,5.55);\draw(\x,4.29)--(\x,4.75);}
+\node[above]at(10.15,5.55){PCI 插槽};
+\node[rg,minimum height=24mm,minimum width=20mm](sb)at(6.66,1.81){82371 EB\\（P II X4E）\\PCI-ISA 桥};
+\draw[<->](6.66,4.29)--(sb.north);
+\draw(7.84,2.5)--(11.27,2.5)--(11.27,8.30)--(mem.east);
+\node[above,align=center]at(9.4,2.5){System\\MGMT(SM) 总线};
+\node[draw,minimum width=9mm,minimum height=10mm,align=center](apic)at(9.34,1.74){IO\\APIC};
+\draw(7.84,1.74)--(apic.west);\draw(apic.east)--(11.68,1.74)--(11.68,12.6)--(cpu2.east);
+\foreach \y in {2.85,2.16}{
+ \draw(3.74,\y) ellipse(.38 and .26);\draw(3.55,\y) ellipse(.10 and .08);\draw(3.63,\y)--(3.93,\y+.16);
+ \draw(4.6,\y-.14)rectangle(5.47,\y+.14);
+ \foreach \dx in {0,.13,...,.65}{\draw(4.69+\dx,\y-.05)--(4.76+\dx,\y-.05) (4.69+\dx,\y+.05)--(4.76+\dx,\y+.05);}
+ \draw(5.47,\y)--(5.48,\y);
+}
+\node[left,align=center]at(3.31,2.5){2 个 IDE 端口\\(Ultra DMA/33)};
+\foreach \y in {1.42,.7}{\draw(4.93,\y) ellipse(.54 and .29);\node at(4.93,\y){USB};\draw(5.47,\y)--(5.48,\y);}
+\node[left,align=center]at(4.37,1.06){2 个 USB\\端口};
+\draw[thick](5.5,-.77)--(11,-.77);\node[above]at(7.59,-.77){ISA 总线};
+\draw[<->](sb.south)--(6.66,-.77);
+\foreach \x in {9.2,9.52,9.84,10.16}{\draw(\x-.09,-.28)rectangle(\x+.09,.52);\draw(\x,-.77)--(\x,-.28);}
+\node[above]at(9.68,.52){ISA 插槽};
+\node[rg,minimum width=17mm,minimum height=7.5mm](standard)at(3.91,-1.44){标准 BIOS};
+\draw[->](6.30,-.77)--(6.30,-1.44)--(standard.east);
+\end{tikzpicture}
+\end{center}
+\TSCaption{10.20}{440 BX 主板结构示意图}
+
+\noindent 口，还支持 I/O 高级可编程中断控制器（Advanced Programmable Interrupt Controller，APIC）。采用 DMA 方式的硬盘数据可通过 SM 总线直接传输到主存。

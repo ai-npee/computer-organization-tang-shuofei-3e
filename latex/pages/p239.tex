@@ -1,0 +1,42 @@
+\TSPage{239}{6}{计算机的运算方法}
+（1）用一位符号位判断溢出
+
+对于加法，只有在正数加正数和负数加负数两种情况下才可能出现溢出，符号不同的两个数相加是不会溢出的。
+
+对于减法，只有在正数减负数或负数减正数两种情况下才可能出现溢出，符号相同的两个数相减是不会溢出的。
+
+下面以机器字长为4位（含1位符号位）为例，说明机器是如何判断溢出的。
+
+机器字长为4位的补码所对应的真值范围为$-8\sim+7$，运算结果一旦超过这个范围即为溢出。表6.7列出了四种溢出情况。
+
+由于减法运算在机器中是用加法器实现的，因此可得出如下结论：不论是作加法还是减法，只要实际参加操作的两个数（减法时即为被减数和“求补”以后的减数）符号相同，结果又与原操作数的符号不同，即为溢出。
+\TSTableCaption{6.7}{补码定点运算溢出判断举例}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}X|>{\centering\arraybackslash}X}\hline
+\rowcolor{gray!20}真\quad 值&补码运算\\\hline
+$\begin{array}{r}A=5\\+B=4\\\hline A+B=9>7\end{array}\quad\text{溢出}$&
+$\begin{array}{rl}[A]_{\text{补}}=&0,101\\+{}[B]_{\text{补}}=&0,100\\\hline[A+B]_{\text{补}}=&1,001\end{array}$\\\hline
+$\begin{array}{r}A=-5\\+B=-4\\\hline A+B=-9<-8\end{array}\quad\text{溢出}$&
+$\begin{array}{rl}[A]_{\text{补}}=&1,011\\+{}[B]_{\text{补}}=&1,100\\\hline[A+B]_{\text{补}}=&10,111\end{array}$\\\hline
+$\begin{array}{r}A=5\\-B=-4\\\hline A-B=9>7\end{array}\quad\text{溢出}$&
+$\begin{array}{rl}[A]_{\text{补}}=&0,101\\+{}[-B]_{\text{补}}=&0,100\\\hline[A-B]_{\text{补}}=&1,001\end{array}$\\\hline
+$\begin{array}{r}A=-5\\-B=+4\\\hline A-B=-9<-8\end{array}\quad\text{溢出}$&
+$\begin{array}{rl}[A]_{\text{补}}=&1,011\\+{}[-B]_{\text{补}}=&1,100\\\hline[A-B]_{\text{补}}=&10,111\end{array}$\\\hline
+\end{tabularx}
+\end{center}
+
+\begin{question}{c06.ex.012}{example}
+\TSExample{c06.ex.012}{6.12} 已知$A=-\dfrac{11}{16},B=-\dfrac{7}{16}$，求$[A+B]_{\text{补}}$。
+\end{question}
+\begin{answer}{c06.ex.012}{example}
+\TSAnswer{} 由$A=-\dfrac{11}{16}=-0.1011,B=-\dfrac7{16}=-0.0111$
+
+\noindent 得\qquad$[A]_{\text{补}}=1.0101,[B]_{\text{补}}=1.1001$
+
+\noindent 所以
+\[\begin{array}{r@{=\,}r}
+[A+B]_{\text{补}}=[A]_{\text{补}}&1.0101\\
++[B]_{\text{补}}&1.1001\\\hline
+&\underset{\substack{\uparrow\\\text{丢掉}}}{\boxed{1}}\ 0.1110
+\end{array}\]

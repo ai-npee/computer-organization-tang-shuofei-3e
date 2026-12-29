@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=.73cm,y=.86cm,font=\small]
+\foreach \y/\last/\cap in {7.0/579/{CR（第一次查找的内容）},6.02/{$11\cdots1$}/MR}{
+\draw (0,\y) rectangle(9.6,{\y+.55});
+\foreach \x in {1.25,3.0,4.25,5.5,7.3}{\draw(\x,\y)--(\x,{\y+.55});}
+\node at(8.45,{\y+.275}){\last};
+\node[right] at(9.72,{\y+.275}){\cap};
+}
+\foreach \x/\t in {.625/X,2.125/XXX,3.625/X,4.875/XX,6.4/XXXX}{\node at(\x,7.275){\t};\node at(\x,6.295){$0\cdots0$};}
+\draw (0,.95) rectangle(9.6,5.65);
+\foreach \x in {1.25,3.0,4.25,5.5,7.3}{\draw(\x,.95)--(\x,5.65);}
+\foreach \y in {1.45,2.95,3.5,4.04,4.58,5.12}{\draw(0,\y)--(9.6,\y);}
+\foreach \y/\n/\nm/\sex/\age/\class/\score in {5.385/1/赵XX/男/17/985101/586,4.85/2/钱XX/女/18/985101/607,4.31/3/孙XX/男/18/985102/582,3.77/4/李XX/女/19/985103/570,1.2/$n$/丁XX/女/19/985105/590}{
+ \foreach \x/\t in {.625/\n,2.125/\nm,3.625/\sex,4.875/\age,6.4/\class,8.45/\score}{\node at(\x,\y){\t};}
+}
+\node at(.625,2.2){$\vdots$};
+\foreach \x/\t in {.625/学号,2.125/姓名,3.625/性别,4.875/年龄,6.4/班号,8.45/总分}{\node[below] at(\x,.95){\t};}
+\foreach \x/\cap in {10.15/RR,11.35/WSR}{
+\draw (\x,.95) rectangle({\x+.65},5.65);
+\foreach \y in {1.45,2.95,3.5,4.04,4.58,5.12}{\draw(\x,\y)--({\x+.65},\y);}
+\node[below] at({\x+.325},.95){\cap};\node at({\x+.325},2.2){$\vdots$};
+}
+\foreach \y/\R/\W in {5.385/1/1,4.85/0/1,4.31/1/1,3.77/0/0,3.225/0/1,1.2/1/1}{\node at(10.475,\y){\R};\node at(11.675,\y){\W};}
+\end{tikzpicture}

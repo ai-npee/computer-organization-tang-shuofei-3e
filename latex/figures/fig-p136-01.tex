@@ -1,0 +1,6 @@
+\begin{tikzpicture}[x=.78cm,y=.62cm,every node/.style={font=\small,inner sep=1pt}]
+\draw(0,0)rectangle(9.5,1.0);\foreach \x in{1.9,5.2,7.6}{\draw(\x,0)--(\x,1);}
+\foreach \x/\t in{.95/台号,3.55/磁道号,6.4/盘面号,8.55/扇段号}{\node at(\x,.5){\t};}
+\foreach \x in{0,1.9,5.2,7.6,9.5}{\draw(\x,1)--(\x,1.89);}
+\foreach \a/\b/\t in{0/1.9/4,1.9/5.2/8,5.2/7.6/5,7.6/9.5/4}{\draw[<->](\a,1.52)--(\b,1.52)node[midway,above]{\t};}
+\end{tikzpicture}

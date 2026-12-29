@@ -1,0 +1,29 @@
+{
+  "physical_pages": 436,
+  "printed_slots": 430,
+  "printed_nonblank": 424,
+  "true_blank_slots": [
+    2,
+    40,
+    216,
+    218,
+    374,
+    430
+  ],
+  "question_keys": 311,
+  "answer_keys": 79,
+  "questionfigure_blocks": 2,
+  "answerfigure_blocks": 1,
+  "cross_page_environments": 51,
+  "bookmarks": 228,
+  "named_destinations": 2145,
+  "links": 1159,
+  "external_links": [],
+  "bitmap_pages": [],
+  "out_of_page_text": [],
+  "omission_pages": [
+    29
+  ],
+  "issues": [],
+  "sha256": "5b22d83303e6a8149ca4f5c4490ac02a4ef818a72267ce45a16e20788cc8a80e"
+}

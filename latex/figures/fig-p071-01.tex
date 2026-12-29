@@ -1,0 +1,5 @@
+\begin{tikzpicture}[x=1cm,y=.94cm,every node/.style={font=\small}]
+\draw (-2.2,0)--(0,2.75)--(2.2,0)--cycle;
+\foreach \y in {.45,.90,1.35,1.80}{\draw (-2.2+\y*.8,\y)--(2.2-\y*.8,\y);}
+\node[font=\scriptsize] at (0,2.03){寄存器};\node at (0,1.575){缓存};\node at (0,1.125){主存};\node at (0,.675){磁盘};\node at (0,.225){磁带};
+\end{tikzpicture}

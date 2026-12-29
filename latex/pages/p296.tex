@@ -1,0 +1,83 @@
+\TSPage{296}{6}{计算机的运算方法}
+故对应的八进制数为$(1702.32)_{\text{八}}=(1111000010.01101)_{\text{二}}$。
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth]
+\foreach \x/\b/\o in {0/0011/3,15/1100/C,30/0010/2,45/0110/6,60/1000/8}{
+\node at(\x,0){$\b$};\draw(\x-4.3,-2)--(\x+4.3,-2);\node at(\x,-5){\o};}
+\node at(37.5,0){.};\node at(37.5,-5){.};
+\draw[decorate,decoration={brace,amplitude=1mm}](-4.5,4)--(0,4);
+\draw[->](-2,5)--(-2,11)node[above]{高位补0，凑足4位};
+\draw[decorate,decoration={brace,amplitude=1mm}](60,4)--(64.5,4);
+\draw[->](62,5)--(62,11)node[above]{低位补0，凑足4位};
+\end{tikzpicture}
+\end{center}
+故对应的十六进制数为$(3C2.68)_{\text{十六}}=(1111000010.01101)_{\text{二}}$。
+
+反之，将一位八进制数用3位二进制数表示，或一位十六进制数用4位二进制数表示，便可将八进制或十六进制数转换成二进制数。
+
+例如：
+\par\hspace{2em}$(247.63)_{\text{八}}=(10100111.110011)_{\text{二}}$
+\par\hspace{2em}$(F5B.48)_{\text{十六}}=(111101011011.01001)_{\text{二}}$
+
+\TSAppendix{6B}{阵列乘法器和阵列除法器}{296}
+图6.28是一个完成$X(X=X_1X_2X_3X_4)\times Y(Y=Y_1Y_2Y_3Y_4)$绝对值相乘的阵列乘法器原理图。图中方框的排列形式与笔算乘法的位积排列相似。阵列的每一行由乘数Y的每一位数位控制，而各行错开形成的每一斜列则由被乘数X的每一位数位控制。图中方框内的电路由一个与门和一个一位全加器组成。由于采用阵列结构，加法器数量很多，不靠“重复加和移位”的步骤运算，因此可大大提高乘法速度。该方案中虽然加法器数量多，但内部结构规则，标准化程度高，适
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,scale=.93,transform shape,font=\small]
+% 全加器单元释图
+\draw(-9,1)rectangle(13,27);
+\draw(-3,4)rectangle(9,11); \node at(3,7.5){全加};
+\draw(3,15)rectangle(10,20); \node at(6.5,17.5){\&};
+\draw[->](0,34)node[above]{部分积入}--(0,11);
+\draw[->](19,31)node[right]{$X_i$}--(7,26)--(3,26)--(3,20);
+\fill(3,24)circle(.7pt);\draw[->](3,24)--(-6,24)--(-6,5)--(-13,-6);
+\draw[->](20,23)node[right]{$Y_i$}--(8,23)--(8,20);
+\fill(8,23)circle(.7pt);\draw[->](8,23)--(-16,23);
+\draw[->](6.5,15)--(6.5,11);
+\draw[->](15,8)--(9,8);\node[right]at(15,8){进位入};
+\draw[->](-3,8)--(-16,8)node[left]{进位出};
+\draw[->](3,4)--(3,-6)node[below,align=center]{（和）\\部分积出};
+% 阵列
+\foreach \r in {0,...,3}{
+\pgfmathsetmacro{\y}{11-14*\r}
+\pgfmathsetmacro{\first}{43-13*\r}
+\pgfmathtruncatemacro{\ry}{4-\r}
+\foreach \c in {0,...,3}{
+\pgfmathsetmacro{\x}{\first+13*\c}
+\draw(\x-3.4,\y-3.5)rectangle(\x+3.4,\y+3.5);
+\ifnum\r=0
+\draw[->](\x,\y+10)node[above]{0}--(\x,\y+3.5);
+\pgfmathtruncatemacro{\xi}{\c+1}
+\draw[->](\x+6.5,\y+9)node[above]{$X_\xi$}--(\x+2.5,\y+3.5);
+\else
+\draw[->](\x+10.5,\y+10.5)--(\x+3,\y+3.5);
+\fi
+\ifnum\c<3
+\draw[->](\x+9.6,\y+1.2)--(\x+3.4,\y+1.2);
+\draw[->](\x+9.6,\y-1.1)--(\x+3.4,\y-1.1);
+\else
+\draw[->](\x+8,\y+1.2)node[right]{$Y_\ry$}--(\x+3.4,\y+1.2);
+\draw[->](\x+8,\y-1.1)node[right]{0}--(\x+3.4,\y-1.1);
+\fi
+\ifnum\r<3
+\ifnum\c=0
+\draw[->](\x-3.4,\y-1.1)--(\x-7,\y-1.1)--(\x-7,\y-8)--(\x-13,\y-8)--(\x-13,\y-10.5);
+\else
+\draw[->](\x,\y-3.5)--(\x,\y-10.5);
+\fi
+\else
+\draw[->](\x,\y-3.5)--(\x,-42);
+\fi
+\ifnum\c=3 \ifnum\r<3 \draw[->](\x,\y-3.5)--(\x,-42);\fi\fi
+}
+\ifnum\r<3
+\draw[dashed](\first-7,\y-6)--(95,\y-6)node[right]{$P_{\the\numexpr\r+1\relax}$};
+\fi
+}
+\draw[dashed](12,5)--(37,-3);
+\draw[->](4,-32)--(-2,-32)--(-2,-42);
+\foreach \x/\i in {-2/1,4/2,17/3,30/4,43/5,56/6,69/7,82/8}{\node[below] at(\x,-42){\i};}
+\draw[decorate,decoration={brace,mirror,amplitude=2mm}](-2,-48)--(82,-48)node[midway,below=3mm]{乘积$P=P_4$};
+\draw[decorate,decoration={brace,amplitude=2mm}](98,5)--(98,-25)node[midway,right=2.5mm,align=center]{各次\\部分积};
+\end{tikzpicture}
+\TSCaption{6.28}{绝对值相乘的阵列乘法器}
+\end{center}

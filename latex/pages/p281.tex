@@ -1,0 +1,57 @@
+\TSPage{281}{6}{计算机的运算方法}
+\noindent 器。当需要完成逻辑运算时，势必需要配置相应的逻辑电路，而ALU电路是既能完成算术运算又能完成逻辑运算的部件。
+\TSSub{6.5.1}{ALU电路}{281}
+图6.16所示是ALU框图。图中$A_i$和$B_i$为输入变量；$k_i$为控制信号，$k_i$的不同取值可决定该电路做哪一种算术运算或哪一种逻辑运算；$F_i$是输出函数。
+
+现在ALU电路已制成集成电路芯片，例如，74181是能完成4位二进制代码的算逻运算部件，外特性如图6.17所示。
+\begin{center}
+\begin{minipage}[b]{.24\linewidth}\centering
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,scale=.87,transform shape]
+\draw (0,0)--(11,0)--(16,-4)--(21,0)--(32,0)--(24,-13)--(8,-13)--cycle;
+\node at(16,-7){ALU};
+\draw[->](5,6)node[above]{$A_i$}--(5,0);
+\draw[->](27,6)node[above]{$B_i$}--(27,0);
+\draw[->](16,-13)--(16,-19)node[below]{$F_i$};
+\draw[->](38,-2.5)--(30.5,-2.5);
+\draw[->](38,-10)--(26,-10); \node at(34,-6.1){$\vdots$};\node[right] at(37,-6.1){$k_i$};
+\end{tikzpicture}
+\TSCaption{6.16}{ALU框图}
+\end{minipage}\hfill
+\begin{minipage}[b]{.745\linewidth}\centering
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,scale=.80,transform shape,font=\small]
+\foreach \o/\mode/\lab in {0/1/{(a) 正逻辑},66/0/{(b) 负逻辑}}{
+\begin{scope}[xshift=\o mm]
+\draw (0,0) rectangle (36,18);
+\node at(18,12){74181};\node at(18,6){4位ALU};
+\foreach \x/\f in {7/3,14/2,21/1,28/0}{\draw[->](\x,18)--(\x,24)node[above]{$F_{\f}$};}
+\foreach \y/\f in {17/3,13/2,9/1,5/0}{\draw[<-](36,\y)--(42,\y)node[right]{$S_{\f}$};}
+\draw[<-](36,1)--(42,1)node[right]{$M$};
+\foreach \x/\f in {2/3,5.5/2,9/1,12.5/0}{\draw[<-](\x,0)--(\x,-6)node[below]{$B_{\f}$};}
+\foreach \x/\f in {18/3,21.5/2,25/1,28.5/0}{\draw[<-](\x,0)--(\x,-6)node[below]{$A_{\f}$};}
+\draw[<-](32,0)--(32,-6)node[below]{$C_{-1}$};
+\draw[->](0,15.5)--(-6,15.5)node[left]{$C_{n+4}$};
+\draw[->](0,11)--(-6,11)node[left]{$A=B$};\draw[->](0,6.5)--(-6,6.5)node[left]{$G$};\draw[->](0,2)--(-6,2)node[left]{$P$};
+\ifnum\mode=1 \draw[fill=white](0,15.5)circle(.65mm) (32,0)circle(.65mm);\else\draw[fill=white](0,6.5)circle(.65mm) (0,2)circle(.65mm);\fi
+\node[below]at(18,-12){\lab};
+\end{scope}}
+\end{tikzpicture}
+\TSCaption{6.17}{74181外特性示意图}
+\end{minipage}
+\end{center}
+
+74181有两种工作方式，即正逻辑和负逻辑，分别如图6.17(a)和图6.17(b)所示。表6.32列出了其算术/逻辑运算功能，逻辑电路参见附录6C的图6.30。
+\TSTableCaption{6.32}{74181 ALU的算术/逻辑运算功能表}
+\begin{center}\small\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.19\linewidth}|>{\raggedright\arraybackslash}p{.15\linewidth}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{.15\linewidth}|>{\raggedright\arraybackslash}X}\hline
+\rowcolor{gray!20}\multicolumn{5}{c}{功\qquad 能\qquad 表}\\\hline
+\rowcolor{gray!20}工作方式选择&\multicolumn{2}{c|}{负逻辑输入或输出}&\multicolumn{2}{c}{正逻辑输入或输出}\\\cline{2-5}
+\rowcolor{gray!20}输入$S_3S_2S_1S_0$&\centering 逻辑运算$(M=1)$&\centering 算术运算$(M=0)(C_{-1}=0)$&\centering 逻辑运算$(M=1)$&\centering\arraybackslash 算术运算$(M=0)(C_{-1}=1)$\\\hline
+$0\ 0\ 0\ 0$&$\bar A$&$A$减1&$\bar A$&$A$\\\hline
+$0\ 0\ 0\ 1$&$\overline{AB}$&$AB$减1&$\overline{A+B}$&$A+B$\\\hline
+$0\ 0\ 1\ 0$&$\bar A+B$&$A\bar B$减1&$\bar AB$&$A+\bar B$\\\hline
+$0\ 0\ 1\ 1$&逻辑1&减1&逻辑0&减1\\\hline
+$0\ 1\ 0\ 0$&$\overline{A+B}$&$A$加$(A+\bar B)$&$\overline{AB}$&$A$加$A\bar B$\\\hline
+$0\ 1\ 0\ 1$&$\bar B$&$AB$加$(A+\bar B)$&$\bar B$&$(A+B)$加$A\bar B$\\\hline
+$0\ 1\ 1\ 0$&$\overline{A\oplus B}$&$A$减$B$减1&$A\oplus B$&$A$减$B$减1\\\hline
+\end{tabularx}
+\end{center}

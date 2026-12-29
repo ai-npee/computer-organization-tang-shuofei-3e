@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small},b/.style={draw,minimum width=1.9cm,minimum height=.45cm}]
+\node[b,minimum height=1.8cm](m)at(0,0){存储体};
+\node[draw,minimum width=.92cm,minimum height=1.8cm,align=center](rw)at(2.4,0){读\\写\\电\\路};
+\node[draw,minimum width=.92cm,minimum height=1.8cm](d)at(4.3,0){MDR};
+\foreach \y in {.53,-.53}{\draw[<->] ([yshift=\y cm]m.east)--([yshift=\y cm]rw.west);\draw[<->] ([yshift=\y cm]rw.east)--([yshift=\y cm]d.west);}
+\node at (1.2,0){$\vdots$};\node at (3.3,0){$\vdots$};
+\draw[double, double distance=2pt,<->] (d.east)--++(1.45,0) node[midway,above]{数据总线};
+\node[b](drive)at(0,-1.67){驱动器};\node[b](dec)at(0,-2.77){译码器};\node[b](adr)at(0,-3.87){MAR};
+\foreach \a/\b in {drive/m,dec/drive,adr/dec}{\draw[->] ([xshift=-.55cm]\a.north)--([xshift=-.55cm]\b.south);\draw[->] ([xshift=.55cm]\a.north)--([xshift=.55cm]\b.south);\node at ($(\a.north)!.5!(\b.south)$){$\cdots$};}
+\node[b](ctl)at(2.4,-2.23){控制电路};\draw[double,->] (ctl.north)--(rw.south);\foreach \x/\t in {-.5/读,.5/写}{\draw[<-] ([xshift=\x cm]ctl.south)--++(0,-.8)node[below]{\t};}
+\draw[double,->] (0,-4.93)--(adr.south);\node[anchor=west]at(.2,-4.8){地址总线};
+\end{tikzpicture}

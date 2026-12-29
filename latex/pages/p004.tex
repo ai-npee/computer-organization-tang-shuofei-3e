@@ -1,0 +1,22 @@
+\TSPage{4}{1}{计算机系统概论}
+\indent 通常由用户用高级语言编写程序（称为源程序），然后将它和数据一起送入计算机内，再由计算机将其翻译成机器能识别的机器语言程序（称为目标程序），机器自动运行机器语言程序，并将计算结果输出。其过程如\TSRef{fig.1.1}{图1.1}所示。
+\begin{center}\begin{tikzpicture}[x=1mm,y=-1mm,font=\fontsize{9bp}{11bp}\selectfont,>=Latex]
+\draw(27,0)rectangle(84,17);
+\draw(31,4)rectangle(48,14) node[midway,align=center]{翻译成机器\\语言程序};
+\draw(62,4)rectangle(80,14)node[midway]{运行};
+\draw[->](2,9)--(31,9);\draw[->](48,9)--(62,9);\draw[->](80,9)--(92,9);
+\node[above]at(14,9){用户编写的高级};\node[below]at(14,9){语言程序（源程序）};\node[above]at(55,9){目标程序};\node[below]at(55,9){计算机};\node[below]at(91,9){结果};
+\end{tikzpicture}\end{center}
+\TSCaption{1.1}{计算机的解题过程}
+实际上，早期的计算机只有机器语言（用0、1代码表示的语言），用户必须用二进制代码（0、1）来编写程序（即机器语言程序）。这就要求程序员对他们所使用的计算机硬件及其指令系统十分熟悉，编写程序难度很大，操作过程也极易出错。但用户编写的机器语言程序可以直接在机器上执行。直接执行机器语言的机器称为实际机器 M$_1$，如\TSRef{fig.1.2}{图1.2}所示。
+\begin{center}\begin{tikzpicture}[x=1mm,y=-1mm,font=\small]
+\draw(0,0)rectangle(25,10)node[midway,align=center]{实际机器 M$_1$\\（机器语言程序）};\node[anchor=west]at(26,5){机器语言程序直接在 M$_1$ 上执行};
+\end{tikzpicture}\end{center}
+\TSCaption{1.2}{实际机器 M$_1$}
+20世纪50年代开始出现了符号式的程序设计语言，即汇编语言。它用符号 ADD、SUB、MUL、DIV 等分别表示加、减、乘、除等操作，并用符号表示指令或数据所在存储单元的地址，使程序员可以不再使用繁杂而又易出错的二进制代码编写程序。但是，实际上没有一种机器能直接识别这种汇编语言程序，必须先将汇编语言程序翻译成机器语言程序，然后才能被机器接受并自动运行。这个翻译过程是由机器系统软件中的汇编程序来完成的。如果把具有翻译功能的汇编程序的计算机看作一台机器 M$_2$，那么，可以认为 M$_2$ 在 M$_1$ 之上，用户可以利用 M$_2$ 的翻译功能直接给 M$_2$ 输入汇编语言程序，而 M$_2$ 又会将翻译后的机器语言程序输入给 M$_1$，M$_1$ 执行后将结果输出。因此，M$_2$ 并不是一台实际机器，它只是在人们感觉存在的一台具有翻译功能的机器，称这类机器为虚拟机。这样，整个计算机系统便具有两级层次结构，如\TSRef{fig.1.3}{图1.3}所示。
+\begin{center}\begin{tikzpicture}[x=1mm,y=-1mm,font=\small,>=Latex]
+\draw(0,0)rectangle(28,10)node[midway,align=center]{虚拟机器 M$_2$\\（汇编语言机器）};\draw(0,17)rectangle(28,27)node[midway,align=center]{实际机器 M$_1$\\（机器语言机器）};\draw[->](14,10)--(14,17);
+\node[anchor=east]at(-3,5){第二级};\node[anchor=east]at(-3,22){第一级};
+\node[anchor=west,align=left]at(29,5){将汇编语言程序先翻译成机器\\语言程序，再在 M$_1$ 上执行};\node[anchor=west]at(29,22){机器语言程序直接在 M$_1$ 上执行};
+\end{tikzpicture}\end{center}
+\TSCaption{1.3}{具有两级层次结构的计算机系统}

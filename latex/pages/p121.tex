@@ -1,0 +1,25 @@
+\TSPage{121}{4}{存储器}
+（4）若主存容量改为 512 K$\times$32 位，即双字宽存储器，块长仍为 4 个 16 位的字，访存地址仍为字地址，则主存容量可写为 1 024 K$\times$16 位，得主存地址为 20 位。由四路组相联，得 Cache 共分 $1\,024/4=256=2^q$ 组，即 $q=8$。对应该条件下，主存字块标记为 $20-8-2=10$ 位，其地址格式如 \TSRef{fig.4.58}{图 4.58（d）}所示。
+\begin{center}
+\input{figures/fig-p121-01.tex}
+\TSCaption{4.58}{例 4.9 主存地址格式}
+\end{center}
+\end{answer}
+
+\begin{question}{c04.ex.010}{example}
+\TSExample{c04.ex.010}{4.10} 假设 Cache 的工作速度是主存的 5 倍，且 Cache 被访问命中的概率为 95\%，则采用 Cache 后，存储器性能提高多少？
+\end{question}
+\begin{answer}{c04.ex.010}{example}
+\TSAnswer{设 Cache 的存取周期为 $t$，主存的存取周期为 $5t$，则系统的平均访问时间为}
+\[
+t_{\mathrm a}=0.95\times t+0.05\times5t=1.2t
+\]
+性能为原来的 $5t/1.2t=4.17$ 倍，即提高了 3.17 倍。
+\end{answer}
+
+\begin{question}{c04.ex.011}{example}
+\TSExample{c04.ex.011}{4.11} 设某机主存容量为 16 MB，Cache 的容量为 8 KB。每字块有 8 个字，每字 32 位。设计一个四路组相联映射的 Cache 组织。
+
+（1）画出主存地址字段中各段的位数。
+
+（2）设 Cache 初态为空，CPU 依次从主存第 $0,1,2,\cdots,99$ 号单元读出 100 个字（主存一次读出一个字），并重复此次序读 10 次，问命中率是多少？

@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=.73cm,y=.94cm,>=stealth,font=\scriptsize,line width=.6pt]
+\draw (0,1)--(.6,2)--(6.9,2)..controls(6.8,1.5)and(7.5,.8)..(7.1,0)--(.6,0)--cycle;
+\node at(.58,1){BOT};
+\foreach \x in {1.1,1.75,2.4,3.35,4,4.65,5.3} {\draw(\x,0)--(\x,2);}
+\foreach \x/\t in {1.425/{起\\始\\间\\隔},2.075/{数\\据\\块\\标\\志},2.875/数据,3.675/{记\\录\\尾\\标\\志},4.325/{校\\验\\码},4.975/{块\\间\\间\\隙},6.1/记录块}{\node[align=center,inner sep=0pt] at(\x,1){\t};}
+\draw (1.75,0)--(1.75,-.75) (4.65,0)--(4.65,-.75);
+\draw[<->] (1.75,-.57)--(4.65,-.57) node[midway,above,fill=white,inner sep=1pt]{记录块};
+\end{tikzpicture}

@@ -1,0 +1,46 @@
+\TSPage{263}{6}{计算机的运算方法}
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,scale=.88,transform shape,>=stealth,process/.style={draw,align=center,minimum width=32mm,minimum height=5.4mm},term/.style={draw,rounded corners=3mm,minimum width=13mm,minimum height=5mm},decision/.style={draw,diamond,aspect=3,inner sep=1pt,minimum width=25mm,minimum height=8mm}]
+\node[term](start)at(0,0){开始};
+\node[process](prepare)at(0,-15){$0\to$Q\\被除数（原码）$\to$A\\除数（原码）$\to$X\\$n\to$C};
+\node[process](sign)at(0,-31){$A_0\oplus X_0\to$S};
+\node[process](abs)at(0,-41){$0\to A_0,0\to X_0$};
+\node[process](sub)at(0,-51){(A)$-$(X)$\to$A};
+\node[decision](test)at(0,-62){A$<0$？};
+\node[process,minimum width=19mm](qzero)at(0,-73){$0\to Q_n$};
+\node[process,minimum width=22mm](ov)at(29,-73){溢出$1\to$V};
+\node[process](shift)at(0,-83){A、Q同时左移一位};
+\node[process](dec1)at(0,-93){(C)$-1\to$C};
+\node[process](add1)at(0,-103){(A)+(X)$\to$A};
+\node[decision](t2)at(0,-116){A$<0$？};
+\node[process,minimum width=28mm](ql)at(-24,-127){$0\to Q_n$\\A、Q左移一位};
+\node[process,minimum width=28mm](qr)at(24,-127){$1\to Q_n$\\A、Q左移一位};
+\node[process,minimum width=28mm](al)at(-24,-139){(A)+(X)$\to$A};
+\node[process,minimum width=28mm](sr)at(24,-139){(A)$-$(X)$\to$A};
+\node[process,minimum width=22mm](dec2)at(0,-153){(C)$-1\to$C};
+\node[decision](count)at(0,-164){C=0？};
+\node[decision](tf)at(24,-174){A$<0$？};
+\node[process,minimum width=22mm](f1)at(0,-186){$1\to Q_n$};
+\node[process,minimum width=22mm](f0)at(48,-186){$0\to Q_n$};
+\node[term](end)at(24,-202){结束};
+\foreach \a/\b in {start/prepare,prepare/sign,sign/abs,abs/sub,sub/test,qzero/shift,shift/dec1,dec1/add1,add1/t2,ql/al,qr/sr,dec2/count}{\draw[->](\a)--(\b);}
+\draw[->](test.south)--node[right]{Y}(qzero.north);\draw[->](test.east)--node[above]{N}(29,-62)--(ov.north);
+\draw[->](t2.west)--node[above]{Y}(-24,-116)--(ql.north);
+\draw[->](t2.east)--node[above]{N}(24,-116)--(qr.north);
+\draw (al.south)--(-24,-146)--(0,-146); \draw (sr.south)--(24,-146)--(0,-146);
+\fill(0,-146)circle(1pt);\draw[->](0,-146)--(dec2.north);
+\draw[->](count.west)--node[above]{N}(-44,-164)--(-44,-108)--(0,-108);
+\draw[->](count.east)--node[above]{Y}(24,-164)--(tf.north);
+\draw[->](tf.west)--node[above]{N}(0,-174)--(f1.north);
+\draw[->](tf.east)--node[above]{Y}(48,-174)--(f0.north);
+\draw(f1.south)--(0,-194)--(24,-194);\draw(f0.south)--(48,-194)--(24,-194);\fill(24,-194)circle(1pt);\draw[->](24,-194)--(end.north);
+\draw[decorate,decoration={brace,mirror,amplitude=2mm}](-48,-7)--(-48,-23)node[midway,left=3mm]{准备};
+\node[left] at (-46,-31){求商符};\node[left] at (-46,-41){变为绝对值};
+\draw[decorate,decoration={brace,mirror,amplitude=2mm}](-48,-48)--(-48,-193)node[midway,left=3mm]{相除};
+\end{tikzpicture}
+\TSCaption{6.12}{原码加减交替法控制流程图}
+\end{center}
+
+对于整数除法，要求满足以下条件：
+\[0<|\text{除数}|\leq|\text{被除数}|\]
+因为这样才能得到整数商。通常在做整数除法前，先要对这个条件进行判断，若不满足上述

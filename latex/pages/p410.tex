@@ -1,0 +1,50 @@
+% Source printed 410; native visual transcription only.
+\TSPage{410}{10}{控制单元的设计}
+\noindent 应中断周期的微程序。由于设计控制单元时已安排好中断周期微程序的入口地址（参见\TSRef{fig.10.4}{图 10.4}），故响应中断时，可由硬件产生中断周期微程序的入口地址。
+
+同理，当出现间接寻址时，也可由硬件产生间址周期微程序的入口地址。
+
+综合上述各种方法，可得出形成后续微指令地址的原理图，如\TSRef{fig.10.11}{图 10.11}所示。图中多路选择器可选择以下 4 路地址。
+
+\ding{172} $\mathrm{(CMAR)}+1\to\mathrm{CMAR}$。
+
+\ding{173} 微指令的下地址字段。
+
+\ding{174} 指令寄存器（通过微地址形成部件）。
+
+\ding{175} 微程序入口地址。
+\begin{center}
+\begin{tikzpicture}[x=8.6mm,y=7.6mm,>=stealth,font=\small,rg/.style={draw,minimum width=16mm,minimum height=6mm}]
+\draw(4.4,7.0)rectangle(7.2,7.58);\draw(5.45,7)--(5.45,7.58);\node at(4.925,7.29){OP};\node[right]at(7.2,7.29){IR};
+\node[rg,minimum height=9mm,align=center](addr)at(5.6,5.8){微地址\\形成部件};
+\node[rg,minimum width=19mm,minimum height=9mm](mux)at(5.6,4.05){多路选择};
+\node[rg,minimum width=9mm,minimum height=9mm,align=center](branch)at(3.04,4.05){分支\\逻辑};
+\draw[->,double](4.925,7)--(4.925,6.39);\draw[->,double](addr)--(mux);
+\draw[->,double](1.35,4.95)--(5.12,4.95)--(5.12,4.65);\node[above]at(2.1,4.95){微程序入口地址};
+\draw[->](branch.east)--(mux.west)node[midway,below,align=center]{地址\\选择};
+\draw[->](1.7,4.42)--(2.52,4.42);\draw[->](1.7,3.68)--(2.52,3.68);\node at(2.05,4.05){$\vdots$};\node[left]at(1.7,4.05){标志};
+\draw(0,1.57)rectangle(5.86,2.33);\draw(2.25,1.57)--(2.25,2.33)(4.04,1.57)--(4.04,2.33); \node[left]at(0,1.95){CMDR};\node at(3.14,1.95){转移方式};\node at(4.95,1.95){下地址};
+\foreach \x in {.25,.65,1.6}{\draw[->](\x,2.33)--(\x,2.98);}
+\node at(1.13,2.63){$\cdots$};\node[above]at(.94,2.98){控制信号};
+\draw[->](3.04,2.33)--(branch.south);\draw[->,double](4.95,2.33)--(4.95,3.46);
+\node[rg](mar)at(8.0,1.95){CMAR};\node[rg](dec)at(8.0,.37){地址译码};
+\draw[->,double](mux.east)--(8,4.05)--(mar.north);
+\node[draw,minimum width=5mm,minimum height=4.8mm](add)at(6.15,2.98){+1};
+\draw[->,double](mar.west)--(6.15,1.95)--(add.south);\draw[->,double](add.north)--(6.15,3.46);
+\node[rg,minimum width=50mm,minimum height=11mm](mem)at(2.93,.31){控制存储器};
+\draw[->,double](mar)--(dec);\draw[->,double](dec.south)--(8,-.82)--(2.93,-.82)--(mem.south);
+\draw[->,double](mem.north)--(3.14,1.57);
+\end{tikzpicture}
+\end{center}
+\TSCaption{10.11}{后续微指令地址形成方式的原理图}
+
+\TSSub{10.2.5}{微指令格式}{410}
+微指令格式与微指令的编码方式有关，通常分为水平型微指令和垂直型微指令两种。
+
+1. 水平型微指令
+
+水平型微指令的特点是一次能定义并执行多个并行操作的微命令。\TSRef{fig.10.7}{图 10.7}就是典型的水平型微指令。从编码方式看，直接编码、字段直接编码、字段间接编码以及直接和字段混合编码都属于水平型微指令。其中，直接编码速度最快，字段编码要经过译码，故速度受影响。
+
+2. 垂直型微指令
+
+垂直型微指令的特点是采用类似机器指令操作码的方式，在微指令字中，设置微操作码字段，由微操作码规定微指令的功能。通常一条微指令有 1～2 个微命令，控制 1～2 种操作。这种

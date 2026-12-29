@@ -1,0 +1,41 @@
+\TSPage{257}{6}{计算机的运算方法}
+\noindent $y_{n-1}y_n$的状态应执行的操作合并成一步得出的。
+
+例如，$y_{n-1}y_ny_{n+1}$为011，则第一步由$y_ny_{n+1}=11$得出只作右移，即$2^{-1}[z_i]_{\text{补}}$，第二步由$y_{n-1}y_n=01$得出需作$2^{-1}\{2^{-1}[z_i]_{\text{补}}+[x]_{\text{补}}\}$的操作，可改写为$2^{-2}\{[z_i]_{\text{补}}+2[x]_{\text{补}}\}$，即最后结论为当$y_{n-1}y_ny_{n+1}$为011时，完成$2^{-2}\{[z_i]_{\text{补}}+2[x]_{\text{补}}\}$操作，同理可分析其余7种情况。表6.18列出了补码两位乘的运算规则。
+\TSTableCaption{6.18}{补码两位乘的运算规则}
+\begin{center}\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.3\linewidth}|X}\hline
+\rowcolor{gray!20}\shortstack{判断位\\$y_{n-1}y_ny_{n+1}$}&\centering\arraybackslash 操 作 内 容\\\hline
+$0\ 0\ 0$&$[z_{i+1}]_{\text{补}}=2^{-2}[z_i]_{\text{补}}$\\\hline
+$0\ 0\ 1$&$[z_{i+1}]_{\text{补}}=2^{-2}\{[z_i]_{\text{补}}+[x]_{\text{补}}\}$\\\hline
+$0\ 1\ 0$&$[z_{i+1}]_{\text{补}}=2^{-2}\{[z_i]_{\text{补}}+[x]_{\text{补}}\}$\\\hline
+$0\ 1\ 1$&$[z_{i+1}]_{\text{补}}=2^{-2}\{[z_i]_{\text{补}}+2[x]_{\text{补}}\}$\\\hline
+$1\ 0\ 0$&$[z_{i+1}]_{\text{补}}=2^{-2}\{[z_i]_{\text{补}}+2[-x]_{\text{补}}\}$\\\hline
+$1\ 0\ 1$&$[z_{i+1}]_{\text{补}}=2^{-2}\{[z_i]_{\text{补}}+[-x]_{\text{补}}\}$\\\hline
+$1\ 1\ 0$&$[z_{i+1}]_{\text{补}}=2^{-2}\{[z_i]_{\text{补}}+[-x]_{\text{补}}\}$\\\hline
+$1\ 1\ 1$&$[z_{i+1}]_{\text{补}}=2^{-2}[z_i]_{\text{补}}$\\\hline
+\end{tabularx}
+\end{center}
+
+由表6.18可见，操作中出现加$2[x]_{\text{补}}$和加$2[-x]_{\text{补}}$，故除右移两位的操作外，还有被乘数左移一位的操作；而加$2[x]_{\text{补}}$和加$2[-x]_{\text{补}}$都可能因溢出而侵占双符号位，故部分积和被乘数采用3位符号位。
+
+\begin{question}{c06.ex.023}{example}
+\TSExample{c06.ex.023}{6.23} 已知$[x]_{\text{补}}=0.0101,[y]_{\text{补}}=1.0101$，求$[x\cdot y]_{\text{补}}$。
+\end{question}
+\begin{answer}{c06.ex.023}{example}
+\TSAnswer{} 表6.19列出了此例的求解过程。其中，乘数取2位符号位，外加1位附加位（初态为0），即11.01010，$[-x]_{\text{补}}=1.1011$取3位符号位为111.1011。
+\TSTableCaption{6.19}{例6.23补码两位乘求$[x\cdot y]_{\text{补}}$的过程}
+\begin{center}\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.25\linewidth}|>{\raggedright\arraybackslash\hspace{5mm}}p{.19\linewidth}|X}\hline
+\rowcolor{gray!20}部 分 积&\multicolumn{1}{c|}{乘\quad 数}&\centering\arraybackslash 说\qquad 明\\\hline
+$000.\ 0\ 0\ 0\ 0$&$1\ 1\ 0\ 1\ \underline{0\ 1\ 0}$&\\
+$+000.\ 0\ 1\ 0\ 1$&&判断位为010，加$[x]_{\text{补}}$\\\hline
+$000.\ 0\ 1\ 0\ 1$&&\\
+$000.\ 0\ 0\ 0\ 1$&$0\ 1\ 1\ 1\ \underline{0\ 1\ 0}$&$\to2$位\\
+$+000.\ 0\ 1\ 0\ 1$&&判断位为010，加$[x]_{\text{补}}$\\\hline
+$000.\ 0\ 1\ 1\ 0$&$0\ 1$&\\
+$000.\ 0\ 0\ 0\ 1$&$1\ 0\ 0\ 1\ \underline{1\ 1\ 0}$&$\to2$位\\
+$+111.\ 1\ 0\ 1\ 1$&&判断位为110，加$[-x]_{\text{补}}$\\\hline
+$111.\ 1\ 1\ 0\ 0$&$1\ 0\ 0\ 1$&最后一步不移位，得$[x\cdot y]_{\text{补}}$\\\hline
+\end{tabularx}
+\end{center}

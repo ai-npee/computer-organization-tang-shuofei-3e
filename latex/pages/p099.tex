@@ -1,0 +1,13 @@
+\TSPage{99}{4}{存储器}
+\begin{center}
+\input{figures/fig-p099-01.tex}
+\end{center}
+
+该题的难点在于片选逻辑。由于 CPU 按字访问还是按字节访问受 BHE 和 $A_0$ 的控制，因此可用 BHE 和 $A_0$ 分别控制 74138 译码器的输入端 B 和 A，而 $A_{15}\sim A_1$ 与存储芯片的地址线相连，余下的 $A_{16}$ 接 74138 译码器的输入端 C。$A_{19}$、$A_{18}$、$A_{17}$ 作为与门的输入端，与门输出接至 74138 译码器的 $G_1$ 端，$\overline G_{2A}$ 和 $\overline G_{2B}$ 与 $\mathrm{IO}/\overline{\mathrm M}$ 相连，以确保 74138 译码器正常工作。具体连接图如 \TSRef{fig.4.40}{图 4.40} 所示。
+
+图中译码器输出 $\overline Y_4$ 有效时，同时选择 $\mathrm{ROM}_1$ 和 $\mathrm{ROM}_2$，CPU 以字形式访问；$\overline Y_5$ 有效时选择 $\mathrm{ROM}_1$（奇体），$\overline Y_6$ 有效时选择 $\mathrm{ROM}_2$（偶体），CPU 以字节形式访问。同理，译码器输出 $\overline Y_0$ 控制 CPU 可按字形式访问 $\mathrm{RAM}_1$ 和 $\mathrm{RAM}_2$。$\overline Y_1$ 和 $\overline Y_2$ 分别按字节访问 $\mathrm{RAM}_1$（奇体）和 $\mathrm{RAM}_2$（偶体）。CPU 的读命令 $\overline{\mathrm{RD}}$ 直接和 ROM、RAM 的 $\overline{\mathrm{OE}}$（允许输出端）相连，CPU 的写命令 $\overline{\mathrm{WR}}$ 直接和 RAM 芯片的 $\overline{\mathrm{WE}}$（允许写输入端）相连。ROM 芯片的 $\overline{\mathrm{PGM}}$ 端低电平时可编程，接高电平 $V_{\rm CC}$ 时可按只读方式工作，$\overline{\mathrm{CE}}$ 为片选信号，分别与不同的译码输出端相连。
+\begin{center}
+\input{figures/fig-p099-02.tex}
+\TSCaption{4.40}{例 4.3 CPU 与存储芯片的连接图}
+\end{center}
+\end{answer}

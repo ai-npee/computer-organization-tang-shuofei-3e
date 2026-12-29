@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=.83cm,y=.75cm,every node/.style={font=\footnotesize,inner sep=1pt}]
+\node[draw,align=center,minimum height=2.25cm,minimum width=.48cm](dec)at(.7,3.6){地\\址\\译\\码\\器};
+\foreach \i in {0,...,3}{\draw[<-] ([yshift={(\i-1.5)*.55cm}]dec.west)--++(-.7,0)node[left]{$A_{\i}$};}
+\draw[dash dot](1.5,2.2)rectangle(5.9,5.25);
+\draw (dec.east|-0,4.15) --(5.25,4.15);\draw (dec.east|-0,2.4)--(5.25,2.4);
+\foreach \x/\y/\t in {2.1/4.85/{0,0},5.25/4.85/{0,7},2.1/2.95/{15,0},5.25/2.95/{15,7}}{\node[draw](b)at(\x,\y){\t};\draw (b.south)--++(0,-.55);}
+\node[font=\scriptsize]at(1.50,5.23){字线};\node[anchor=south]at(1.42,4.15){0};\node[anchor=south]at(1.42,2.45){15};\node at(3.75,3.94){$16\times8$ 矩阵};
+\foreach \x in {2.1,5.25}{\node at(\x,3.8){$\vdots$};}\foreach \y in {4.85,2.95}{\node at(3.75,\y){$\cdots$};}
+\node[draw,minimum width=3.6cm,minimum height=.55cm](rw)at(3.7,1.1){读/写控制电路};
+\foreach \x/\i in {2.1/0,2.7/1,3.3/2,5.25/7}{\draw[<->](\x,2.2)--(\x,1.6);\draw[<->](\x,.6)--(\x,.0)node[below]{$D_{\i}$};}
+\node at(4.35,.45){$\cdots$};\node at(4.3,1.95){$\cdots$};\draw[<-](rw.west)--++(-.8,0)node[left]{读/写选通};
+\end{tikzpicture}

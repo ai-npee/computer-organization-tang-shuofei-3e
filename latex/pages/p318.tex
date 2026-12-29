@@ -1,0 +1,31 @@
+\TSPage{318}{7}{指令系统}
+式，故该转移指令的第二字节为2FH，第三字节为00H。
+
+（2）PC 当前值为240，该指令取出后 PC 值为243，要求转移到200，即相对位移量为 $200-243=-43$，转换成补码为 D5H，由于数据在存储器中采用以低字节地址为字地址的存放方式，故该转移指令的第二字节为 D5H，第三字节为 FFH。
+\end{answer}
+10. 堆栈寻址
+
+堆栈寻址要求计算机中设有堆栈。堆栈既可用寄存器组（称为硬堆栈）来实现，也可利用主存的一部分空间作堆栈（称为软堆栈）。堆栈的运行方式为先进后出或先进先出两种，先进后出型堆栈的操作数只能从一个口进行读或写。以软堆栈为例，可用堆栈指针 SP（Stack Point）指出栈顶地址，也可用 CPU 中一个或两个寄存器作为 SP。操作数只能从栈顶地址指示的存储单元存或取。可见堆栈寻址也可视为一种隐含寻址，其操作数的地址总被隐含在 SP 中。堆栈寻址就其本质也可视为寄存器间接寻址，因 SP 可视为寄存器，它存放着操作数的有效地址。图7.18示意了堆栈寻址过程。
+\begin{center}
+\begin{tikzpicture}[font=\small,>=stealth,x=.82cm,y=.60cm]
+\foreach \x/\y/\acc/\sp/\top/\t in {0/0/15/200/200/{PUSH A 前},7.7/0/15/1FF/1FF/{PUSH A 后},0/-8/Y/1FF/1FF/{POP A 前},7.7/-8/15/200/200/{POP A 后}}{
+\begin{scope}[shift={(\x,\y)}]
+\draw(0,0)rectangle(2.1,.8);\node[anchor=east]at(0,.4){ACC};\node at(1.05,.4){\acc};
+\draw(0,-1.5)rectangle(2.1,-.7);\node[anchor=east]at(0,-1.1){SP};\node at(1.05,-1.1){\sp};
+\draw(3.72,.8)rectangle(5.92,-3.9);\node at(4.82,1.22){主存};
+\draw(3.72,-.87)--(5.92,-.87);\draw(3.72,-1.7)--(5.92,-1.7);\node at(4.82,-1.285){X};\node[anchor=east]at(3.66,-3.7){栈底};\node at(2.7,-4.65){\t};
+\end{scope}}
+\foreach \x/\y in {7.7/0,0/-8,7.7/-8}{
+\begin{scope}[shift={(\x,\y)}]\draw(3.72,-.04)--(5.92,-.04);\node at(4.82,-.455){15};\node[anchor=east]at(3.66,-1.285){200};\end{scope}}
+\node[anchor=east]at(3.66,-.86){栈顶};\node[anchor=east]at(3.66,-1.35){200};
+\foreach \x/\y in {7.7/0,0/-8}{\begin{scope}[shift={(\x,\y)}]\node[anchor=east]at(3.66,-.04){栈顶};\node[anchor=east]at(3.66,-.49){1FF};\end{scope}}
+\node[anchor=east]at(11.36,-8.87){栈顶};
+\draw[->](8.75,.8) .. controls(9.3,2.7)and(10.5,2.0)..(12.52,-.04);
+\draw[->](12.52,-8.04)..controls(10.5,-5.3)and(9.3,-5.6)..(8.75,-7.2);
+\node at(6,-5.55){(a) PUSH A 示意};\node at(6,-13.55){(b) POP A 示意};
+\end{tikzpicture}
+\TSCaption{7.18}{堆栈寻址示意图}
+\end{center}
+图7.18(a)、(b)分别表示进栈“PUSH A”和出栈“POP A”的过程。
+
+由于 SP 始终指示着栈顶地址，因此不论是执行进栈（PUSH），还是出栈（POP），SP 的内容都需要发生变化。若栈底地址大于栈顶地址，则每次进栈 $(\mathrm{SP})-\Delta\to\mathrm{SP}$；每次出栈 $(\mathrm{SP})+\Delta\to\mathrm{SP}$。$\Delta$ 取值与主存编址方式有关。若按字编址，则 $\Delta$ 取1（如图7.18所示）；若按字节编址，则需根据存储字长是几个字节构成才能确定 $\Delta$，例如字长为16位，则 $\Delta=2$，字

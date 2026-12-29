@@ -1,0 +1,28 @@
+\TSPage{76}{4}{存储器}
+\noindent 址决定的，故称为重合法。当欲构成 1 K$\times$1 字节的存储器时，只需用 8 片如 \TSRef{fig.4.10}{图 4.10} 所示的芯片即可。
+\par\noindent\begin{minipage}[t]{.48\linewidth}\vspace{0pt}\centering
+\input{figures/fig-p076-01.tex}
+\TSCaption{4.9}{16$\times$1 字节线选法结构示意图}
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}\vspace{0pt}\centering
+\input{figures/fig-p076-02.tex}
+\TSCaption{4.10}{1 K$\times$1 位重合法结构示意图}
+\end{minipage}
+
+\TSSub{4.2.3}{随机存取存储器}{76}
+
+随机存取存储器按其存储信息的原理不同，可分为静态 RAM 和动态 RAM 两大类。
+
+1. 静态 RAM（Static RAM，SRAM）
+
+（1）静态 RAM 基本单元电路
+
+存储器中用于寄存“0”和“1”代码的电路称为存储器的基本单元电路，\TSRef{fig.4.11}{图 4.11} 是一个由 6 个 MOS 管组成的基本单元电路。
+
+图中 $\mathrm{T}_1\sim\mathrm{T}_4$ 是一个由 MOS 管组成的触发器基本电路，$\mathrm{T}_5$、$\mathrm{T}_6$ 犹如一个开关，受行地址选择信号控制。由 $\mathrm{T}_1\sim\mathrm{T}_6$ 这 6 个 MOS 管共同构成一个基本单元电路。$\mathrm{T}_7$、$\mathrm{T}_8$ 受列地址选择控制，分别与位线 A$'$ 和 A 相连，它们并不包含在基本单元电路内，而是芯片内同一列的各个基本单元电路所共有的。
+
+假设触发器已存有“1”信号，即 A 点为高电平。当需读出时，只要使行、列地址选择信号均有效，则使 $\mathrm{T}_5$、$\mathrm{T}_6$、$\mathrm{T}_7$、$\mathrm{T}_8$ 均导通，A 点高电平通过 $\mathrm{T}_6$ 后，再由位线 A 通过 $\mathrm{T}_8$ 作为读出放大器的输入信号，在读选择有效时，将“1”信号读出。
+
+由于静态 RAM 是用触发器工作原理存储信息的，因此即使信息读出后，它仍保持其原状态，不需要再生。但电源掉电时，原存信息丢失，故它属易失性半导体存储器。
+
+写入时不论触发器原状态如何，只要将写入代码送至图 4.11 的 $\mathrm{D}_{\mathrm{IN}}$ 端，在写选择有效时，经两个写放大器，使两端输出为相反电平。当行、列地址选择有效时，使 $\mathrm{T}_5$、$\mathrm{T}_6$、$\mathrm{T}_7$、$\mathrm{T}_8$ 导通，并将 A

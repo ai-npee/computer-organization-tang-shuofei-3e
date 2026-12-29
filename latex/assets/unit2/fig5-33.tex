@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=.56cm,y=.66cm,font=\small,>=stealth,
+blk/.style={draw,align=center,minimum width=2.38cm,minimum height=.55cm,inner sep=1pt},
+dec/.style={diamond,draw,aspect=2.3,align=center,minimum width=2.36cm,minimum height=1.2cm,inner sep=0pt}]
+\foreach \y/\num/\idx in {13.5/1/1,10.0/2/2,6.5/3/3,2.6/$N$/4}{
+\node[blk](chk\idx)at(0,\y){检查状态标志 \num};
+\node[dec](yes\idx)at(0,{\y-1.65}){I/O设备 \num\\准备就绪？};
+\draw[->](chk\idx)--(yes\idx);}
+\foreach \j/\k in {1/2,2/3,3/4}{
+\ifnum\j=3\draw[dashed,->](yes\j)--(chk\k)node[midway,right]{N};\else\draw[->](yes\j)--(chk\k)node[midway,right]{N};\fi}
+\foreach \idx/\num in {1/1,2/2,3/3}{
+\node[blk,minimum width=2.2cm,right=5mm of yes\idx](proc\idx){处理 I/O设备 \num};
+\draw[->](yes\idx)--(proc\idx)node[midway,above]{Y};\draw[->](proc\idx.east)--++(.35,0) coordinate (ex\idx);}
+\node[blk] (last) at(0,-.78){处理 I/O设备 $N$};\draw[->](yes4)--(last)node[midway,right]{Y};
+\draw[->](yes4.west)--(-3.1,.95)|-(0,14.23);\node[above left]at(yes4.west){N};
+\draw[->](0,14.56)--(chk1);
+\draw[->](ex1)--(ex1 |- 0,-1.56)--(0,-1.56);\draw[->](last.south)--++(0,-.96);
+\end{tikzpicture}

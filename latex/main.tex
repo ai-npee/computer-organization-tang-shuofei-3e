@@ -1,0 +1,15 @@
+\documentclass{tang3}
+\begin{document}
+\input{front/cover.tex}
+\input{info/info.tex}
+\input{front/copyright.tex}
+\input{front/toc.tex}
+\newcount\TSPrintNum
+\TSPrintNum=1
+\loop\ifnum\TSPrintNum<431
+\edef\TSPageFile{pages/p\ifnum\TSPrintNum<100 0\fi\ifnum\TSPrintNum<10 0\fi\number\TSPrintNum.tex}
+\IfFileExists{\TSPageFile}{\input{\TSPageFile}}{\errmessage{Missing \TSPageFile}}
+\par
+\global\advance\TSPrintNum by1
+\repeat
+\end{document}

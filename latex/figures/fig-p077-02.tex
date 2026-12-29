@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=.72cm,y=.66cm,every node/.style={font=\small}]
+\draw(0,0)rectangle(3,2.3);
+\foreach \y/\t in {1.95/0,1.4/1,.35/9}{\draw[<-](0,\y)--(-.7,\y)node[left]{$A_{\t}$};}
+\node at(-.7,.94){$\vdots$};
+\foreach \i in {1,...,4}{\draw[<->](3,2.45-.52*\i)--(3.75,2.45-.52*\i)node[right]{$\mathrm{I/O}_{\i}$};}
+\foreach \x/\t in {.85/WE,2.2/CS}{\draw(\x,2.42)circle(1.4pt);\draw(\x,2.54)--++(0,.5)node[above]{$\overline{\mathrm{\t}}$};}
+\draw(.85,0)--++(0,-.4)node[below]{$V_{\rm CC}$};\draw(2.2,0)--++(0,-.4)node[below]{GND};
+\end{tikzpicture}

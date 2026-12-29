@@ -1,0 +1,29 @@
+\TSPage{348}{8}{CPU 的结构和功能}
+\begin{center}
+\begin{tikzpicture}[font=\small,x=.72cm,y=.50cm,>=stealth]
+\draw[->](0,2.0)--(7,2.0)node[right]{$t$};\node[anchor=east]at(-.25,2.0){时间};\node[anchor=east,align=center]at(-.25,1.0){时间\\单元};
+\foreach \i in {1,...,14}{\draw(\i-1,.5)rectangle(\i,1.5);\node at(\i-.5,1){\i};\draw[dashed,gray](\i-1,.5)--(\i-1,-9.1);}
+\draw[dashed,gray](14,.5)--(14,-9.1);
+\foreach \r in {1,...,9}{\node[anchor=east]at(-.25,-\r+.5){指令 \r};
+\foreach \offset/\t in {0/FI,1/DI,2/CO,3/FO,4/EI,5/WO}{\draw[<->](\r+\offset-1,-\r)--(\r+\offset,-\r);\node at(\r+\offset-.5,-\r+.45){\t};}}
+\end{tikzpicture}
+\TSCaption{8.15}{指令六级流水时序}
+\end{center}
+\TSSub{8.3.2}{影响流水线性能的因素}{348}
+要使流水线具有良好的性能，必须设法使流水线能畅通流动，即必须做到充分流水，不发生断流。但通常由于在流水过程中会出现三种相关，使流水线不断流实现起来很困难，这三种相关是结构相关、数据相关和控制相关。
+
+结构相关是当多条指令进入流水线后，硬件资源满足不了指令重叠执行的要求时产生的。数据相关是指令在流水线中重叠执行时，当后继指令需要用到前面指令的执行结果时发生的。控制相关是当流水线遇到分支指令和其他改变 PC 值的指令时引起的。
+
+为了讨论方便起见，假设流水线由5段组成，它们分别是取指令（IF）、指令译码/读寄存器（ID）、执行/访存有效地址计算（EX）、存储器访问（MEM）、结果写回寄存器（WB）。
+
+不同类型指令在各流水段的操作是不同的，表8.1列出了 ALU 类指令、访存类（取数、存数）指令和转移类指令在各流水段中所进行的操作。
+\TSTableCaption{8.1}{不同类型指令在各流水段中所进行的操作}
+\begin{center}\begingroup\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{c|*{2}{>{\centering\arraybackslash}X|}>{\centering\arraybackslash}X}\hline
+流水段&\multicolumn{3}{c}{指\quad 令}\\\cline{2-4}
+&ALU&取/存&转移\\\hline
+IF&取指&取指&取指\\\hline
+ID&译码\par 读寄存器堆&译码\par 读寄存器堆&译码\par 读寄存器堆\\\hline
+EX&执行&计算访存有效地址&计算转移目标地址，设置条件码\\\hline
+\end{tabularx}
+\endgroup\end{center}

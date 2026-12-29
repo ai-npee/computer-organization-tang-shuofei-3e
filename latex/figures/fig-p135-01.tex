@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=.79cm,y=.79cm,every node/.style={font=\small,inner sep=1pt}]
+\foreach \r in{1.0,1.24,1.84,2.78,3.02}{\draw(0,0)circle(\r);}
+\foreach \t in{0,45,...,315}{\draw(\t:1.0)--(\t:3.35);}
+\node at(90:3.56){扇区 0};\foreach \i in{1,...,7}{\node at({90-45*\i-22.5}:3.33){\i};}
+\fill(65:2.78)circle(1.5pt);\draw(65:2.78)--(1.62,2.96)--(3.22,2.96)node[above,midway]{0 段 0 道};
+\fill(30:3.02)circle(1.5pt);\draw(30:3.02)--(3.05,1.88)--(4.23,1.88)node[above,midway]{同步道};
+\fill(286:1.84)circle(1.5pt);\draw(286:1.84)--(1.67,-3.40)--(3.36,-3.40)node[above,midway]{3 段 $i$ 道};
+\fill(200:1.0)circle(1.5pt);\draw(200:1.0)--(-3.2,-2.18)--(-4.63,-2.18)node[above,midway]{5 段 $n$ 道};
+\foreach \i/\t in{0/台号,1/磁道号,2/盘面号,3/扇段号}{\draw(-2.5+1.25*\i,-4.1)rectangle(-1.25+1.25*\i,-4.86);\node at(-1.875+1.25*\i,-4.48){\t};}
+\node at(0,-5.16){磁盘地址};
+\end{tikzpicture}

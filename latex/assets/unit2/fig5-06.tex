@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=.62cm,y=.62cm,font=\scriptsize,>=stealth]
+\node[draw,minimum width=.9cm,minimum height=1.13cm](c)at(0,1.2){CPU};
+\node[draw,minimum width=.9cm,minimum height=1.13cm,align=center](i)at(3.25,1.2){I/O\\接\\口};
+\node[draw,minimum width=.9cm,minimum height=1.13cm,align=center](d)at(6.5,1.2){I/O\\设\\备};
+\draw[<->,double,thick](c)--(i);
+\draw[<->,double,thick]([yshift=4mm]i.east)--([yshift=4mm]d.west);
+\draw[->]([yshift=-3mm]i.east)--([yshift=-3mm]d.west)node[midway,above]{“Ready”};
+\draw[->](d.south)--++(0,-.55)-|(i.south);
+\node[above]at(4.875,-.23){“Strobe”};
+\end{tikzpicture}

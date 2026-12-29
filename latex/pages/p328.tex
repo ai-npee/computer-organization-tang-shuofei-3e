@@ -1,0 +1,33 @@
+\TSPage{328}{7}{指令系统}
+\TSTableCaption{7.4}{MIPS 公司 R 系列 RISC 处理器比较}
+\begin{center}
+\begingroup\renewcommand{\arraystretch}{1.34}
+\begin{tabularx}{\linewidth}{*{3}{>{\centering\arraybackslash}X|}>{\centering\arraybackslash}X}\hline
+机\quad 种&R2000&R3000&R4000\\\hline
+宣布时间&1986&1988&1991\\\hline
+时钟频率&16.67 MHz&25/33 MHz&50/75 MHz\\\hline
+芯片规模&10万晶体管&11.5万晶体管&110万晶体管\\\hline
+结构形式&流水线&流水线&超级流水线\\\hline
+寄存器集&32$\times$32位&32$\times$32位&32$\times$64位，16$\times$64位\\\hline
+片上 Cache&—&—&16 KB\\\hline
+片外 Cache&最大128 KB&最大512 KB&128 KB～4 MB\\\hline
+工艺&2 $\mu$m CMOS&1.2 $\mu$m CMOS&0.8 $\mu$m CMOS\\\hline
+功耗&3 W&3.5 W&\\\hline
+SPEC 分&11.2&17.6(25 MHz)&63(50 MHz)\\\hline
+\end{tabularx}
+\endgroup
+\end{center}
+自1983年开始出现商品化的 RISC 机以来，比较著名的 RISC 机有 IBM 公司的 IBM RT 系列，HP 公司的精密结构计算机（HPPA）、MIPS R3000、Motorola M88000、Intel 80960、INMOS Transputer、AMD AM29000、Fairchild Clipper 等。其中，Clipper 兼顾了 RISC 和 CISC 两方面的特点，又称为类 RISC 机。在计算机工作站方面，Sun Microsystems 公司于1987年推出 SPARC，速度达7～10 MIPS。1988年 Apollo 公司推出 Series 10000 个人超级计算机，称为并行精简指令系统多处理机 PRISM（Parallel Reduced Instruction Set Multiprocessor），单机系统速度达15～25 MIPS，四处理机则可达60～100 MIPS，后来 HP 合并了 Apollo 公司，继续发展工作站。
+
+较为著名的第三代 RISC 机的有关性能指标如表7.5所示。
+\TSTableCaption{7.5}{第三代 RISC 处理器的性能比较}
+\begin{center}\begingroup\fontsize{9bp}{12bp}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{p{.14\linewidth}|*{6}{>{\centering\arraybackslash}X|}>{\centering\arraybackslash}X}\hline
+机\quad 种&R4000&Alpha&Motorola 88110&Super SPARC&RS/6000&i860&C400\\\hline
+公司名称&MIPS&DEC&Motorola&Sun/TI&IBM&Intel&Intergraph\\\hline
+时钟频率（MHz）&50/75&150/200&50&50/100&33&25/40/50&50\\\hline
+集成度（万晶体管）&110&168&130&310&120&255&30\\\hline
+结构形式&超流水线&超标量&超标量&超标量&超标量&超长指令&超标量\\\hline
+寄存器集&32$\times$64\par16$\times$64 浮&32$\times$64\par32$\times$64 浮&32$\times$64\par32$\times$64\par(32$\times$80)&32$\times$32&32$\times$64\par32$\times$64&32$\times$32\par16$\times$64&32$\times$32\par16$\times$64\\\hline
+\end{tabularx}
+\endgroup\end{center}

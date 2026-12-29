@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=.98cm,y=1.12cm,every node/.style={font=\small,inner sep=1pt}]
+\draw (1.9,4.9)rectangle(2.48,7.15);\node[align=center]at(2.19,6){行\\选\\择};
+\draw (3.55,4.9)rectangle(5.72,7.15);\node[align=center]at(4.64,6){$64\times64$\\存储矩阵};
+\foreach \i in{0,...,5}{\pgfmathtruncatemacro{\j}{8-\i}\draw(1.9,6.92-.36*\i)--(.85,6.92-.36*\i)node[left]{$A_{\j}$};}
+\foreach \y/\t in {6.92/0,6.57/1,5.16/63}{\draw(2.48,\y)--(3.55,\y)node[above,pos=.82]{\t};}\node at(3.28,5.84){$\vdots$};
+\draw(3.55,3.7)rectangle(5.72,4.55);\draw(3.55,2.87)rectangle(5.72,3.7);\node at(4.64,4.12){列 I/O 电路};\node at(4.64,3.28){列选择};
+\foreach \x/\t in {4/0,5.31/15}{\draw(\x,4.9)--(\x,4.55)node[above right,pos=.25]{\t};}\node at(4.64,4.7){$\cdots$};
+\foreach \x/\t in {3.83/9,4.37/2,4.91/1,5.45/0}{\draw(\x,2.87)--++(0,-.48)node[below]{$A_\t$};}
+\foreach \x/\lbl in {2.19/{输入三态},7.11/{输出三态}}{\draw(\x-.29,2.87)rectangle(\x+.29,4.55);\node[text width=1em,align=center]at(\x,3.71){\lbl};}
+\foreach \i in {0,...,3}{\pgfmathtruncatemacro{\j}{4-\i}
+ \draw(1.9,4.36-.25*\i)--(.25,4.36-.25*\i)node[left,font=\scriptsize]{$\mathrm{I/O}_\j$};
+ \draw(2.48,4.38-.16*\i)--(3.55,4.38-.16*\i);
+ \draw(5.72,4.38-.16*\i)--(6.82,4.38-.16*\i);
+ \draw(7.4,4.36-.25*\i)--(8.4-.24*\i,4.36-.25*\i)--(8.4-.24*\i,.9+.24*\i)--(1.02+.23*\i,.9+.24*\i)--(1.02+.23*\i,4.36-.25*\i);
+ \fill(1.02+.23*\i,4.36-.25*\i)circle(1.45pt);}
+\foreach \y in {.35,-.38}{\node[draw,minimum width=.36cm,minimum height=.53cm]at(.95,\y){\&};\draw(.68,\y+.13)circle(.06);\draw(.68,\y-.13)circle(.06);}
+\draw(-.1,.48)node[left]{$\overline{\mathrm{CS}}$}--(.62,.48);
+\fill(.25,.48)circle(1.4pt);\draw(.25,.48)--(.25,-.25)--(.62,-.25);
+\draw(-.1,-.51)node[left]{$\overline{\mathrm{WE}}$}--(.62,-.51);
+\fill(.47,-.51)circle(1.4pt);\draw(.47,-.51)--(.47,.22)--(.62,.22);
+\draw(1.13,.35)--(2.19,.35)--(2.19,2.87);
+\draw(1.13,-.38)--(7.11,-.38)--(7.11,2.87);
+\end{tikzpicture}

@@ -1,0 +1,46 @@
+\TSPage{292}{6}{计算机的运算方法}
+（1）寄存器和全加器均用方框表示，指出寄存器和全加器的位数。
+\par（2）说明加和移位的次数。
+\par（3）详细画出第5位（设$n$为最低位）全加器的输入电路。
+\par（4）画出上商的输入电路。
+\par（5）描述商符的形成过程。
+\end{question}
+\begin{question}{c06.hw.025}{exercise}
+\TSQuestion{c06.hw.025}{6.25} 对于尾数为40位的浮点数（不包括符号位在内），若采用不同的机器数表示，试问当尾数左规或右规时，最多移位次数各为多少？
+\end{question}
+\begin{question}{c06.hw.026}{exercise}
+\TSQuestion{c06.hw.026}{6.26} 按机器补码浮点运算步骤计算$[x\pm y]_{\text{补}}$。
+\par（1）$x=2^{-011}\times0.101100,y=2^{-010}\times(-0.011100)$。
+\par（2）$x=2^{-011}\times(-0.100010),y=2^{-010}\times(-0.011111)$。
+\par（3）$x=2^{101}\times(-0.100101),y=2^{100}\times(-0.001111)$。
+\end{question}
+\begin{question}{c06.hw.027}{exercise}
+\TSQuestion{c06.hw.027}{6.27} 假设阶码取3位，尾数取6位（均不包括符号位），计算下列各题。
+\par（1）$\left[2^5\times\dfrac{11}{16}\right]+\left[2^4\times\left(-\dfrac9{16}\right)\right]$。
+\par（2）$\left[2^{-3}\times\dfrac{13}{16}\right]-\left[2^{-4}\times\left(-\dfrac58\right)\right]$。
+\par（3）$\left[2^3\times\dfrac{13}{16}\right]\times\left[2^4\times\left(-\dfrac9{16}\right)\right]$。
+\par（4）$\left[2^6\times\left(-\dfrac{11}{16}\right)\right]\div\left[2^3\times\left(-\dfrac{15}{16}\right)\right]$。
+\par（5）$[2^3\times(-1)]\times\left[2^{-2}\times\dfrac{57}{64}\right]$。
+\par（6）$[2^{-6}\times(-1)]\div\left[2^7\times\left(-\dfrac12\right)\right]$。
+\par（7）$3.3125+6.125$。
+\par（8）$14.75-2.4375$。
+\end{question}
+\begin{question}{c06.hw.028}{exercise}
+\TSQuestion{c06.hw.028}{6.28} 如何判断定点和浮点补码加减运算结果是否溢出，如何判断原码和补码定点除法运算结果是否溢出？
+\end{question}
+\begin{question}{c06.hw.029}{exercise}
+\TSQuestion{c06.hw.029}{6.29} 设浮点数阶码取3位，尾数取6位（均不包括符号位），要求阶码用移码运算，尾数用补码运算，计算$x\cdot y$，且结果保留1倍字长。
+\par（1）$x=2^{-100}\times0.101101,y=2^{-011}\times(-0.110101)$。
+\par（2）$x=2^{-011}\times(-0.100111),y=2^{101}\times(-0.101011)$。
+\end{question}
+\begin{question}{c06.hw.030}{exercise}
+\TSQuestion{c06.hw.030}{6.30} 机器数格式同上题，要求阶码用移码运算，尾数用补码运算，计算$x\div y$。
+\par（1）$x=2^{101}\times0.100111,y=2^{011}\times(-0.101011)$。
+\par（2）$x=2^{110}\times(-0.101101),y=2^{011}\times(-0.111100)$。
+\end{question}
+\begin{question}{c06.hw.031}{exercise}
+\TSQuestion{c06.hw.031}{6.31} 设机器字长为32位，用与非门和与或非门设计一个并行加法器（假设与非门的延迟时间为30 ns，与或非门的延迟时间为45 ns），要求完成32位加法时间不得超过$0.6\,\mu\mathrm s$。画出进位链及加法器逻辑框图。
+\end{question}
+\begin{question}{c06.hw.032}{exercise}
+\TSQuestion{c06.hw.032}{6.32} 设机器字长为16位，分别按4、4、4、4和5、5、3、3分组后，要求：
+\par（1）画出两种分组方案的单重分组并行进位链框图，并比较哪种方案运算速度快。

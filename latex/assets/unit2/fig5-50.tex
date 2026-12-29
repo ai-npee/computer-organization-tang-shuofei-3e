@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=.73cm,y=.73cm,font=\small,>=stealth]
+\draw[<->,double,thick](-.25,6.65)--(13.2,6.65);\node[above right]at(.83,6.65){系统总线};
+\draw(0,0)rectangle(1.5,5.65);\node at(.75,2.85){主存};
+\draw(2.23,0)rectangle(3.73,5.65);\node at(2.98,2.85){CPU};
+\draw (4.52,0)rectangle(8.82,5.65);\node[below]at(6.67,5.65){DMA接口};
+\foreach \y/\lab in {4.78/字计数器,3.96/主存地址寄存器,3.14/数据缓冲寄存器,2.32/控制状态寄存器,1.5/设备地址寄存器,.68/时序电路}{
+\draw(4.72,{\y-.35})rectangle(8.6,{\y+.35});\node at(6.66,\y){\lab};}
+\foreach \x in {.75,2.98,6.67}{\draw[<->,double,thick](\x,5.65)--(\x,6.65);}
+\draw[<->,double,thick](10.5,.0)--(10.5,5.95);
+\draw[->,double,thick](10.5,3.55)--(8.82,3.55);\node[below]at(9.66,3.45){选择线};
+\foreach \y/\lab in {5.2/1,4.15/2,.88/$n$}{
+\node[draw,minimum width=1.35cm,minimum height=.62cm](dev)at(12.18,\y){设备 \lab};\draw[->,double,thick](10.5,\y)--(dev.west);}
+\node at(12.18,2.48){$\vdots$};
+\end{tikzpicture}

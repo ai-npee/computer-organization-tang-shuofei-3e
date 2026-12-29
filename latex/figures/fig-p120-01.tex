@@ -1,0 +1,6 @@
+\begin{tikzpicture}[x=.81cm,y=.68cm,every node/.style={font=\small,inner sep=1pt}]
+\draw(0,0)rectangle(9,1.0);\draw(3.3,0)--(3.3,1);\draw(6.3,0)--(6.3,1);
+\foreach \x/\t in{1.65/主存字块标记,4.8/缓存字块地址,7.65/字块内地址}{\node at(\x,.5){\t};}
+\foreach \x in{0,3.3,6.3,9}{\draw(\x,0)--(\x,-.85);}
+\foreach \a/\b/\t in{0/3.3/7,3.3/6.3/6,6.3/9/6}{\draw[<->](\a,-.60)--(\b,-.60)node[midway,above]{\t\ 位};}
+\end{tikzpicture}

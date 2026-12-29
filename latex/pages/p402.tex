@@ -1,0 +1,53 @@
+% Source printed 402; native visual transcription only.
+\TSPage{402}{10}{控制单元的设计}
+\TSTableCaption{10.1}{操作时间表}
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,font=\fontsize{9.0bp}{11bp}\selectfont]
+\fill[black!12](0,10)rectangle(151,0);
+\draw[thick](0,10)--(151,10) (0,-187.6)--(151,-187.6);
+\draw(0,0)--(151,0);
+\foreach \x in {13,22.5,35,72.0}{\draw(\x,10)--(\x,-187.6);}
+\foreach \i in {1,...,9}{\draw({72+7.9*\i},10)--({72+7.9*\i},-187.6);}
+\node[align=center]at(6.5,5){工作周\\期标记};\node at(17.75,5){节拍};\node at(28.75,5){状态条件};\node at(53.5,5){微操作命令信号};
+\foreach \i/\l in {1/CLA,2/COM,3/SHR,4/CSL,5/STP,6/ADD,7/STA,8/LDA,9/JMP,10/BAN}{\node at({72+7.9*(\i-.5)},5){\l};}
+\foreach \r/\op/\marks in {
+1/{$\mathrm{PC}\to\mathrm{MAR}$}/{1,2,3,4,5,6,7,8,9,10},
+2/{$1\to\mathrm R$}/{1,2,3,4,5,6,7,8,9,10},
+3/{$\mathrm{M(MAR)}\to\mathrm{MDR}$}/{1,2,3,4,5,6,7,8,9,10},
+4/{$\mathrm{(PC)}+1\to\mathrm{PC}$}/{1,2,3,4,5,6,7,8,9,10},
+5/{$\mathrm{MDR}\to\mathrm{IR}$}/{1,2,3,4,5,6,7,8,9,10},
+6/{$\mathrm{OP(IR)}\to\mathrm{ID}$}/{1,2,3,4,5,6,7,8,9,10},
+7/{$1\to\mathrm{IND}$}/{6,7,8,9,10},
+8/{$1\to\mathrm{EX}$}/{1,2,3,4,5,6,7,8,9,10},
+9/{$\mathrm{Ad(IR)}\to\mathrm{MAR}$}/{6,7,8,9,10},
+10/{$1\to\mathrm R$}/{6,7,8,9,10},
+11/{$\mathrm{M(MAR)}\to\mathrm{MDR}$}/{6,7,8,9,10},
+12/{$\mathrm{MDR}\to\mathrm{Ad(IR)}$}/{6,7,8,9,10},
+13/{$1\to\mathrm{EX}$}/{6,7,8,9,10},
+14/{$\mathrm{Ad(IR)}\to\mathrm{MAR}$}/{6,7,8},
+15/{$1\to\mathrm R$}/{6,8},16/{$1\to\mathrm W$}/{7},
+17/{$\mathrm{M(MAR)}\to\mathrm{MDR}$}/{6,8},18/{$\mathrm{AC}\to\mathrm{MDR}$}/{7},
+19/{$\mathrm{(AC)+(MDR)}\to\mathrm{AC}$}/{6},
+20/{$\mathrm{MDR}\to\mathrm{M(MAR)}$}/{7},
+21/{$\mathrm{MDR}\to\mathrm{AC}$}/{8},
+22/{$0\to\mathrm{AC}$}/{1},
+23/{$\overline{\mathrm{AC}}\to\mathrm{AC}$}/{2},
+24/{$\mathrm{L(AC)}\to\mathrm{R(AC)},\mathrm{AC}_0$ 不变}/{3},
+25/{$\rho^{-1}(\mathrm{AC})$}/{4},
+26/{$\mathrm{Ad(IR)}\to\mathrm{PC}$}/{9},
+27/{$\mathrm{Ad(IR)}\to\mathrm{PC}$}/{10},
+28/{$0\to\mathrm G$}/{5}}{
+ \pgfmathsetmacro\y{-6.7*(\r-.5)}
+ \ifnum\r=24 \node[inner sep=.4pt,font=\fontsize{8.2bp}{10bp}\selectfont]at(53.5,\y){\op};\else\node[inner sep=1pt]at(53.5,\y){\op};\fi
+ \foreach \i in \marks{\node at({72+7.9*(\i-.5)},\y){1};}
+ \draw(35,{-6.7*\r})--(151,{-6.7*\r});
+}
+\foreach \r in {2,4,6,7,8,10,11,12,13,16,18,26,27}{\draw(22.5,{-6.7*\r})--(35,{-6.7*\r});}
+\foreach \r in {2,4,8,10,11,13,16,18}{\draw(13,{-6.7*\r})--(22.5,{-6.7*\r});}
+\foreach \r in {8,13}{\draw(0,{-6.7*\r})--(13,{-6.7*\r});}
+\node[align=center]at(6.5,-26.8){FE\\（取指）};\node[align=center]at(6.5,-70.35){IND\\（间接\\寻址）};\node[align=center]at(6.5,-137.35){EX\\（执行）};
+\foreach \y/\t in {-6.7/0,-20.1/1,-40.2/2,-60.3/0,-70.35/1,-80.4/2,-97.15/0,-113.9/1,-154.1/2}{\node at(17.75,\y){$T_{\t}$};}
+\node at(28.75,-43.55){I};\node at(28.75,-50.25){$\overline{\mathrm I}$};
+\node at(28.75,-83.75){$\overline{\mathrm{IND}}$};\node at(28.75,-177.55){$A_0$};
+\end{tikzpicture}
+\end{center}

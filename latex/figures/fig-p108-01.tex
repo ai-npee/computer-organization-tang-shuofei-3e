@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=.78cm,y=.64cm,every node/.style={font=\small,inner sep=1pt}]
+\node[draw,minimum height=3.25cm,minimum width=.8cm,align=center](ctl)at(0,1.8){主\\存\\控\\制\\器};\draw[<->](ctl.west)--++(-.95,0);
+\foreach \y in{.58,3.02}{
+ \foreach \x/\n in{2.45/1,5.1/2,8.88/n}{
+  \node[draw,minimum width=1.5cm,minimum height=.45cm]at(\x,\y){RDRAM$_\n$};}
+ \node at(6.96,\y){$\cdots$};
+ \draw[->](1.49,\y)--(.51,\y);\draw[->](4.14,\y)--(3.41,\y);\draw[->](6.5,\y)--(6.06,\y);\draw[->](7.92,\y)--(7.31,\y);
+ \draw[->](.51,\y+1.17)--(10.3,\y+1.17)--(10.3,\y)--(9.84,\y);
+}
+\end{tikzpicture}

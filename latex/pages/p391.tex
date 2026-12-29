@@ -1,0 +1,67 @@
+% Source printed 391; native visual transcription only.
+\TSPage{391}{9}{控制单元的功能}
+\noindent\begin{minipage}[t]{.63\textwidth}
+\setlength{\parindent}{2em}\noindent 存地址。
+
+\ding{175} $S_0,S_1$（出）：用于标识读/写操作是否发生。
+
+\ding{176} $\mathrm{IO}/\overline{\mathrm M}$（出）：使 I/O 接口或存储器读/写操作使能。
+
+\ding{177} $\overline{\mathrm{RD}}$（出）：表示被选中的存储器或 I/O 接口将所读出的数据送至数据总线上。
+
+\ding{178} $\overline{\mathrm{WR}}$（出）：表示数据总线上的数据将写入被选中的存储器或 I/O 接口中。
+
+（3）存储器和 I/O 的初始化信号
+
+\ding{172} HOLD（入）：请求 CPU 放弃系统总线的控制和使用，总线将用于 DMA 操作。
+
+\ding{173} HLDA（出）：总线响应信号，表示总线可被外部占用。
+
+\ding{174} Ready（入）：用于 CPU 与较慢的存储器或设备同步。当某一设备准备就绪后，向 CPU 发 Ready 信号，此时 CPU 可进行输入或输出。
+
+（4）与中断有关的信号
+
+\ding{172} TRAP（出）：重新启动中断（RST7.5、RST6.5、RST5.5）。
+\end{minipage}\hfill
+\begin{minipage}[t]{.35\textwidth}\vspace{0pt}
+\centering
+\begin{tikzpicture}[x=5.1mm,y=4.2mm,font=\scriptsize]
+\draw[thick](-1.7,.9)rectangle(1.7,-19.9);
+\foreach \i/\l/\r in {
+1/{$X_1$}/{$V_{\rm CC}$},2/{$X_2$}/HOLD,
+3/{Reset out}/HLDA,4/SOD/{CLK(out)},5/SID/{$\overline{\text{Reset in}}$},
+6/TRAP/Ready,7/RST7.5/{$\mathrm{IO}/\overline{\mathrm M}$},
+8/RST6.5/{$S_1$},9/RST5.5/{$\overline{\mathrm{RD}}$},
+10/{$\overline{\mathrm{INTR}}$}/{$\overline{\mathrm{WR}}$},
+11/INTA/ALE,12/{$\mathrm{AD}_0$}/{$S_0$},13/{$\mathrm{AD}_1$}/{$A_{15}$},
+14/{$\mathrm{AD}_2$}/{$A_{14}$},15/{$\mathrm{AD}_3$}/{$A_{13}$},16/{$\mathrm{AD}_4$}/{$A_{12}$},17/{$\mathrm{AD}_5$}/{$A_{11}$},
+18/{$\mathrm{AD}_6$}/{$A_{10}$},19/{$\mathrm{AD}_7$}/{$A_9$},20/{$V_{\rm SS}$}/{$A_8$}}
+{\pgfmathtruncatemacro\j{41-\i}\pgfmathsetmacro\y{1-\i}
+\draw(-2.25,\y)--(-1.7,\y) (1.7,\y)--(2.25,\y);
+\node[anchor=east]at(-2.25,\y){\l};\node[anchor=west]at(2.25,\y){\r};
+\node[anchor=west]at(-1.63,\y){\i};\node[anchor=east]at(1.63,\y){\j};}
+\end{tikzpicture}
+\TSCaption{9.13}{Intel 8085 外部引脚图}
+\end{minipage}
+
+\ding{173} $\overline{\mathrm{INTR}}$（入）：中断请求信号。
+
+\ding{174} INTA（出）：中断响应信号。
+
+（5）CPU 初始化
+
+\ding{172} $\overline{\text{Reset in}}$（入）：PC 清“0”，假设 CPU 从 0 地址开始执行。
+
+\ding{173} Reset out（出）：对 CPU 的置“0”做出响应，该信号能用于重置系统的剩余部分。
+
+（6）电源和地
+
+\ding{172} $V_{\rm CC}$：+5 V 电源。
+
+\ding{173} $V_{\rm SS}$：地。
+
+3. 机器周期和节拍（状态）与控制信号的关系
+
+8085 的一条指令可分成 1～5 个机器周期，每个机器周期内又包含 3～5 个节拍，每个节拍持续一个时钟周期。在每个节拍内，CPU 根据控制信号执行一个或一组同步的微操作。下面分析一条输出指令，其功能是将 AC 的内容写入所选择的设备中，执行该指令的时序图如\TSRef{fig.9.14}{图 9.14}所示。
+
+由图可见，该指令的指令周期包含 3 个机器周期 $M_1,M_2$ 和 $M_3$，每个机器周期内所包含的节拍数不同（$M_1$ 含 4 拍，$M_2$ 和 $M_3$ 均含 3 拍）。该指令字长为 16 位，由于数据线只有 8 位，所以要

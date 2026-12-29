@@ -1,0 +1,43 @@
+\TSPage{313}{7}{指令系统}
+\begin{center}
+\begin{tikzpicture}[font=\small,>=stealth,x=.83cm,y=.55cm]
+\draw(0,0)rectangle(2.7,-7.2);\draw(4.5,0)rectangle(7.2,-7.2);
+\node at(1.35,.45){主存};\node at(5.85,.45){主存};
+\foreach \y in {-.8,-1.6,-2.4,-4.8,-5.6,-6.4}{\draw(0,\y)--(2.7,\y);}
+\node at(1.35,-.4){主程序};\node at(1.35,-1.2){调用子程序};\node at(1.35,-3.5){$\vdots$};\node at(1.35,-5.2){调用子程序};\node at(1.35,-6.8){$\vdots$};
+\foreach \y/\t in {-1.2/80,-2.0/81,-5.2/201,-6.0/202}{\node[anchor=east]at(0,\y){\t};}
+\draw(4.5,-.8)--(7.2,-.8);\draw(4.5,-6.4)--(7.2,-6.4);\node at(5.85,-.4){子程序};\node at(5.85,-6.8){JMP @A};\node at(5.85,-7.7){间址特征};
+\draw[->](2.7,-1.6)--(4.5,-.8);\draw[->](4.5,-7.2)--(2.7,-1.6);\draw[->,dashed](2.7,-5.6)--(4.5,-.8);\draw[->,dashed](4.5,-7.2)--(2.7,-5.6);
+\end{tikzpicture}
+\TSCaption{7.12}{用于子程序返回的间址过程的示意图}
+\end{center}
+前，使 $[\mathrm A]=202$。这样，当第一次子程序执行到最末条指令“JMP @ A”（@ 为间址特征位），便可无条件转至81号单元。同理，第二次执行完子程序后，便可返回到202号单元。
+
+间接寻址的缺点在于指令的执行阶段需要访存两次（一次间接寻址）或多次（多次间接寻址），致使指令执行时间延长。
+
+5. 寄存器寻址
+
+在寄存器寻址的指令字中，地址码字段直接指出了寄存器的编号，即 $\mathrm{EA}=\mathrm R_i$，如图7.13所示。其操作数在由 $\mathrm R_i$ 所指的寄存器内。由于操作数不在主存中，故寄存器寻址在指令执行阶段无须访存，减少了执行时间。由于地址字段只需指明寄存器编号（计算机中寄存器数有限），故指令字较短，节省了存储空间，因此寄存器寻址在计算机中得到广泛应用。
+
+6. 寄存器间接寻址
+
+图7.14示意了寄存器间接寻址过程。
+\par\noindent\begin{minipage}[t]{.46\linewidth}\centering
+\begin{tikzpicture}[font=\small,>=stealth,x=.8cm,y=.62cm]
+\draw(0,0)rectangle(3.25,.8);\draw(1.15,0)--(1.15,.8);\draw[fill=gray!15](1.15,0)rectangle(2,.8);\node at(.575,.4){OP};\node at(2.625,.4){$R_i$};\node at(1.575,1.3){寻址特征};
+\draw(1.6,-1.3)rectangle(3.8,-5.9);\draw(1.6,-3.9)--(3.8,-3.9);\draw(1.6,-4.75)--(3.8,-4.75);\node at(2.7,-2.8){$\vdots$};\node at(2.7,-4.32){操作数};\node at(2.7,-5.3){$\vdots$};
+\node[anchor=east]at(1.55,-2.8){R};\node[anchor=east]at(1.55,-4.32){$R_i$};\node[anchor=east]at(1.55,-5.6){R};\node at(2.7,-6.3){寄存器};
+\draw[->](2.625,0)--(2.625,-.95)--(0,-.95)--(0,-4.32)--(.95,-4.32);
+\end{tikzpicture}
+\TSCaption{7.13}{寄存器寻址示意图}
+\end{minipage}\hfill\begin{minipage}[t]{.52\linewidth}\centering
+\begin{tikzpicture}[font=\small,>=stealth,x=.68cm,y=.62cm]
+\draw(0,0)rectangle(3.25,.8);\draw(1.15,0)--(1.15,.8);\draw[fill=gray!15](1.15,0)rectangle(2,.8);\node at(.575,.4){OP};\node at(2.625,.4){$R_i$};\node at(1.575,1.3){寻址特征};
+\draw(1.6,-1.3)rectangle(3.8,-5.9);\draw(1.6,-2.1)--(3.8,-2.1);\draw(1.6,-3.9)--(3.8,-3.9);\draw(1.6,-4.75)--(3.8,-4.75);\node at(2.7,-2.8){$\vdots$};\node at(2.2,-4.32){EA};\node at(2.7,-5.3){$\vdots$};\node[anchor=east]at(1.55,-1.7){R};\node[anchor=east]at(1.55,-4.32){$R_i$};\node[anchor=east]at(1.55,-5.6){R};\node at(2.7,-6.3){寄存器};
+\draw[->](2.625,0)--(2.625,-.95)--(0,-.95)--(0,-4.32)--(.8,-4.32);
+\draw(4.4,-.7)rectangle(6.7,-5.9);\draw(4.4,-3.9)--(6.7,-3.9);\draw(4.4,-4.75)--(6.7,-4.75);\node at(5.55,-.3){主存};\node at(5.55,-4.32){操作数};\fill (2.7,-4.32)circle(.07);\draw[->](2.7,-4.32)--(4.4,-4.32);
+\end{tikzpicture}
+\TSCaption{7.14}{寄存器间接寻址示意图}
+\end{minipage}
+
+图中 $R_i$ 中的内容不是操作数，而是操作数所在主存单元的地址号，即有效地址 $\mathrm{EA}=(R_i)$。与寄存器寻址相比，指令的执行阶段还需访问主存。与图7.11(a)相比，因有效地址不是存放在

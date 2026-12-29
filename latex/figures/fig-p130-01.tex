@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=.67cm,y=.73cm,every node/.style={font=\small,inner sep=1pt}]
+\foreach \x/\t in{0/{固定磁头},5.15/{移动磁头单盘片磁盘}}{
+ \foreach \r in{.25,.49,.73,.97,1.21}{\draw(\x,1.62)circle(\r);}
+ \draw(\x-3.03,1.57)rectangle(\x-.28,1.67);\draw(\x-3.25,1.50)rectangle(\x-3.03,1.74);
+ \ifdim\x pt=0pt
+ \foreach \a in{-.27,-.51,-.75,-.99,-1.23}{\draw(\x+\a,1.53)rectangle(\x+\a+.13,1.46);}
+ \node[align=center]at(-2.83,2.57){磁\\道};\foreach \k in{.52,.75,1.01}{\draw(-2.57,2.79)--(-\k,2.02);}
+ \fi
+ \node at(\x-1.15,-.09){（\ifdim\x pt=0pt a\else b\fi）\t};
+}
+\begin{scope}[shift={(12.0,0)}]
+\foreach \y in{.55,1.18,1.81,2.44,3.07,3.7}{\draw(0.5,\y)rectangle(3.47,\y+.16);}
+\draw[fill=white](1.65,.30)rectangle(2.12,4.18);\draw[fill=white](1.885,4.18)ellipse(.235 and .10);\draw(1.65,.3)arc(180:360:.235 and .10);\draw(1.885,.1)--(1.885,4.65);
+\draw(1.38,3.47)arc(205:335:.53 and .26);\draw[->](2.22,3.46)--(2.54,3.61);
+\draw(-2.4,.85)rectangle(-2.31,3.42);
+\foreach \y in{.86,1.48,2.10,2.72,3.34}{\draw(-2.31,\y)rectangle(.76,\y+.075);\draw(.76,\y-.08)rectangle(.91,\y+.18);}
+\draw[<->](-3.0,2.05)--(-2.41,2.05);\draw(-3.35,2.22)rectangle(-2.40,2.34);
+\node[above]at(-.93,3.85){磁头支架};\draw(-.8,3.82)--(-1.02,3.41);\draw(-.8,3.82)--(-1.17,2.75);
+\node[align=center,font=\scriptsize]at(-2.95,1.38){磁头\\运动方向};
+\node[below]at(1.89,-.06){主轴};\node[left]at(-.30,.11){旋转的盘};\draw(-.24,.17)--(.57,.55);
+\node at(.8,-.65){（c）移动磁头多盘片磁盘};
+\end{scope}
+\end{tikzpicture}

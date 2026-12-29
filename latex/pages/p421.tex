@@ -1,0 +1,73 @@
+% Source printed 421; native visual transcription only.
+\TSPage{421}{10}{控制单元的设计}
+\begin{question}{c10.hw.004}{exercise}
+\TSQuestion{c10.hw.004}{10.4} 在单总线结构的计算机中，用该总线连接了指令寄存器 IR、程序计数器 PC、存储器地址寄存器 MAR、存储器数据寄存器 MDR、通用寄存器 $R_0\sim R_7$ 的输入和输出端。ALU 的两个输入端分别与总线和寄存器 Y 的输出端相连，ALU 的输出端与寄存器 Z 的输入端相连。Y 的输入端与总线连接，Z 的输出端与总线连接。该机有下列指令：
+
+\noindent\hspace*{2em}\begin{tabular}{@{}ll@{}}
+ADD\quad $R_1,R_2,R_3$ &；$(R_2)+(R_3)\to R_1$\\
+JMP\quad * K &；$\mathrm{(PC)}+(K-1)\to\mathrm{PC}$\\
+LOAD\quad $R_1,\mathrm{mem}$ &；$(\mathrm{mem})\to R_1$\\
+STORE\quad $\mathrm{mem},R_2$ &；$R_2\to\mathrm{mem}$
+\end{tabular}
+
+\noindent 写出控制器执行上述指令的微操作及节拍安排。
+\end{question}
+\begin{question}{c10.hw.005}{exercise}
+\TSQuestion{c10.hw.005}{10.5} 假设 CPU 在中断周期用堆栈保存程序断点，而且进栈时指针减 1（具体操作是先修改栈指针后存数），出栈时指针加 1。分别写出组合逻辑控制和微程序控制在完成中断返回指令时，取指阶段和执行阶段所需的全部微操作命令及节拍安排。
+\end{question}
+\begin{question}{c10.hw.006}{exercise}
+\TSQuestion{c10.hw.006}{10.6} 已知带返转指令的含义如下图所示，写出机器在完成带返转指令时，取指阶段和执行阶段所需的全部微操作及节拍安排。
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,font=\small]
+\draw(0,0)--(0,26) .. controls (5,30) and (10,28) .. (15,26) .. controls (18,24) and (20,27) .. (22,27)--(22,0)
+ .. controls (18,-3) and (14,-3) .. (11,0) .. controls (6,3) and (3,3) .. (0,0);
+\draw(0,9)--(22,9)(0,15)--(22,15)(0,21)--(22,21);
+\node at(11,33){主程序};\node[left]at(0,18){$M$};\node[left]at(0,12){$M+1$};\node at(11,18){带返转 $K$};
+\draw(47,0)rectangle(70,28);\draw(47,22)--(70,22)(47,16)--(70,16)(47,6)--(70,6);\draw(58.7,0)--(58.7,6)(64,0)--(64,6);
+\node[left]at(47,25){$K$};\node[left]at(47,19){$K+1$};\node at(58.5,33){子程序};
+\node at(52.85,3){JMP};\node at(61.35,3){I};\node at(67,3){$K$};
+\draw[->](22,18)--(47,28);\draw[->](47,3)--(22,12);
+\draw(61.35,0)--(61.35,-5.5)--(71,-5.5)node[right]{间址特征};
+\end{tikzpicture}
+\end{center}
+\end{question}
+\begin{question}{c10.hw.007}{exercise}
+\TSQuestion{c10.hw.007}{10.7} 画出组合逻辑控制单元的组成框图，根据指令处理过程，结合有关部件说明其工作原理。
+\end{question}
+\begin{question}{c10.hw.008}{exercise}
+\TSQuestion{c10.hw.008}{10.8} 画出微程序控制单元的组成框图，根据指令处理过程，结合有关部件说明其工作原理。
+\end{question}
+\begin{question}{c10.hw.009}{exercise}
+\TSQuestion{c10.hw.009}{10.9} 试比较组合逻辑设计和微程序设计的设计步骤和硬件组成，说明哪一种控制速度更快，为什么？
+\end{question}
+\begin{question}{c10.hw.010}{exercise}
+\TSQuestion{c10.hw.010}{10.10} 微指令的操作控制有几种编码方式？各有何特点？哪一种控制速度最快？
+\end{question}
+\begin{question}{c10.hw.011}{exercise}
+\TSQuestion{c10.hw.011}{10.11} 什么是垂直型微指令？什么是水平型微指令？各有何特点？
+\end{question}
+\begin{question}{c10.hw.012}{exercise}
+\TSQuestion{c10.hw.012}{10.12} 能否说水平型微指令就是直接编码的微指令，为什么？
+\end{question}
+\begin{question}{c10.hw.013}{exercise}
+\TSQuestion{c10.hw.013}{10.13} 微指令的地址有几种形成方式？各有何特点？
+\end{question}
+\begin{question}{c10.hw.014}{exercise}
+\TSQuestion{c10.hw.014}{10.14} 微指令操作控制字段采用直接编码或显式编码时，其微指令字长如何确定？
+\end{question}
+\begin{question}{c10.hw.015}{exercise}
+\TSQuestion{c10.hw.015}{10.15} 设控制存储器的容量为 $512\times48$ 位，微程序可在整个控存空间实现转移，而控制微程序转移的条件共有 4 个（采用直接控制），微指令格式如下：
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,font=\small]
+\draw(0,0)rectangle(59,5.8);\draw(19.7,0)--(19.7,5.8)(39.4,0)--(39.4,5.8);
+\node at(29.55,2.9){转移条件};\node at(49.2,2.9){下地址};
+\foreach \x in {0,19.7,59}{\draw(\x,-1)--(\x,-6.4);}
+\draw[<->](0,-5.3)--node[above,inner sep=1pt]{操作控制}(19.7,-5.3);
+\draw[<->](19.7,-5.3)--node[above,inner sep=1pt]{顺序控制}(59,-5.3);
+\end{tikzpicture}
+\end{center}
+\noindent 试问微指令中的 3 个字段分别为多少位？
+\end{question}
+\begin{question}{c10.hw.016}{exercise}
+\TSQuestion{c10.hw.016}{10.16} 试比较静态微程序设计和动态微程序设计。
+\end{question}

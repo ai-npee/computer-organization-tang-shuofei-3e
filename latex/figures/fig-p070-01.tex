@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=1cm,y=.5cm,every node/.style={font=\small,inner sep=1pt},brace/.style={decorate,decoration={brace,mirror,amplitude=4pt}}]
+\node[anchor=east] at (0,1) {存储器};\draw[brace] (0.08,4.7)--(0.08,-2.1);
+\node[anchor=west] at (.4,4) {主存};\node[anchor=west] at (.4,1.2) {闪速存储器（Flash Memory）};\node[anchor=west] at (.4,-.2) {辅存};\node[anchor=west] at (.4,-2.1) {缓存（Cache）};
+\draw[brace] (1.8,5.4)--(1.8,2.55); \node[anchor=west] at (2.1,5.4) {随机存储器（RAM）};\node[anchor=west] at (2.1,2.55) {只读存储器（ROM）};
+\draw[brace] (5.85,5.85)--(5.85,4.95); \node[anchor=west] at (6.15,5.85) {静态 RAM};\node[anchor=west] at (6.15,4.95) {动态 RAM};
+\draw[brace] (5.85,3.65)--(5.85,1.45); \foreach \l/\y in {MROM/3.65,PROM/2.9,EPROM/2.15,EEPROM/1.45}{\node[anchor=west] at (6.15,\y) {\l};}
+\draw[brace] (2,0.5)--(2,-.95);\foreach \l/\y in {磁盘/.5,磁带/-.2,光盘/-.95}{\node[anchor=west] at (2.25,\y) {\l};}
+\end{tikzpicture}

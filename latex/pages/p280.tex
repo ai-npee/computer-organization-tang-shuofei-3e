@@ -1,0 +1,36 @@
+\TSPage{280}{6}{计算机的运算方法}
+\begin{flushright}\small 续表\end{flushright}
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.3\linewidth}|>{\raggedleft\arraybackslash}p{.2\linewidth}|X}\hline
+被除数（余数）&\multicolumn{1}{c|}{商}&\centering\arraybackslash 说\qquad 明\\\hline
+$00.\ 0\ 1\ 0\ 1$&$1\ 0$&$[R]_{\text{补}}$与$[S_y]_{\text{补}}$异号，上商“0”\\
+$00.\ 1\ 0\ 1\ 0$&$1\ 0\phantom{\,0}$&$\gets1$位\\
+$+11.\ 0\ 0\ 1\ 1$&&$+[S_y]_{\text{补}}$\\\hline
+$11.\ 1\ 1\ 0\ 1$&$1\ 0\ 1$&$[R]_{\text{补}}$与$[S_y]_{\text{补}}$同号，上商“1”\\
+$11.\ 1\ 0\ 1\ 0$&$1\ 0\ 1\phantom{\,0}$&$\gets1$位\\
+$+00.\ 1\ 1\ 0\ 1$&&$+[-S_y]_{\text{补}}$\\\hline
+$00.\ 0\ 1\ 1\ 1$&$1\ 0\ 1\ 0$&$[R]_{\text{补}}$与$[S_y]_{\text{补}}$异号，上商“0”\\
+$+00.\ 1\ 1\ 1\ 0$&$1\ 0\ 1\ 0\ \underline1$&$\gets1$位，末位商恒置“1”\\\hline
+\end{tabularx}
+\end{center}
+\noindent 所以
+\[\left[\dfrac{S_x}{S_y}\right]_{\text{补}}=1.0101\]
+\TSCircle{3} 规格化：
+
+尾数相除结果已为规格化数。
+
+\noindent 所以
+\[\left[\dfrac xy\right]_{\text{补}}=00,010;\ 11.0101\]
+\noindent 则
+\[\left[\dfrac xy\right]=2^{010}\times(-0.1011)=\left[2^2\times\left(-\dfrac{11}{16}\right)\right]\]
+\end{answer}
+
+\TSSub{6.4.3}{浮点运算所需的硬件配置}{280}
+由于浮点运算分阶码和尾数两部分，因此浮点运算器的硬件配置比定点运算器的复杂。分析浮点四则运算发现，对于阶码只有加减运算，对于尾数则有加、减、乘、除四种运算。可见浮点运算器主要由两个定点运算部件组成。一个是阶码运算部件，用来完成阶码加、减，以及控制对阶时小阶的尾数右移次数和规格化时对阶码的调整；另一个是尾数运算部件，用来完成尾数的四则运算以及判断尾数是否已规格化，此外，还需有判断运算结果是否溢出的电路等。
+
+现代计算机可把浮点运算部件做成独立的选件，或称协处理器，用户可根据需要选择，不用选件的机器，也可用编程的方法来完成浮点运算，不过这将会影响机器的运算速度。
+
+例如，Intel 80287是浮点协处理器，它可与Intel 80286或80386微处理器配合处理浮点数的算术运算和多种函数计算。
+
+\TSSection{6.5}{算术逻辑单元}{280}
+针对每一种算术运算，都必须有一个相对应的基本硬件配置，其核心部件是加法器和寄存

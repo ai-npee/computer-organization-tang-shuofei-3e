@@ -1,0 +1,58 @@
+\providecommand{\TSCarryOutLabel}[1]{C_{#1}}
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,scale=.85,transform shape,font=\small]
+% 独立横线信号总线，实心点为端子与信号连接。
+\foreach \i/\lab in \TSCarryInputs{
+\pgfmathsetmacro{\yy}{-4-2.7*\i}
+\draw (-2,\yy)node[left]{$\lab$}--(137,\yy);
+}
+\foreach \g/\start/\N/\out in \TSCarryOutputs{
+% 最高位的第五项按原图单独为一个与非门；前四项由与或非门实现。
+\pgfmathsetmacro{\endx}{\start+(\N-1)*8}
+\ifnum\N=5 \pgfmathsetmacro{\endx}{\start+24}\fi
+\pgfmathsetmacro{\cx}{(\start+\endx+2)/2}
+\draw (\start-3,0) rectangle (\endx+5,5);
+\draw (\start-3,5) rectangle (\endx+5,10);
+\node at (\cx,7.5){$\ge1$};
+\foreach \k in {0,...,4}{
+\ifnum\k<\N
+\pgfmathsetmacro{\gx}{\start+8*\k}
+\ifnum\k=4
+\pgfmathsetmacro{\gx}{\gx+4}
+\draw(\gx-3,0)rectangle(\gx+5,5);\node at(\gx+1,2.5){\&};
+\else
+\node at (\gx+1,2.5){\ifnum\k=0 $1$\else\&\fi};
+\ifnum\k>0 \draw(\gx-3,0)--(\gx-3,5);\fi
+\fi
+% 第k项先接t_g...，末项接初始进位，其余接d_j。
+\foreach \j in {0,...,3}{
+\ifnum\j<\k
+\pgfmathtruncatemacro{\bus}{2*(3-\g+\j)+1}
+\pgfmathsetmacro{\xwire}{\gx+1.15*\j-1.7}
+\pgfmathsetmacro{\yy}{-4-2.7*\bus}
+\draw(\xwire,0)--(\xwire,\yy);\fill(\xwire,\yy)circle(.7pt);
+\fi}
+\pgfmathtruncatemacro{\bus}{2*(3-\g+\k)}
+\pgfmathsetmacro{\yy}{-4-2.7*\bus}
+\pgfmathsetmacro{\xwire}{\gx+3}
+\draw(\xwire,0)--(\xwire,\yy);\fill(\xwire,\yy)circle(.7pt);
+\fi}
+\draw[fill=white](\cx,10.6)circle(.6mm);
+\ifnum\N=5
+\pgfmathsetmacro{\tc}{\start+37}
+\pgfmathsetmacro{\oc}{\cx+2}
+\draw[fill=white](\tc,5.6)circle(.6mm);
+\draw(\oc-4,15)rectangle(\oc+4,20);\node at(\oc,17.5){$\ge1$};
+\draw[fill=white](\cx,14.4)circle(.6mm);
+\draw[fill=white](\oc+2,14.4)circle(.6mm);
+\draw(\cx,11.2)--(\cx,13.8);
+\draw(\tc,6.2)--(\tc,12.5)--(\oc+2,12.5)--(\oc+2,13.8);
+\draw(\oc,20)--(\oc,24)node[above]{$\TSCarryOutLabel{\out}$};
+\else
+\draw(\cx,11.2)--(\cx,15);
+\draw (\cx-4,15)rectangle(\cx+4,20);
+\node at(\cx,17.5){1};
+\draw[fill=white](\cx,20.6)circle(.6mm);
+\draw(\cx,21.2)--(\cx,24)node[above]{$\TSCarryOutLabel{\out}$};
+\fi
+}
+\TSCarryGroups\end{tikzpicture}

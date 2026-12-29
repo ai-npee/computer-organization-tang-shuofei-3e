@@ -1,0 +1,28 @@
+\TSPage{361}{8}{CPU 的结构和功能}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,>=stealth,x=1.65cm,y=.8cm]
+\foreach \i in {1,2,3,4}{\node[draw,minimum width=.82cm,minimum height=.43cm] (top\i) at(\i,3){1};\draw(top\i.north)circle(1.2pt);\draw[->](\i,3.29)--(\i,3.9)node[above]{$\mathrm{INTP}_{\i}$};
+\node[draw,minimum width=.82cm,minimum height=.43cm] (bot\i) at(\i,1.55){\ifnum\i=1 1\else\&\fi};\draw(bot\i.north)circle(1.2pt);\draw(top\i.south)--(\i,1.82);\fill(\i,2.3)circle(1pt);\draw(\i+.08,1.28)--(\i+.08,-.3)node[below]{$\mathrm{INTR}_{\i}$};}
+\foreach \i/\t in {1/{最高优先级\\请求中断},2/{次优先级\\请求中断},3/{再次优先级\\请求中断}}{\node[align=center]at(\i,-1.45){\t};}
+\foreach \i in {1,2,3}{\draw(\i,2.3)--(\i+.44,2.3)--(\i+.44,.9-.33*\i);
+\foreach \j in {2,3,4}{\ifnum\j>\i\draw(\j-.27+.07*\i,.9-.33*\i)--(\j-.27+.07*\i,1.28);\fi}
+\draw(\i+.44,.9-.33*\i)--(4-.27+.07*\i,.9-.33*\i);}
+\end{tikzpicture}
+\TSCaption{8.25}{集中在 CPU 内的排队器}
+\end{center}
+（2）软件排队
+
+软件排队是通过编写查询程序实现的，其程序框图如图8.26所示。程序按中断源的优先等级，从高至低逐级查询各中断源是否有中断请求，这样就可以保证 CPU 首先响应级别高的中断源的请求。
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,>=stealth,x=1cm,y=1cm]
+\draw[->](0,1.05)--(0,.5);
+\foreach \i/\t in {0/A,1/B,2/C}{\begin{scope}[shift={(0,-1.65*\i)}]
+\draw(-1.6,0)--(0,.5)--(1.6,0)--(0,-.5)--cycle;\node at(0,0){是否 \t{} 请求？};\draw[->](1.6,0)--(2.7,0)node[midway,above]{Y}node[right,align=left]{转 \t{} 的服务\\程序入口地址};
+\draw[->](0,-.5)--(0,-1.15)node[midway,right]{N};
+\end{scope}}
+\node at(0,-4.7){$\vdots$};
+\end{tikzpicture}
+\TSCaption{8.26}{按 A$>$B$>$C$\cdots$ 优先级别的软件排队}
+\end{center}
+\TSSub{8.4.3}{中断服务程序入口地址的寻找}{361}
+由于不同的中断源对应不同的中断服务程序，故准确找到服务程序的入口地址是中断处理的核心问题。通常有两种方法寻找入口地址：硬件向量法和软件查询法。

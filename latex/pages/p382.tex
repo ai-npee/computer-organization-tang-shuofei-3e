@@ -1,0 +1,62 @@
+% Source printed 382; native visual transcription only.
+\TSPage{382}{9}{控制单元的功能}
+下面仍以完成间接寻址的加法指令“ADD @ X”为例，分析控制单元发出的控制信号。
+
+（1）取指周期
+
+\ding{172} $\mathrm{PC_o}$ 和 $\mathrm{MAR_i}$ 有效，完成 PC 经内部总线送至 MAR 的操作，即 $\mathrm{PC}\to\mathrm{MAR}$。
+
+\ding{173} 通过控制总线（图中未画出）向主存发读命令，即 $1\to\mathrm R$。
+
+\ding{174} 存储器通过数据总线将 MAR 所指单元的内容（指令）送至 MDR。
+
+\ding{175} $\mathrm{MDR_o}$ 和 $\mathrm{IR_i}$ 有效，将 MDR 的内容送至 IR，即 $\mathrm{MDR}\to\mathrm{IR}$，至此，指令送至 IR，其操作码字段开始控制 CU。
+
+\ding{176} 使 PC 内容加 1（图中未标出）。
+
+（2）间址周期
+
+\ding{172} $\mathrm{MDR_o}$ 和 $\mathrm{MAR_i}$ 有效，将指令的形式地址经内部总线送至 MAR，即 $\mathrm{MDR}\to\mathrm{MAR}$。
+
+\ding{173} 通过控制总线向主存发送读命令，即 $1\to\mathrm R$。
+
+\ding{174} 存储器通过数据总线将 MAR 所指单元的内容（有效地址）送至 MDR。
+
+\ding{175} $\mathrm{MDR_o}$ 和 $\mathrm{IR_i}$ 有效，将 MDR 中的有效地址送至 IR 的地址码字段，即 $\mathrm{MDR}\to\mathrm{Ad(IR)}$。
+
+（3）执行周期
+
+\ding{172} $\mathrm{MDR_o}$ 和 $\mathrm{MAR_i}$ 有效，将有效地址经内部总线送至 MAR，即 $\mathrm{MDR}\to\mathrm{MAR}$。
+
+\ding{173} 通过控制总线向主存发读命令，即 $1\to\mathrm R$。
+
+\ding{174} 存储器通过数据总线将 MAR 所指单元的内容（操作数）送至 MDR。
+
+\ding{175} $\mathrm{MDR_o}$ 和 $\mathrm{Y_i}$ 有效，将操作数送至 Y，即 $\mathrm{MDR}\to\mathrm{Y}$。
+
+\ding{176} $\mathrm{AC_o}$ 和 $\mathrm{ALU_i}$ 有效，同时 CU 向 ALU 发“ADD”加控制信号，使 AC 的内容和 Y 的内容相加（Y 的内容送至 ALU 不必通过总线），结果送寄存器 Z，即 $\mathrm{(AC)}+\mathrm{(Y)}\to\mathrm Z$。
+
+\ding{177} $\mathrm{Z_o}$ 和 $\mathrm{AC_i}$ 有效，将运算结果存入 AC，即 $\mathrm Z\to\mathrm{AC}$。
+
+现代计算机的 CPU 都集成在一个硅片内，在芯片内采用内部总线的方式可大大节省芯片内部寄存器之间的连线，使芯片内各部件布局更合理。
+
+\begin{question}{c09.ex.001}{example}
+\TSExample{c09.ex.001}{9.1} 设 CPU 内部采用非总线结构，如\TSRef{fig.9.3}{图 9.3}所示。
+
+（1）写出取指周期的全部微操作。
+
+（2）写出取数指令“LDA M”、存数指令“STA M”、加法指令“ADD M”（M 均为主存地址）在执行阶段所需的全部微操作。
+
+（3）当上述指令均为间接寻址时，写出执行这些指令所需的全部微操作。
+
+（4）写出无条件转移指令“JMP Y”和结果为零则转指令“BAZ Y”在执行阶段所需的全部微操作。
+\end{question}
+\begin{answer}{c09.ex.001}{example}
+\TSAnswer{}（1）取指周期的全部微操作如下：
+
+\noindent\hspace*{2em}\begin{tabular}{@{}p{.32\textwidth}l@{}}
+$\mathrm{PC}\to\mathrm{MAR}$&现行指令地址$\to\mathrm{MAR}$\\
+$1\to\mathrm R$&命令存储器读\\
+$\mathrm{M(MAR)}\to\mathrm{MDR}$&现行指令从存储器中读至 MDR\\
+$\mathrm{MDR}\to\mathrm{IR}$&现行指令$\to\mathrm{IR}$
+\end{tabular}

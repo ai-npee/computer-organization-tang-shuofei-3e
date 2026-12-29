@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=.75cm,y=.64cm,every node/.style={font=\footnotesize,inner sep=1pt}]
+\node[left,align=center]at(0,4.4){磁道\\格式};
+\draw(0,4.05)rectangle(13.5,4.85);
+\foreach \x in{.86,1.72,3.75,4.65,7.02,7.92,9.12,10.03,12.62}{\draw(\x,4.05)--(\x,4.85);}
+\foreach \x/\t in{.43/ID,1.29/{$G_1$},2.74/HA,4.2/{$G_2$},5.83/{$R_0$},7.47/{$G_3$},8.52/{$R_1$},9.58/{$G_2$},11.33/{$\cdots$},13.06/{$R_n$}}{\node at(\x,4.45){\t};}
+\foreach \x/\t in{.43/{起始\\标志},1.29/间隙,2.74/磁道地址块,4.2/间隙,5.83/磁道标识块,7.47/间隙,8.52/数据块,9.58/间隙,13.06/数据块}{\node[below,align=center,font=\scriptsize]at(\x,4.05){\t};}
+\draw[dashed](7.92,4.05)--(0,1.97);\draw[dashed](9.12,4.05)--(13.65,1.97);
+\node[left]at(0,1.61){数据块};
+\draw(0,1.05)rectangle(13.65,1.96);
+\foreach \x in{.92,2.1,3.21,4.06,4.94,6.82,7.78,8.41,9.65,10.75,11.4,12.49}{\draw(\x,1.05)--(\x,1.96);}
+\foreach \x/\t in{.46/{标志\\F},1.51/{柱面号\\C\ C},2.655/{磁头号\\C\ C},3.635/{块号\\R},4.5/{键长\\KL},5.88/{数据长度\\DL\ DL},7.3/{校验\\C\ C},8.095/{$G_2$},9.03/{关键字\\Key},10.2/{校验\\C\ C},11.075/{$G_2$},11.945/{数据\\D},13.07/{校验\\C\ C}}{\node[align=center,font=\scriptsize]at(\x,1.505){\t};}
+\foreach \a/\b/\t in{0/7.78/计数区,8.41/10.75/关键字区,11.40/13.65/数据区}{\draw[decorate,decoration={brace,mirror,amplitude=5pt}](\a,.95)--(\b,.95)node[below=7pt,midway]{\t};}
+\end{tikzpicture}

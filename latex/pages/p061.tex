@@ -1,0 +1,31 @@
+\TSPage{61}{3}{系统总线}
+\begin{center}\begin{tikzpicture}[x=1.25mm,y=-1mm,font=\fontsize{9bp}{10.5bp}\selectfont,>=Latex]
+\draw[<->](7,-5)--(55,-5)node[midway,above]{总线传输周期};
+\draw(0,4)--(7,4);
+\foreach \x in {7,19,31,43,55}{\draw(\x,4)--(\x,-1)--({\x+6},-1)--({\x+6},4)--({\x+12},4);}
+\foreach \x/\n in {7/1,19/2,31/3,43/4}{\draw[<->](\x,8)--({\x+12},8)node[midway,above]{$T_{\n}$};}
+\foreach \x in {7,13,19,43,55}{\draw[dashed,gray](\x,5)--(\x,39);}
+\draw[pattern=north east lines](0,13)rectangle(5,18);\draw[pattern=north east lines](55,13)rectangle(65,18);
+\draw(3,15.5)--(6,13)--(53,13)--(56,15.5)--(53,18)--(6,18)--cycle;
+\draw[pattern=north east lines](0,22)rectangle(11,27);\draw[pattern=north east lines](43,22)rectangle(65,27);
+\draw(10,24.5)--(13,22)--(41,22)--(44,24.5)--(41,27)--(13,27)--cycle;
+\draw[pattern=north east lines](0,32)rectangle(16,36);\draw[pattern=north east lines](43,32)rectangle(65,36);
+\draw(0,32)--(16,32)--(19,36)--(40,36)--(43,32)--(65,32);
+\foreach \y/\n in {4/时钟,15.5/地址,24.5/数据,34/写命令}{\node[anchor=east]at(-2,\y){\n};}
+\end{tikzpicture}\end{center}
+\TSCaption{3.17}{同步式数据输出传输}
+这种通信的优点是规定明确、统一，模块间的配合简单一致。其缺点是主、从模块时间配合属于强制性“同步”，必须在限定时间内完成规定的要求。并且对所有从模块都用同一限时，这就势必造成，对各不相同速度的部件而言，必须按最慢速度的部件来设计公共时钟，严重影响总线的工作效率，也给设计带来了局限性，缺乏灵活性。
+\par 同步通信一般用于总线长度较短、各部件存取时间比较一致的场合。
+\par 在同步通信的总线系统中，总线传输周期越短，数据线的位数越多，直接影响总线的数据传输率。
+\begin{question}{c03.ex.001}{example}\TSExample{c03.ex.001}{3.1}假设总线的时钟频率为100 MHz，总线的传输周期为4个时钟周期，总线的宽度为32位，试求总线的数据传输率。若想提高一倍数据传输率，可采取什么措施？\end{question}
+\begin{answer}{c03.ex.001}{example}\TSAnswer{}根据总线时钟频率为100 MHz，得
+\par 1个时钟周期为$\dfrac{1}{100\,\mathrm{MHz}}=0.01$ $\mu$s
+\par 总线传输周期为 $0.01\ \mu\mathrm{s}\times4=0.04\ \mu\mathrm{s}$
+\par 由于总线的宽度为32位$=4$ B（字节）
+\par 故总线的数据传输率为$\dfrac{4\,\mathrm B}{0.04\,\mu\mathrm s}=100$ MBps
+\par 若想提高一倍数据传输率，可以在不改变总线时钟频率的前提下，将数据线的宽度改为64位，也可以仍保持数据宽度为32位，但使总线的时钟频率增加到200 MHz。\end{answer}
+\par 2. 异步通信
+\par 异步通信克服了同步通信的缺点，允许各模块速度的不一致性，给设计者充分的灵活性和选择余地。它没有公共的时钟标准，不要求所有部件严格的统一的操作时间，而是采用应答方式（又称握手方式），即当主模块发出请求（Request）信号时，一直等待从模块反馈回来“响应”（Acknowledge）信号后才开始通信。当然，这就要求主、从模块之间增加两条应答线（握手交互信号线 Handshaking）。
+\par 异步通信的应答方式又可分为不互锁、半互锁和全互锁三种类型，如图3.18所示。
+\par （1）不互锁方式
+\par 主模块发出请求信号后，不必等待接到从模块的回答信号，而是经过一段时间，确认从模块

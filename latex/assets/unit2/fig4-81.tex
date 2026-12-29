@@ -1,0 +1,30 @@
+\begin{tikzpicture}[x=.57cm,y=.72cm,>=stealth,font=\small]
+\foreach \yy/\reg in {8/CR,6.95/MR}{
+\draw (0,\yy) rectangle(10.2,{\yy+.65});
+\foreach \x in {.8,1.6,2.4,3.2,4,4.8,5.6,8.6,9.4}{\draw(\x,\yy)--(\x,{\yy+.65});}
+\node[right] at(10.2,{\yy+.33}){\reg};
+\node at(7.1,{\yy+.33}){$\cdots$};
+}
+\foreach \x in {.4,1.2,2,2.8,3.6,4.4,5.2,9,9.8}{\node at(\x,8.33){$\times$}; \draw[->](\x,6.95)--(\x,6.4);}
+\foreach \x in {.4,1.2,2,2.8,3.6,4.4}{\node at(\x,7.28){1};}
+\foreach \x in {5.2,9,9.8}{\node at(\x,7.28){0};}
+\draw (0,5.74) rectangle(10.2,6.4); \node at (5.1,6.07){比较线路};
+\draw (0,.7) rectangle(10.2,5.12);
+\foreach \yy in {1.25,2.35,2.95,3.55,4.07,4.6}{\draw (0,\yy)--(10.2,\yy);}
+\foreach \l/\u in {.7/1.25,2.35/2.95,3.55/5.12}{
+\foreach \x in {.8,1.6,2.4,3.2,4,4.8,5.6,8.6,9.4}{\draw (\x,\l)--(\x,\u);}}
+\foreach \x in {.4,1.2,2,2.8,3.6,4.4,5.2,9,9.8}{\draw[->](\x,5.12)--(\x,5.74);}
+\foreach \y in {.98,2.65,3.81,4.34,4.86}{\node at(7.1,\y){$\cdots$};}
+\node at(5.15,3.25){存储体};
+\foreach \y/\v in {4.86/{字0},4.34/1,3.81/2,2.65/$i$,.98/$w-1$}{\node[left] at(0,\y){\v};}
+\foreach \x/\v in {.4/1,1.2/2,2/3,2.8/4,7.1/$\cdots$,9.8/$n$}{\node[below] at(\x,.7){\v};}
+\draw (0,-.94) rectangle (10.2,-.29); \node at(5.1,-.61){代码寄存器};
+\foreach \x/\lbl in {10.8/RR,12.1/WSR}{
+ \draw(\x,.7) rectangle({\x+.8},5.12); 
+ \foreach \yy in {1.25,2.35,2.95,3.55,4.07,4.6}{\draw (\x,\yy)--({\x+.8},\yy);}
+ \node[below] at({\x+.4},.7){\lbl};}
+\draw (-3.2,.85) rectangle(-2.2,5.12);
+\node[align=center] at(-2.7,3){译\\码\\选\\择\\电\\路};
+\draw[dashed,->] (10.2,6.05)-|(11.2,5.12);
+\draw[dashed,->] (11.2,.7)--(11.2,-1.36)--(-2.7,-1.36)--(-2.7,.85);
+\end{tikzpicture}

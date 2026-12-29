@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=.95cm,y=.88cm,every node/.style={font=\small,inner sep=1pt}]
+\foreach \y/\n in {4.9/{\overline{\mathrm{RAS}}},3.55/{\overline{\mathrm{CAS}}},2.15/{\overline{\mathrm{WE}}},.75/{\mathrm D_{\rm IN}},-.45/{\mathrm D_{\rm OUT}}}{\node[left]at(0,\y){$\n$};}
+\draw(.2,4.9)--(1.46,4.9)--(1.88,4.43)--(7.10,4.43)--(7.68,4.9)--(9.88,4.9)--(10.45,4.43)--(10.9,4.43);
+\draw(.2,3.55)--(2.68,3.55)--(3.12,3.07)--(6.3,3.07)--(6.82,3.55)--(10.9,3.55);
+\draw(0,2.15)--(1.46,2.15)--(1.88,1.67)--(5.24,1.67)--(5.71,2.15)--(10.9,2.15);
+\fill[pattern=north east lines](0,1.67)--(1.88,1.67)--(1.46,2.15)--(0,2.15)--cycle;\fill[pattern=north east lines](5.24,1.67)--(5.71,2.15)--(10.9,2.15)--(10.9,1.67)--cycle;
+\draw(0,.98)--(1.68,.98)--(2.31,.5)--(4.43,.5)--(5.07,.98)--(10.9,.98);
+\draw(0,.5)--(1.68,.5)--(2.31,.98)--(4.43,.98)--(5.07,.5)--(10.9,.5);
+\fill[pattern=north east lines](0,.5)rectangle(1.67,.98);\fill[pattern=north east lines](5.07,.5)rectangle(10.9,.98);
+\draw(0,-.45)--(10.9,-.45);
+\draw(1.67,5.37)--(1.67,4.06);\draw(10.17,5.37)--(10.17,4.06);
+\draw[<->](1.67,5.12)--(10.17,5.12)node[midway,above]{$t_{\rm CWR}$};
+\draw(2.92,3.85)--(2.92,.13);\draw(1.67,2.92)--(1.67,1.26);\draw(5.47,2.92)--(5.47,1.26);
+\draw[<->](1.67,2.64)--(5.47,2.64)node[midway,above]{$t_{\rm WWR}$};
+\draw[<->](2.92,2.31)--(5.47,2.31)node[midway,above]{$t_{\mathrm{hWR-\overline{CAS}}}$};
+\draw[<->](1.67,2.31)--(2.92,2.31);\draw[<-](2.14,2.31)--(1.52,2.74)node[left]{$t_{\mathrm{suWR-\overline{CAS}}}$};
+\draw(2.01,1.21)--(2.01,.08);\draw(4.75,1.21)--(4.75,.08);
+\draw[<->](2.01,1.20)--(2.92,1.20);\draw[<-](2.43,1.20)--(1.68,1.47)node[left]{$t_{\mathrm{suDIN-\overline{CAS}}}$};
+\draw[<->](2.92,1.20)--(4.75,1.20)node[midway,above]{$t_{\mathrm{hDIN-\overline{CAS}}}$};
+\end{tikzpicture}

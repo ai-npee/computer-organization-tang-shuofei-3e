@@ -1,0 +1,18 @@
+\TSPage{196}{5}{输入输出系统}
+\begin{center}
+\begin{minipage}[b]{.48\linewidth}\centering
+\input{assets/unit2/fig5-39.tex}\TSCaption{5.39}{中断向量地址形成部件框图}
+\end{minipage}\hfill
+\begin{minipage}[b]{.48\linewidth}\centering
+\input{assets/unit2/fig5-40.tex}\TSCaption{5.40}{通过向量地址寻找入口地址}
+\end{minipage}\end{center}
+
+\noindent 4. 程序中断方式接口电路的基本组成
+
+综合5.3.2节对一般接口电路的分析以及上述对实现程序中断方式所需增设硬件的介绍，以输入设备为例，程序中断方式接口电路的基本组成如\TSRef{fig.5.41}{图5.41}所示。
+
+\begin{center}\input{assets/unit2/fig5-41.tex}\TSCaption{5.41}{程序中断方式接口电路的基本组成}\end{center}
+
+\begin{question}{c05.ex.002}{example}\TSExample{c05.ex.002}{5.2}
+现有3个设备 A、B、C，它们的优先级按降序排列。此3个设备的向量地址分别是001010、001011、001100。设计一个链式排队线路和产生3个向量地址的设备编码器。
+\end{question}

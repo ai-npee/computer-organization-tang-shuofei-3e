@@ -1,0 +1,49 @@
+\TSPage{331}{7}{指令系统}
+\TSCircle{1} 寄存器-寄存器操作：移位、逻辑、算术（整数）运算等12条。
+
+\TSCircle{2} 取/存数指令：取存字节、半字、字等16条。
+
+\TSCircle{3} 控制转移指令：条件转移、调用/返回等6条。
+
+\TSCircle{4} 其他：存取程序状态字 PSW 和程序计数器等5条。
+
+在 RISC II 机中，有一些常用指令未被选中，但用上述这些指令并在硬件系统的辅助下，足以实现其他一些指令的功能。例如，该机约定 $R_0$ 寄存器内容恒为0，这样加法指令可替代寄存器间的传送指令，即
+
+\hspace{2em}$(R_s)+(R_0)\to R_d$，替代了 $R_s\to R_d$
+
+加法指令还可替代清除寄存器指令，即
+
+\hspace{2em}$(R_0)+(R_0)\to R_d$，替代了 $0\to R_d$
+
+减法指令可替代取负数指令，即
+
+\hspace{2em}$(R_0)-(R_s)\to R_d$，替代了 $R_d$ 寄存器内容取负
+
+此外，该机可用立即数作为一个操作数，这样当立即数取1时，再用加法（或减法）指令就可替代寄存器内容增1（减1）指令，即
+
+\hspace{2em}$(R_s)+1\to R_d$
+
+当立即数取 $-1$ 时，异或指令可替代求反码指令，即
+
+\hspace{2em}$R_s\oplus(-1)\to R_d$ 替代 $\overline{R_s}\to R_d$
+
+（2）指令格式
+
+RISC 机的指令格式比较简单，寻址方式也比较少，如 RISC II 的指令格式有两种：短立即数格式和长立即数格式。指令字长固定为32位，指令字中每个字段都有固定位置，如图7.23所示。
+\begin{center}
+\input{figures/cn4-bitfields.tex}
+\begin{tikzpicture}[font=\small,x=.31cm,y=.65cm]
+\CNFieldRow{0}{0}{7/OP,1/S,5/DEST,5/$\mathrm{rs}_1$,1/0,8/{},5/$\mathrm{rs}_2$}
+\CNFieldRow{-2.5}{0}{7/OP,1/S,5/DEST,5/$\mathrm{rs}_1$,1/1,13/$\mathrm{imm}_{13}$}
+\CNFieldRow{-5.0}{0}{7/OP,1/S,5/DEST,19/$\mathrm{imm}_{19}$}
+\foreach \y in {0,-2.5,-5}{
+\foreach \x/\v in {.5/31,6.5/25,7.5/24,8.5/23,12.5/19,13.5/18,31.5/0}{\node[font=\scriptsize,inner sep=.5pt]at(\x,\y+1.12){\v};}}
+\foreach \y in {0,-2.5}{\foreach \x/\v in {17.5/14,18.5/13,19.5/12}{\node[font=\scriptsize,inner sep=.5pt]at(\x,\y+1.12){\v};}}
+\node[font=\scriptsize,inner sep=.5pt]at(26.5,1.12){5};\node[font=\scriptsize,inner sep=.5pt]at(27.5,1.12){4};
+\node at(16,-.7){(a) 第二源操作数在寄存器中的短立即数格式};
+\node at(16,-3.2){(b) 第二源操作数为 $\mathrm{imm}_{13}$ 的短立即数格式};
+\node at(16,-5.7){(c) 长立即数格式};
+\end{tikzpicture}
+\TSCaption{7.23}{RISC II 的指令格式}
+\end{center}
+短立即数格式指令主要用于算逻运算，其中第31位～25位为操作码；两个操作数一个在 $\mathrm{rs}_1$ 中，另一个操作数的来源由指令的第13位决定。当其为0时（如图7.23(a)所示），第二个操作数在寄存器 $\mathrm{rs}_2$ 中（只用0～4位）；当其为1时（如图7.23(b)所示），第二个操作数为13位的立

@@ -1,0 +1,18 @@
+\TSPage{334}{7}{指令系统}
+此外，从指令系统兼容性看，CISC 大多能实现软件兼容，即高档机包含了低档机的全部指令，并可加以扩充。但 RISC 机简化了指令系统，指令数量少，格式也不同于老机器，因此大多数 RISC 机不能与老机器兼容。
+
+PowerPC 是 IBM、Apple、Motorola 三家公司于1991年联合，用 Motorola 的芯片制造经验、Apple 的微型计算机软件支持、IBM 的体系结构及其世界计算机市场霸主的地位，向长期被 Intel 占据的微处理器市场挑战而开发的 RISC 产品。
+
+PowerPC 中的“PC”意为“Powerful Chip”，其中“Power”基于20世纪80年代后期，IBM 在其801小型机的基础上开发的工作站和服务器中的 Power 体系，意为“Performance Optimization With Enhanced RISC（性能优化的增强型 RISC）”。PowerPC 具有超高的性能、价廉、易仿真 CISC 指令集、可运行大量的现代 CISC 计算机应用软件，即集工作站的卓越性能、PC 机的低成本及运行众多的软件等优点于一身。此外，PowerPC 扩展性强，可覆盖 PDA（个人数字助理）到多处理、超并行的中大型机，用单芯片提供整个解决方案。
+
+多年来计算机体系结构和组织发展的趋势是增加 CPU 的复杂性，即使用更多的寻址方式及更加专门的寄存器等。RISC 的出现象征着与这种趋势根本决裂，自然地引起了 RISC 与 CISC 的争端。随着技术不断发展，RISC 与 CISC 还不能说是截然不同的两大体系，很难对它们做出明确的评价。最近几年，RISC 与 CISC 的争端已减少了很多。原因在于这两种技术已逐渐融合。特别是芯片集成度和硬件速度的增加，RISC 系统也越来越复杂。与此同时，在努力挖掘最大性能的过程中，CISC 的设计已集中到和 RISC 相关联的主题上来，例如增加通用寄存器数以及更加强调指令流水线设计，所以更难去评价它们的优越性了。
+
+RISC 技术发展很快，有关 RISC 体系结构、RISC 流水、RISC 编译系统、RISC、CISC 和 VLIW（Very Long Instruction Word，超长指令字）技术的融合等方面的资料不少。读者若想深入了解，可以查阅有关文献。
+\TSExerciseHead{7}{334}
+\begin{question}{c07.hw.001}{exercise}\TSQuestion{c07.hw.001}{7.1} 什么叫机器指令？什么叫指令系统？为什么说指令系统与机器的主要功能以及与硬件结构之间存在着密切的关系？\end{question}
+\begin{question}{c07.hw.002}{exercise}\TSQuestion{c07.hw.002}{7.2} 什么叫寻址方式？为什么要学习寻址方式？\end{question}
+\begin{question}{c07.hw.003}{exercise}\TSQuestion{c07.hw.003}{7.3} 什么是指令字长、机器字长和存储字长？\end{question}
+\begin{question}{c07.hw.004}{exercise}\TSQuestion{c07.hw.004}{7.4} 零地址指令的操作数来自哪里？在一地址指令中，另一个操作数的地址通常可采用什么寻址方式获得？各举一例说明。\end{question}
+\begin{question}{c07.hw.005}{exercise}\TSQuestion{c07.hw.005}{7.5} 对于二地址指令而言，操作数的物理地址可安排在什么地方？举例说明。\end{question}
+\begin{question}{c07.hw.006}{exercise}\TSQuestion{c07.hw.006}{7.6} 某指令系统字长为16位，地址码取4位，试提出一种方案，使该指令系统有8条三地址指令、16条二地址指令、100条一地址指令。\end{question}
+\begin{question}{c07.hw.007}{exercise}\TSQuestion{c07.hw.007}{7.7} 设指令字长为16位，采用扩展操作码技术，每个操作数的地址为6位。如果定义了13条二地址指令，

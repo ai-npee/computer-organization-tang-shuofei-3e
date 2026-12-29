@@ -1,0 +1,32 @@
+\begin{tikzpicture}[x=.81cm,y=.68cm,every node/.style={font=\footnotesize,inner sep=1pt}]
+\draw(0,0)rectangle(1.14,11.35);\node at(.55,5.6){CPU};
+\foreach \y/\t in{10.98/{\mathrm{IO}/\overline{\rm M}},10.58/{A_{19}},10.2/{A_{18}},9.82/{A_{17}},8.72/{A_{16}},8.36/BHE,8/{A_0},6.81/{A_{15}},6.08/{A_1},3.04/{D_{15}},2.32/{D_8},1.96/{D_7},1.24/{D_0},.86/{\overline{\rm RD}},.45/{\overline{\rm WR}}}{\node[left]at(1.16,\y){$\t$};}
+\foreach \y in{6.81,6.08,3.04,2.32,1.96,1.24,.86,.45}{\draw(1.14,\y)--(17.12,\y);}
+\node at(2.05,6.47){$\vdots$};\node at(2.05,2.67){$\vdots$};\node at(2.05,1.6){$\vdots$};
+\node[draw,minimum width=.42cm,minimum height=1.08cm](andg)at(1.97,10.2){\&};\foreach \y in{10.58,10.2,9.82}{\draw(1.14,\y)--(1.73,\y);}
+\draw(3.1,7.62)rectangle(5,10.65);\node[right]at(3.1,10.20){$G_1$};\foreach \y/\t in{9.82/{\overline G_{2A}},9.44/{\overline G_{2B}},8.72/C,8.36/B,8/A}{\node[right]at(3.1,\y){$\t$};}
+\draw(andg.east)--(3.1,10.2);\draw(1.14,10.98)--(2.66,10.98)--(2.66,9.44)--(3.1,9.44);\draw(2.66,9.82)--(3.1,9.82);\fill(2.66,9.82)circle(1.4pt);
+\foreach \y in{9.82,9.44}{\draw[fill=white](3.03,\y)circle(1.3pt);}
+\foreach \y in{8.72,8.36,8}{\draw(1.14,\y)--(3.1,\y);}
+\foreach \y/\t in{10.31/6,9.93/5,9.55/4,8.72/2,8.36/1,8/0}{\draw(5,\y)--++(.32,0);\draw[fill=white](5.07,\y)circle(1.3pt);\node[left]at(5,\y){$\overline Y_\t$};}
+\foreach \x/\a/\b/\p in{6.65/9.55/9.93/0,10.03/9.55/10.31/1,13.41/8/8.36/2,16.8/8/8.72/3}{
+ \node[draw,inner sep=0pt,font=\scriptsize,minimum width=.90cm,minimum height=.48cm](or)at(\x,7.40){$\geq1$};
+ \draw(5.32,\a)--(\x-.28,\a)--(\x-.28,7.82);\draw(5.32,\b)--(\x+.28,\b)--(\x+.28,7.82);
+ \foreach \u in{-.28,.28}{\draw[fill=white](\x+\u,7.78)circle(1.2pt);}
+ \draw[fill=white](\x,7.02)circle(1.2pt);
+ \pgfmathsetmacro{\z}{\x-1.6}
+ \node[draw,minimum width=1.52cm,minimum height=.91cm]at(\z,4.62){\ifnum\p<2 ROM$_{\the\numexpr\p+1\relax}$\else RAM$_{\the\numexpr\p-1\relax}$\fi};
+ \draw(\x,6.96)--(\x,4.96)--(\z+.91,4.96);\draw[fill=white](\z+.91,4.96)circle(1.2pt);
+ \node at(\z+.5,5.01){$\overline{\rm CE}$}; \node at(\z-.49,4.28){$\overline{\rm OE}$};
+ \foreach \dx/\y in{-.38/6.81,.38/6.08}{\draw(\z+\dx,5.29)--(\z+\dx,\y);\fill(\z+\dx,\y)circle(1.4pt);}
+ \draw(\z-.91,4.28)--(\z-1.24,4.28)--(\z-1.24,.86);\draw[fill=white](\z-.91,4.28)circle(1.2pt);\fill(\z-1.24,.86)circle(1.4pt);
+ \ifnum\p<2
+  \node at(\z-.49,5.01){$\overline{\rm PGM}$};\draw(\z-.91,4.96)--(\z-1.37,4.96)--(\z-1.37,5.84)node[right]{$V_{\rm CC}$};\draw[fill=white](\z-.91,4.96)circle(1.2pt);
+ \else
+  \node at(\z+.49,4.28){$\overline{\rm WE}$};\draw(\z+.91,4.28)--(\z+1.62,4.28)--(\z+1.62,.45);\draw[fill=white](\z+.91,4.28)circle(1.2pt);\fill(\z+1.62,.45)circle(1.4pt);
+ \fi
+ \pgfmathsetmacro{\top}{ifthenelse(mod(\p,2)==0,3.04,1.96)}\pgfmathsetmacro{\bot}{ifthenelse(mod(\p,2)==0,2.32,1.24)}
+ \draw(\z-.38,3.95)--(\z-.38,\top);\fill(\z-.38,\top)circle(1.4pt);
+ \draw(\z+.38,3.95)--(\z+.38,\bot);\fill(\z+.38,\bot)circle(1.4pt);
+}
+\end{tikzpicture}

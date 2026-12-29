@@ -1,0 +1,52 @@
+\TSPage{250}{6}{计算机的运算方法}
+\noindent 4. 补码乘法
+
+（1）补码一位乘运算规则
+
+设被乘数\quad$[x]_{\text{补}}=x_0.x_1x_2\cdots x_n$
+
+乘数\qquad\quad$[y]_{\text{补}}=y_0.y_1y_2\cdots y_n$
+
+1）被乘数$x$符号任意，乘数$y$符号为正
+\[\begin{aligned}
+{}[x]_{\text{补}}&=x_0.x_1x_2\cdots x_n=2+x=2^{n+1}+x\quad(\bmod2)\\
+{}[y]_{\text{补}}&=0.y_1y_2\cdots y_n=y
+\end{aligned}\]
+\noindent 则\qquad $[x]_{\text{补}}\cdot[y]_{\text{补}}=[x]_{\text{补}}\cdot y=(2^{n+1}+x)\cdot y=2^{n+1}\cdot y+xy$
+
+由于$y=0.y_1y_2\cdots y_n=\displaystyle\sum_{i=1}^{n}y_i2^{-i}$，则$2^{n+1}\cdot y=2\displaystyle\sum_{i=1}^{n}y_i2^{n-i}$，且$\displaystyle\sum_{i=1}^{n}y_i2^{n-i}$是一个大于或等于1的正整数，根据模运算的性质，有$2^{n+1}\cdot y\equiv2\ (\bmod2)$，故
+\[[x]_{\text{补}}\cdot[y]_{\text{补}}=2^{n+1}\cdot y+xy=2+xy=[x\cdot y]_{\text{补}}\quad(\bmod2)\]
+\noindent 即\qquad $[x\cdot y]_{\text{补}}=[x]_{\text{补}}\cdot[y]_{\text{补}}=[x]_{\text{补}}\cdot y$
+
+对照原码乘法式（6.9）和式（6.10）可见，当乘数$y$为正数时，不管被乘数$x$符号如何，都可按原码乘法的规则运算，即
+\begin{equation*}
+\left.
+\begin{aligned}
+{}[z_0]_{\text{补}}&=0\\
+{}[z_1]_{\text{补}}&=2^{-1}(y_n[x]_{\text{补}}+[z_0]_{\text{补}})\\
+{}[z_2]_{\text{补}}&=2^{-1}(y_{n-1}[x]_{\text{补}}+[z_1]_{\text{补}})\\
+&\vdots\\
+{}[z_i]_{\text{补}}&=2^{-1}(y_{n-i+1}[x]_{\text{补}}+[z_{i-1}]_{\text{补}})\\
+&\vdots\\
+{}[x\cdot y]_{\text{补}}=[z_n]_{\text{补}}&=2^{-1}(y_1[x]_{\text{补}}+[z_{n-1}]_{\text{补}})
+\end{aligned}\right\}\tag{6.11}\label{eq.6.11}
+\end{equation*}
+当然这里的加和移位都必须按补码规则运算。
+
+2）被乘数$x$符号任意，乘数$y$符号为负
+\[\begin{aligned}
+{}[x]_{\text{补}}&=x_0.x_1x_2\cdots x_n\\
+{}[y]_{\text{补}}&=1.y_1y_2\cdots y_n=2+y\quad(\bmod2)
+\end{aligned}\]
+\noindent 则
+\[\begin{aligned}y&=[y]_{\text{补}}-2=1.y_1y_2\cdots y_n-2=0.y_1y_2\cdots y_n-1\\
+x\cdot y&=x(0.y_1y_2\cdots y_n-1)\\
+&=x(0.y_1y_2\cdots y_n)-x
+\end{aligned}\]
+\noindent 故\qquad$[x\cdot y]_{\text{补}}=[x(0.y_1y_2\cdots y_n)]_{\text{补}}+[-x]_{\text{补}}$
+
+将上式$0.y_1y_2\cdots y_n$视为一个正数，正好与上述情况相同。
+
+\noindent 则\quad$[x(0.y_1y_2\cdots y_n)]_{\text{补}}=[x]_{\text{补}}(0.y_1y_2\cdots y_n)$
+\begin{equation*}\text{所以}\qquad[x\cdot y]_{\text{补}}=[x]_{\text{补}}(0.y_1y_2\cdots y_n)+[-x]_{\text{补}}\tag{6.12}\label{eq.6.12}\end{equation*}
+由此可得，当乘数为负时是把乘数的补码$[y]_{\text{补}}$去掉符号位，当成一个正数与$[x]_{\text{补}}$相乘，然

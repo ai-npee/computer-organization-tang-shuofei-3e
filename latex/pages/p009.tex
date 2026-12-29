@@ -1,0 +1,39 @@
+\TSPage{9}{1}{计算机系统概论}
+\begin{center}\begin{tikzpicture}[x=1mm,y=-1mm,font=\fontsize{9bp}{11bp}\selectfont,>=Latex, every node/.style={inner sep=2.5pt}]
+\node[draw,minimum width=16mm] (in) at(3,17){输入设备};\node[draw,minimum width=16mm] (alu)at(31,17){运算器};\node[draw,minimum width=16mm] (mem)at(31,2){存储器};\node[draw,minimum width=16mm] (cu)at(31,34){控制器};\node[draw,minimum width=16mm] (out)at(60,17){输出设备};
+\draw[->](-14,17)--(in);\draw[->](in)--(alu);\draw[->](alu)--(out);\draw[->](out)--(76,17);
+\draw[->](alu.north west)+(4,0)--++(4,-10);\draw[<-](alu.north east)+(-4,0)--++(-4,-10);
+\draw[->,dashed](in.south)--(3,34)--(cu.west);
+\draw[->,dashed](cu.north west)+(3,0)--++(3,-10);\draw[<-,dashed](cu.north east)+(-4,0)--++(-4,-10);
+\draw[->,dashed](cu.west)--(16,34)--(16,2)--(mem.west);
+\draw[->,dashed](cu.east)--(60,35)--(out.south);
+\draw[->](34,7)--(45,7)--(45,33)--(cu.east);
+\draw[->](82,-3)--(88,-3)node[right]{数据线};
+\draw[->,dashed](82,2)--(88,2)node[right]{控制线和反馈线};
+\end{tikzpicture}\end{center}
+\TSCaption{1.7}{典型的冯·诺依曼计算机结构框图}
+\begin{center}\begin{tikzpicture}[x=1mm,y=-1mm,font=\fontsize{9bp}{11bp}\selectfont,>=Latex, every node/.style={inner sep=2.5pt}]
+\node[draw,minimum width=16mm](in)at(0,16){输入设备};\node[draw,minimum width=16mm](mem)at(29,16){存储器};\node[draw,minimum width=16mm](out)at(58,16){输出设备};\node[draw,minimum width=16mm](cu)at(29,0){控制器};\node[draw,minimum width=16mm](alu)at(29,32){运算器};
+\foreach \xa/\xb in {-21/-8,8/21,37/50,66/79}{\draw[fill=white](\xa,15)--(\xb-2,15)--(\xb-2,13.6)--(\xb,16)--(\xb-2,18.4)--(\xb-2,17)--(\xa,17)--cycle;}
+\draw[fill=white](27,20)--(27,27)--(25.7,27)--(28.2,29)--(30.7,27)--(29.4,27)--(29.4,20)--cycle;
+\draw[fill=white](31,29)--(31,22)--(29.7,22)--(32.2,20)--(34.7,22)--(33.4,22)--(33.4,29)--cycle;
+\draw[fill=white](28,12)--(28,5)--(26.7,5)--(29.2,3)--(31.7,5)--(30.4,5)--(30.4,12)--cycle;
+\draw[->](21,-2)--(-4,-2)--(-4,12);\draw[->,dashed](2,12)--(2,0)--(cu.west);
+\draw[->](37,-2)--(62,-2)--(62,12);\draw[->,dashed](56,12)--(56,0)--(cu.east);
+\draw[->](34,3)--(34,12);\draw[->,dashed](24,12)--(24,3);
+\draw[->](21,2)--(13,2)--(13,32)--(alu.west);\draw[->,dashed](alu.east)--(45,32)--(45,2)--(37,2);
+\node[align=center]at(-19,23){计算步骤\\和原始数据};\node at(75,21){计算结果};
+\draw[->](84,-12)--(91,-12)node[right]{控制线};\draw[->,dashed](84,-7)--(91,-7)node[right]{反馈线};\draw[fill=white](84,-3)--(89,-3)--(89,-4.2)--(91,-2)--(89,.2)--(89,-1)--(84,-1)--cycle;\node[anchor=west]at(91,-2){数据线};
+\end{tikzpicture}\end{center}
+\TSCaption{1.8}{以存储器为中心的计算机结构框图}
+图中各部件的功能如下：
+\begin{itemize}
+\item 运算器用来完成算术运算和逻辑运算，并将运算的中间结果暂存在运算器内。
+\item 存储器用来存放数据和程序。
+\item 控制器用来控制、指挥程序和数据的输入、运行以及处理运算结果。
+\item 输入设备用来将人们熟悉的信息形式转换为机器能识别的信息形式，常见的有键盘、鼠标等。
+\item 输出设备可将机器运算结果转换为人们熟悉的信息形式，如打印机输出、显示器输出等。
+\end{itemize}
+计算机的五大部件（又称五大子系统）在控制器的统一指挥下，有条不紊地自动工作。
+\par 由于运算器和控制器在逻辑关系和电路结构上联系十分紧密，尤其在大规模集成电路制作工艺出现后，这两大部件往往集成在同一芯片上，因此，通常将它们合起来统称为中央处理器（Central Processing Unit，CPU）。把输入设备与输出设备简称为 I/O 设备（Input/Output Equipment）。
+\par 这样，现代计算机可认为由三大部分组成：CPU、I/O设备及主存储器（Main Memory，MM），如\TSRef{fig.1.9}{图1.9}所示。CPU与主存储器合起来又可称为主机，I/O设备又可称为外部设备。

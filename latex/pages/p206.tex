@@ -1,0 +1,22 @@
+\TSPage{206}{5}{输入输出系统}
+\begin{center}\input{assets/unit2/fig5-48.tex}\TSCaption{5.48}{DMA传送过程示意图}\end{center}
+\begin{enumerate}[label=\protect\TSCircle{\arabic*},start=4]
+\item CPU 发回 HLDA 信号，表示允许将总线控制权交给 DMA 接口。
+\item 将 DMA 主存地址寄存器中的主存地址送地址总线，并命令存储器写。
+\item 通知设备已被授予一个 DMA 周期（DACK），并为交换下一个字做准备。
+\item 将 DMA 数据缓冲寄存器的内容送数据总线。
+\item 主存将数据总线上的信息写至地址总线指定的存储单元中。
+\item 修改主存地址和字计数值。
+\item 判断数据块是否传送结束，若未结束，则继续传送；若已结束，（字计数器溢出），则向 CPU 申请程序中断，标志数据块传送结束。
+\end{enumerate}
+若为输出数据，则应完成以下操作：
+\begin{enumerate}[label=\protect\TSCircle{\arabic*}]
+\item 当 DMA 数据缓冲寄存器已将输出数据送至 I/O 设备后，表示数据缓冲寄存器已“空”。
+\item 设备向 DMA 接口发请求（DREQ）。
+\item DMA 接口向 CPU 申请总线控制权（HRQ）。
+\item CPU 发回 HLDA 信号，表示允许将总线控制权交给 DMA 接口使用。
+\item 将 DMA 主存地址寄存器中的主存地址送地址总线，并命令存储器读。
+\item 通知设备已被授予一个 DMA 周期（DACK），并为交换下一个字做准备。
+\item 主存将相应地址单元的内容通过数据总线读入 DMA 的数据缓冲寄存器中。
+\item 将 DMA 数据缓冲寄存器的内容送到输出设备，若为字符设备，则需将其拆成字符输出。
+\end{enumerate}

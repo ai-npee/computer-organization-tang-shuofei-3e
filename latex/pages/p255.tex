@@ -1,0 +1,53 @@
+\TSPage{255}{6}{计算机的运算方法}
+\TSTableCaption{6.17}{例6.22求$[x\cdot y]_{\text{补}}$的过程}
+\begin{center}\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.24\linewidth}|>{\raggedright\arraybackslash\hspace{4mm}}p{.16\linewidth}|>{\centering\arraybackslash}p{.15\linewidth}|X}\hline
+\rowcolor{gray!20}部分积&\multicolumn{1}{c|}{乘数$y_n$}&附加位$y_{n+1}$&\centering\arraybackslash 说\qquad 明\\\hline
+$00.\ 0\ 0\ 0\ 0$&$1\ 0\ 0\ 1\ \underline1$&$\underline0$&\\
+$+00.\ 1\ 0\ 1\ 1$&&&$y_ny_{n+1}=10$，部分积加$[-x]_{\text{补}}$\\\hline
+$00.\ 1\ 0\ 1\ 1$&&&\\
+$00.\ 0\ 1\ 0\ 1$&$1\ 1\ 0\ 0\ \underline1$&$\underline1$&$\to1$位，得$[z_1]_{\text{补}}$\\
+$00.\ 0\ 0\ 1\ 0$&$1\ 1\ 1\ 0\ \underline0$&$\underline1$&$y_ny_{n+1}=11$，部分积$\to1$位，得$[z_2]_{\text{补}}$\\
+$+11.\ 0\ 1\ 0\ 1$&&&$y_ny_{n+1}=01$，部分积加$[x]_{\text{补}}$\\\hline
+$11.\ 0\ 1\ 1\ 1$&$1\ 1$&&\\
+$11.\ 1\ 0\ 1\ 1$&$1\ 1\ 1\ 1\ \underline0$&$\underline0$&$\to1$位，得$[z_3]_{\text{补}}$\\
+$11.\ 1\ 1\ 0\ 1$&$1\ 1\ 1\ 1\ \underline1$&$\underline0$&$y_ny_{n+1}=00$，部分$\to1$位，得$[z_4]_{\text{补}}$\\
+$+00.\ 1\ 0\ 1\ 1$&&&$y_ny_{n+1}=10$，部分积加$[-x]_{\text{补}}$\\\hline
+$00.\ 1\ 0\ 0\ 0$&$1\ 1\ 1\ 1$&&最后一步不移位，得$[x\cdot y]_{\text{补}}$\\\hline
+\end{tabularx}
+\end{center}
+\noindent 故\quad $[x\cdot y]_{\text{补}}=0.10001111$
+\end{answer}
+
+由于比较法的补码乘法运算规则不受乘数符号的约束，因此，控制线路比较简明，在计算机中普遍采用。
+
+（2）补码比较法（Booth算法）所需的硬件配置
+
+图6.9是实现补码一位乘比较法乘法运算的基本硬件配置框图。
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,box/.style={draw,minimum width=35mm,minimum height=7.5mm,align=center}]
+\node[box](a)at(0,0){A};\node[box](q)at(45,0){\hspace{-6mm}Q};
+\node[box](add)at(0,-15){$n+2$位加法器};\node[box](gate)at(0,-30){控制门};\node[box](x)at(0,-45){X};
+\node[box,minimum width=24mm,minimum height=14mm](control)at(45,-29){移位和加\\控制逻辑};
+\node[box,minimum width=18mm](count)at(39,-45){计数器C};
+\node[box,minimum width=10mm](gm)at(60,-45){$G_M$};
+\foreach \r in {a,x}{\node at($(\r.west)+(4,0)$){0};\node at($(\r.east)+(-5,0)$){$n+1$};}
+\node at ($(q.west)+(4,0)$){0};
+\draw ($(q.east)+(-17,-3.75)$)--($(q.east)+(-17,3.75)$);
+\draw ($(q.east)+(-10,-3.75)$)--($(q.east)+(-10,3.75)$);
+\node at ($(q.east)+(-13.5,0)$){$n$};\node at ($(q.east)+(-5,0)$){$n+1$};
+\draw[->](a.east)--(q.west);
+\draw[->,double,double distance=1pt]($(a.south)+(-8,0)$)--($(add.north)+(-8,0)$);
+\draw[->,double,double distance=1pt](add.north)--(a.south);
+\draw[->,double,double distance=1pt](gate.north)--(add.south);
+\draw[->,double,double distance=1pt](x.north)--(gate.south);
+\draw[->] ($(control.north)+(-5,0)$)|-(add.east);
+\foreach \y/\txt in {-26/{00,11},-29/{01},-32/{10}}{\draw[->](33,\y)--node[above,font=\scriptsize]{\txt}(17.5,\y);}
+\draw (control.north)--(45,-8);\draw[->] (45,-8)--(6,-8)--(13,-3.75);\draw[->](29,-8)--(35,-3.75);\node[right]at(45,-8){右移};
+\draw[->] ($(q.north)+(4,0)$)--++(0,6)--++(19,0)|-($(control.east)+(0,-3)$);
+\draw[->] ($(q.north)+(12.5,0)$)--++(0,3)--++(7,0)|-($(control.east)+(0,1)$);
+\end{tikzpicture}
+\TSCaption{6.9}{补码比较法运算基本硬件配置}
+\end{center}
+
+图中A、X、Q均为$n+2$位寄存器，其中X存放被乘数的补码（含两位符号位），Q存放乘数的补码（含最高1位符号位和最末1位附加位），移位和加控制逻辑受Q寄存器末2位乘数控制。当其为01时，A、X内容相加后A、Q右移一位；当其为10时，A、X内容相减后A、Q右移一位。

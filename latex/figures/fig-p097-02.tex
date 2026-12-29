@@ -1,0 +1,32 @@
+\begin{tikzpicture}[x=.72cm,y=.62cm,every node/.style={font=\footnotesize,inner sep=1pt}]
+\draw(0,0)rectangle(1.84,12.24);\node at(.55,11.12){$\overline{\rm MREQ}$};
+\foreach \y/\t in{10.17/{A_{15}},9.67/{A_{14}},9.17/{A_{13}},8.08/{A_{12}},7.4/{A_{11}},6.89/{},6.48/{},6.08/{A_0},2.9/{D_7},2.13/{},1.77/{D_0},.55/{\overline{\rm WR}}}{\node[left]at(1.87,\y){$\t$};}
+\node at(1.52,6.85){$\vdots$};\node at(1.52,2.35){$\vdots$};
+\draw(3.45,8.76)rectangle(5.13,12.53);
+\foreach \y/\t in{12.21/{G_1},11.48/{\overline G_{2A}},10.93/{\overline G_{2B}},10.17/C,9.67/B,9.17/A}{\node[right]at(3.45,\y){$\t$};}
+\draw(3.45,12.21)--(2.82,12.21)--(2.82,13.17)node[right]{5 V};\draw(2.82,13.24)circle(1.25pt);
+\draw(0,11.12)--(-.48,11.12)--(-.48,12.51)--(2.58,12.51)--(2.58,10.93)--(3.45,10.93);\draw(2.58,11.48)--(3.45,11.48);\fill(2.58,11.48)circle(1.4pt);
+\foreach \y in{11.48,10.93}{\draw[fill=white](3.38,\y)circle(1.3pt);}
+\foreach \y in{10.17,9.67,9.17}{\draw(1.84,\y)--(3.45,\y);}
+\foreach \y/\j in{12.17/7,10.64/2,9.72/1,8.98/0}{\draw(5.13,\y)--(5.5,\y); \draw[fill=white](5.2,\y)circle(1.4pt);\node[above]at(5.45,\y){$\overline Y_\j$};}
+\node at(6.31,11.4){$\vdots$};
+\node[draw,minimum width=.48cm,minimum height=.65cm](gate)at(8.48,11.91){\&};\draw[fill=white](8.09,12.17)circle(1.4pt);\draw[fill=white](8.09,11.68)circle(1.4pt);\draw[fill=white](8.87,11.91)circle(1.4pt);
+\draw(5.5,12.17)--(8.02,12.17);\draw(8.02,11.68)--(7.1,11.68)--(7.1,9.62);
+\node[draw,minimum height=.52cm,minimum width=.83cm]at(7.1,9.26){1};\draw[fill=white](7.1,9.69)circle(1.4pt);
+\draw(1.84,8.08)--(10.08,8.08);\draw(7.1,8.08)--(7.1,8.83);\fill(7.1,8.08)circle(1.4pt);
+\draw(1.84,7.4)--(14.0,7.4);\draw(1.84,6.08)--(14.0,6.08);
+\foreach \x/\d/\t/\j in{4.4/12/ROM/0,7.6/12/{RAM$_1$}/1,10.75/12/{RAM$_2$}/2,13.9/11/{RAM$_3$}/3}{
+ \node[draw,minimum width=1.82cm,minimum height=.84cm,align=center]at(\x,4.74){\ifnum\j=3 4\else8\fi K$\times$8 位\\\t};
+ \draw(\x-.55,5.41)--(\x-.55,{\ifnum\j=3 7.4\else8.08\fi});\fill(\x-.55,{\ifnum\j=3 7.4\else8.08\fi})circle(1.4pt);
+ \draw(\x+.47,5.41)--(\x+.47,6.08);\fill(\x+.47,6.08)circle(1.4pt);
+ \node[above]at(\x-.55,5.41){$A_{\d}$};\node[above]at(\x+.47,5.41){$A_0$};\node at(\x,5.57){$\cdots$};
+ \foreach \d/\y/\lab in{-.55/2.9/7,.47/1.77/0}{\draw(\x+\d,4.06)--(\x+\d,\y);\fill(\x+\d,\y)circle(1.4pt);\node[below]at(\x+\d,4.05){$D_\lab$};}\node at(\x,3.85){$\cdots$};
+ \ifnum\j>0\draw(\x-1.27,.55)--(\x-1.27,4.63)--(\x-.92,4.63);\fill(\x-1.27,.55)circle(1.4pt);\fi
+}
+\draw(5.5,8.98)--(6.11,8.98)--(6.11,5.05)--(5.34,5.05);
+\draw(5.5,9.72)--(9.15,9.72)--(9.15,5.05)--(8.54,5.05);
+\draw(5.5,10.64)--(12.26,10.64)--(12.26,5.05)--(11.69,5.05);
+\draw(8.95,11.91)--(14.99,11.91)--(14.99,5.05)--(14.84,5.05);
+\draw(3.48,4.53)--(2.86,4.53)--(2.86,3.68);\node[font=\scriptsize,inner sep=0pt,align=center,anchor=south]at(2.84,4.62){$\overline{\rm PD}$\\ /Progr};\draw(2.69,3.68)--(3.03,3.68);
+\foreach \y in{2.9,1.77,.55}{\draw(1.84,\y)--(14.84,\y);}
+\end{tikzpicture}

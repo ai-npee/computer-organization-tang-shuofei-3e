@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1.03cm,y=.89cm,every node/.style={font=\small,inner sep=1pt}]
+\foreach \x/\t/\label in{0/ROM/PGM,4.5/RAM/WE}{
+ \draw(\x,1.6)rectangle(\x+2.5,3.42);\node at(\x+1.25,2.44){\t};
+ \draw(\x+.5,3.42)--(\x+.5,4.26);\draw(\x+1.82,3.42)--(\x+1.82,4.26);\node at(\x+1.25,4.05){$\cdots$};\node at(\x+.5,3.24){$A_i$};\node at(\x+1.82,3.24){$A_0$};
+ \draw(\x+.5,1.6)--(\x+.5,.7);\draw(\x+1.82,1.6)--(\x+1.82,.7);\node at(\x+1.25,.91){$\cdots$};\node at(\x+.5,1.82){$D_j$};\node at(\x+1.82,1.82){$D_0$};
+ \draw(\x+2.5,2.85)--++(.7,0);\draw[fill=white](\x+2.58,2.85)circle(1.2pt);\node[left]at(\x+2.5,2.77){$\overline{\rm CE}$};
+ \draw(\x,2.16)--++(-.7,0);\draw[fill=white](\x-.08,2.16)circle(1.2pt);\node[right]at(\x,2.16){$\overline{\rm OE}$};
+ \node[below,align=center]at(\x+1.25,.64){64 K$\times$8 位\\32 K$\times$8 位\\32 K$\times$16 位};
+}
+\draw(0,2.85)--++(-.7,0);\draw[fill=white](-.08,2.85)circle(1.2pt);\node[right,font=\footnotesize]at(0,2.77){$\overline{\rm PGM}$};
+\draw(7,2.16)--++(.7,0);\draw[fill=white](7.08,2.16)circle(1.2pt);\node[left]at(7,2.16){$\overline{\rm WE}$};
+\draw(9,1.1)rectangle(11,3.7);\foreach \y/\t in{3.42/{G_1},3.03/{\overline G_{2A}},2.65/{\overline G_{2B}},1.98/C,1.58/B,1.23/A}{\draw(9,\y)--++(-.58,0);\node[right]at(9,\y){$\t$};}
+\foreach \y in{3.03,2.65}{\draw[fill=white](8.93,\y)circle(1.2pt);}
+\foreach \y/\t in{3.42/7,3.03/6,1.44/0}{\draw(11,\y)--++(.62,0);\draw[fill=white](11.08,\y)circle(1.2pt);\node[left]at(11,\y){$\overline Y_\t$};}\node at(11.29,2.19){$\vdots$};\node[below]at(10,1.05){74138};
+\end{tikzpicture}
